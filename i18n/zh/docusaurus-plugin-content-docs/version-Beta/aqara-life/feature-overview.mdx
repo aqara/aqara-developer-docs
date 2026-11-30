@@ -5,47 +5,96 @@ keywords: ["Aqara 文档", "Aqara Life", "功能介绍", "Studio 空间"]
 ---
 # 功能介绍
 
-本篇介绍当前 Aqara Life App 的主要使用流程和默认版界面能力。
+本篇介绍当前 Aqara Life App 的主要功能和首页官方能力。
 
 ## 登录并进入 Studio 空间
 
-用户完成注册登录后，可选择需要访问的 Studio。该 Studio 需要预先在平台端完成云端连接，并绑定至当前登录账号。APP 内选择后，用户即可进入对应的 Studio 空间。
+用户完成注册登录后，可选择需要访问的 Studio。该 Studio 需要预先在平台端完成云端连接，并绑定至当前登录账号。APP内选择后，用户即可进入对应的 Studio 空间。
 
 后续迭代可支持直接通过 Aqara Life App 添加新的 Studio，为用户提供更完整的 Studio 管理能力。
 
-## 默认版界面的控件
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-life/zh/my-studio.png" style={{ width: '30%' }} />
 
-进入 Studio 空间后，默认版界面主要包含以下 4 种功能控件，暂时只支持首页 Tab 对控件的增删与布局。后续可以拓展到更多插件素材和多页 Tab 的编辑能力，也欢迎开发者一起共创更多插件资源，拓宽想象空间。
 
-### AI Agent 对话框
+## 官方看板
 
-AI Agent 提供对话式的空间交互入口。用户可以通过自然语言与空间进行交互，实现基础的设备级和空间级查询、控制及编辑能力。
+进入 Studio 空间后，首页官方看板默认包含以下4种功能模块：空间总览、常用场景、常用设备、空间控制。用户可通过编辑首页调整模块的展示顺序，并自定义看板背景。
 
-在具备更完整空间信息和配置能力的场景下，AI Agent 可结合空间中的设备及其关系理解用户意图，为用户提供更高级更自然的智能空间交互方式。
+### 空间总览
 
-### 空间总计
+空间总览用于查看当前Studio空间设备的运行状态，统计维度包括：亮灯数量、开窗数量、空调运行状态、门锁开合状态、空间有无人情况。
 
-空间总计用于查看当前 Studio 空间的总览数据，包括空间、设备以及已有的场景和自动化，点击后分别可以跳转到对应的详情页面。
-
-- 空间：完整的空间层级脉络树状图。
-- 设备：设备列表，按设备所属空间层级为分组进行展示，点击设备名称后可以进入对应设备详情页。
-- 场景：特指 Flow 之中“手动触发”的逻辑块，点击后可以执行对应的自动化。
-- 自动化：除场景之外的 Flow，支持启用或禁用某条 Flow。
+点击对应统计项可进入二级页面，查看该类设备的详细状态。
 
 ### 常用场景
 
-默认展示前 4 个场景，点击可以执行。点击【常用场景】标题可以查看全部场景。在平台端可以配置这个控件的布局，支持展示 2 行/3 行/4 行。如果对应的 Flow 有所属房间，场景卡片上还会展示对应的房间注释，方便区分和辨别。
+支持用户将自己常用的场景配置展示在首页看板，点击场景即可执行。用户未配置时，默认展示前 6 个场景（按场景列表默认排序，不足 6 个则全部展示）
 
-### 自动化
+### 常用设备
 
-默认展示前 4 个 Flow。在平台端可以配置这个控件的布局，支持展示 2 个/4 个/6 个/8 个。如果对应的 Flow 有所属房间，自动化卡片上还会展示对应的房间注释，方便区分和辨别。
+常用设备模块默认为空，用户可自由选择需要常控的设备加入到常用设备中。
 
-## 消息中心与设备告警
+### 空间控制
+
+空间控制模块支持按全屋或所选空间维度，对照明、窗帘、冷暖三类设备进行批量控制（全开 / 全关）。
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-life/zh/space-control.png" style={{ width: '30%' }} />
+
+## 告警中心
 
 平台端预先在告警中心配置设备告警，当设备触发相关事件时，Aqara Life App 的消息中心可以接收对应的推送信息。
 
-当 App 处于远程访问状态时，还支持通过手机系统通知栏向用户发送相关通知，用户无需持续打开 App，也能够及时获知重要设备告警事件。
+当 studio开启云端连接时，支持通过手机系统通知栏向用户发送相关通知，App处于前台时，还会弹出应用内弹窗提醒用户及时确认告警。用户无需持续打开 App，也能够及时获知重要设备告警事件。
 
-## 设备详情页
+告警中心分为「当前告警」与「已处理告警」两个列表：
 
-用户可在设备列表页点击设备名称进入对应的设备详情页，对当前设备进行查看和操作。每款设备的能力不同，取决于设备类型及其在 Studio 中提供的能力。
+- **当前告警**：展示当前尚未恢复或尚未确认的告警，每条告警需用户确认一次。
+- **已处理告警**：已恢复且已确认的告警会自动归档至此列表，用户可随时查看告警的历史记录。
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-life/zh/alarm-center-1.png" style={{ width: '30%' }} />
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-life/zh/alarm-center-2.png" style={{ width: '30%' }} />
+
+## 空间与设备
+
+用户可在【空间】页查看Studio下的空间与设备。
+
+空间列表页展示当前 Studio 的空间，点击空间卡片可查看该空间下有哪些设备并快速查看空间下的设备状态总览。点击某个设备将进入设备详情页，对设备进行配置修改。
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-life/zh/space.png" style={{ width: '30%' }} />
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-life/zh/living-room.png" style={{ width: '30%' }} />
+
+## 智能：自动化 & 场景
+
+用户可在【智能】页查看Studio下的自动化与场景。自动化支持启用和禁用；场景点击后立即执行。
+
+复杂场景与自动化的创建和编排主要在Aqara Builder 或 Studio 平台完成，对于Aqara life，可使用AI Agent编排简单的自动化与场景，后续App也会支持手动创建经典的When-If-Then形式的自动化及场景。
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-life/zh/smart-1.png" style={{ width: '30%' }} />
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-life/zh/smart-2.png" style={{ width: '30%' }} />
+
+## 远程服务
+
+设备出现故障或需要调试时，服务商可通过平台发起远程服务申请，业主会在 Aqara Life App 中收到系统推送与消息中心通知。在授权详情页中，业主可查看本次服务的申请方、服务用途与授权时长：
+
+- 同意授权后，服务商可在授权时长内远程接入 Studio 进行故障排查与调试，到期后服务自动结束。
+- 服务过程中，首页会展示「远程服务授权中」状态条，用户可随时进入授权详情页结束服务。
+- 安全隐私类设备，服务者无查看与操作权限。
+
+在「设置 → 远程服务」中，可按 Studio 开启或关闭「允许远程服务」开关；关闭后，服务商将无法发起接入申请。
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-life/zh/remote-access-1.png" style={{ width: '24%' }} />
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-life/zh/remote-access-2.png" style={{ width: '24%' }} />
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-life/zh/remote-access-3.png" style={{ width: '24%' }} />
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-life/zh/remote-access-4.png" style={{ width: '24%' }} />
+
+## AI 看板
+
+官方看板是 App 的预设看板；当用户未曾自定义设计看板时，将作为初始的默认看板展示。
+
+用户也可以在 Aqara Builder平台借助 AI 设计自己的看板：AI 结合技能与用户需求，生成个性化的看板页面，并部署下发给 App 使用，在 Aqara App中可切换看板。AI 生成的看板可以承载更丰富的内容形态，满足不同空间与用户的个性化展示需求。
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-life/zh/my-dashboard.jpeg" style={{ width: '70%' }} /> 
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-life/zh/aqara-builder-dashboard.png" style={{ width: '30%' }} />
