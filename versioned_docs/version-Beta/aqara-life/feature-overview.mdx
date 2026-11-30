@@ -3,49 +3,74 @@ title: "Feature Overview"
 description: "This article introduces the current primary user flow in Aqara Life, including entering Studio spaces, default widgets, the message center, and device details."
 keywords: ["Aqara Docs", "Aqara Life", "Feature Overview", "Studio Space"]
 ---
-# Feature Overview
 
-This part introduces the current primary user flow and the capabilities available in the default Aqara Life interface.
+# Feature Introduction
+
+This section introduces the main features of the current Aqara Life App and the official homepage capabilities.
 
 ## Sign In and Enter a Studio Space
 
-After registering and signing in, users can select the Studio they want to access. The Studio must first be connected to the cloud on the platform and linked to the account currently signed in. Once selected in the app, the user can enter the corresponding Studio space.
+After completing sign-up and login, users can select the Studio they want to access. The Studio must have its cloud connection completed on the platform side in advance and be bound to the current login account. Once selected in the App, the user enters the corresponding Studio space.
 
-Future releases are planned to support adding a new Studio directly through Aqara Life, providing users with more complete Studio management capabilities.
+Future iterations will support adding a new Studio directly from the Aqara Life App, providing users with more complete Studio management capabilities.
 
-## Widgets in the Default Interface
+## Official Dashboard
 
-After entering a Studio space, the default interface contains the following four types of functional widgets. At present, widgets can only be added, removed, and arranged on the Home tab. Future releases may introduce more plugin assets and editing across multiple tabs. Developers are also welcome to contribute plugin resources and help expand what is possible.
-
-### AI Agent Conversation Widget
-
-The AI Agent provides a conversational entry point for interacting with a space. Using natural language, users can perform basic device- and space-level queries, controls, and edits.
-
-When more complete spatial information and configuration capabilities are available, the AI Agent can interpret user intent based on the devices in the space and the relationships between them, enabling more advanced and natural interactions with the intelligent space.
+After entering a Studio space, the official homepage dashboard includes the following four modules by default: Space Overview, Favorite Scenes, Favorite Devices, and Space Control. Users can adjust the display order of modules via Edit Homepage and customize the dashboard background.
 
 ### Space Overview
 
-Space Overview presents summary information for the current Studio space, including spaces, devices, and existing scenes and automations. Selecting an item opens its corresponding details page.
+Space Overview shows the running status of devices in the current Studio space. Statistics include: number of lights on, number of windows open, air conditioner status, door lock status, and room occupancy.
 
-- Spaces: A complete tree view of the spatial hierarchy.
-- Devices: A device list grouped by spatial hierarchy. Select a device name to open its details page.
-- Scenes: Logic blocks in a Flow that are triggered manually. Select a scene to run the corresponding automation.
-- Automations: Flows other than scenes. Individual Flows can be enabled or disabled.
+Tap a statistic to enter a secondary page and view the detailed status of that device category.
 
 ### Favorite Scenes
 
-The first four scenes are displayed by default and can be run with a tap. Select the Favorite Scenes heading to view all scenes. The widget layout can be configured on the platform to display two, three, or four rows. If the corresponding Flow is assigned to a room, the room label is also shown on the scene card for easier identification.
+Users can configure their frequently used scenes to display on the homepage dashboard, and tap a scene to run it. When nothing has been configured, the first 6 scenes are shown by default (in the default order of the scene list; all scenes are shown if there are fewer than 6).
 
-### Automations
+### Favorite Devices
 
-The first four Flows are displayed by default. The widget layout can be configured on the platform to show two, four, six, or eight Flows. If a Flow is assigned to a room, the room label is also shown on the automation card for easier identification.
+The Favorite Devices module is empty by default; users can freely add devices they frequently control to their favorites.
 
-## Message Center and Device Alerts
+### Space Control
 
-Device alerts can be configured in advance in the platform's Alert Center. When a device triggers a relevant event, the Aqara Life Message Center receives the corresponding push message.
+The Space Control module supports batch control (all on / all off) of lighting, curtain, and heating & cooling devices at the whole-home level or for a selected space.
 
-When the app is being used through remote access, relevant notifications can also be delivered through the phone's system notification panel. Users can therefore stay informed of important device alerts without keeping the app open.
+## Alarm Center
 
-## Device Details
+Device alarms are configured in the Alarm Center on the platform side in advance. When a device triggers an alarm event, the message center of the Aqara Life App receives the corresponding push message.
 
-From the device list, users can select a device name to open its details page, where they can view and operate the device. Available capabilities vary by device type and by the capabilities the device provides in Studio.
+When the Studio's cloud connection is enabled, notifications can also be delivered through the phone's system notification bar; when the App is in the foreground, an in-app popup additionally reminds the user to confirm the alarm promptly. Users do not need to keep the App open to stay informed of important device alarm events.
+
+The Alarm Center consists of two lists: "Current Alarms" and "Resolved Alarms":
+
+- Current Alarms: shows alarms that have not yet recovered or been confirmed; each alarm requires one confirmation from the user.
+- Resolved Alarms: alarms that have recovered and been confirmed are automatically archived to this list, where users can review alarm history at any time.
+
+## Spaces & Devices
+
+Users can view the spaces and devices under the Studio on the "Spaces" page.
+
+The space list page shows the spaces of the current Studio. Tapping a space card reveals which devices it contains and provides a quick overview of the device status in that space. Tapping a device opens the device details page, where the device can be configured and modified.
+
+## Smart: Automations & Scenes
+
+Users can view the automations and scenes under the Studio on the "Smart" page. Automations can be enabled or disabled; scenes run immediately when tapped.
+
+Complex scenes and automations are created and orchestrated mainly on the Aqara Builder or Studio platform. In Aqara Life, simple automations and scenes can be orchestrated with the AI Agent, and the App will later support manually creating classic When-If-Then automations and scenes.
+
+## Remote Service
+
+When a device fails or needs debugging, the service provider can initiate a remote service request via the platform. The owner will receive a system push and a message-center notification in the Aqara Life App. On the authorization details page, the owner can view the requester, the purpose of the service, and the authorization duration:
+
+- After authorization is granted, the service provider can remotely access the Studio within the authorized duration for troubleshooting and debugging; the service ends automatically when the duration expires.
+- During the service, the homepage shows a "Remote Service Authorized" status bar, and the user can enter the authorization details page at any time to end the service.
+- For security- and privacy-related devices, the service provider has no permission to view or control them.
+
+In "Settings → Remote Service", the "Allow Remote Service" toggle can be turned on or off per Studio; once turned off, the service provider will no longer be able to initiate access requests.
+
+## AI Dashboard
+
+The official dashboard is the App's preset dashboard; when the user has never designed a custom dashboard, it is shown as the initial default dashboard.
+
+Users can also design their own dashboard with AI on the Aqara Builder platform: AI combines skills with user needs to generate personalized dashboard pages, which are then deployed and delivered to the App; dashboards can be switched within the Aqara App. AI-generated dashboards can carry richer content forms, meeting the personalized display needs of different spaces and users.
