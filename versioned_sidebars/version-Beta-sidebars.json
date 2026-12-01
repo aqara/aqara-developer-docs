@@ -816,10 +816,12 @@
     }
   ],
   "aqaraBuilderSidebar": [
+    "aqara-builder/dia-toolchain-user-journey",
     "aqara-builder/overview",
     {
       "type": "category",
       "label": "User Guide",
+      "collapsed": false,
       "items": [
         "aqara-builder/user-guide/getting-started-with-builder",
         "aqara-builder/user-guide/creating-space-plans",
@@ -828,6 +830,7 @@
         "aqara-builder/user-guide/creating-app-dashboards",
         "aqara-builder/user-guide/linking-studio-matching-devices-and-deploying",
         "aqara-builder/user-guide/managing-studio-and-members",
+        "aqara-builder/user-guide/applying-for-remote-access",
         "aqara-builder/user-guide/plugins-assets-and-templates"
       ]
     },        
@@ -846,10 +849,20 @@
     }
   ],
   "aqaraSpaceSidebar": [
+    {
+      "type": "link",
+      "label": "DIA Toolchain User Journey",
+      "href": "/docs/aqara-builder/dia-toolchain-user-journey"
+    },
     "aqara-space/overview",
     "aqara-space/user-guide"
   ],
   "aqaraLifeSidebar": [
+    {
+      "type": "link",
+      "label": "DIA Toolchain User Journey",
+      "href": "/docs/aqara-builder/dia-toolchain-user-journey"
+    },
     "aqara-life/overview",
     "aqara-life/feature-overview",
     "aqara-life/life-agent/overview"

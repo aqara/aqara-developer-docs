@@ -1,0 +1,305 @@
+---
+title: "DIA Toolchain User Journey"
+description: "Find the current business step, then open the relevant functional article. Each step states when to start, who acts, what to deliver, and where to go next."
+keywords: ["Aqara Docs", "DIA Toolchain", "User Journey", "Builder", "Space", "Studio"]
+sidebar_label: "DIA Toolchain User Journey"
+---
+
+# DIA Toolchain User Journey
+
+One Home: From Design and Delivery to Ongoing Service. Find your current business step, then open the relevant functional article. This overview follows the workflow: when to start, who acts, what to deliver and where to go next.
+
+## End-to-End Process Navigation {#flow}
+
+Read left to right through presales, implementation, and use/service; follow each column from top to bottom. Select a step to review handover requirements, then open the relevant article.
+
+<div className="dia-process-map">
+  <div className="dia-process-column">
+    <a className="dia-phase-name" href="#presales">
+      <small>Phase 01</small>
+      <strong>Presales: Requirements to Order</strong>
+    </a>
+    <ol>
+      <li><a href="#step-01"><span>01</span>Customer Requirements</a></li>
+      <li><a href="#step-02"><span>02</span>Concept Design and Quotation</a></li>
+      <li><a href="#step-03"><span>03</span>Orders and Projects</a></li>
+    </ol>
+    <div className="dia-phase-output">
+      <small>Phase Outputs</small>
+      Concept space / Device combinations / Scenes / Simple-model preview
+    </div>
+  </div>
+  <div className="dia-process-column">
+    <a className="dia-phase-name" href="#implementation">
+      <small>Phase 02</small>
+      <strong>Implementation: Design to Customer Receipt</strong>
+    </a>
+    <ol>
+      <li><a href="#step-04"><span>04</span>Detailed Design and Task Assignment</a></li>
+      <li><a href="#step-05"><span>05</span>Stock Preparation, Dispatch and Installation</a></li>
+      <li><a href="#step-06"><span>06</span>Onboarding, Mapping and Deployment</a></li>
+      <li><a href="#step-07"><span>07</span>Self-Check and Customer Acceptance (Developing...)</a></li>
+      <li><a href="#step-08"><span>08</span>Formal Studio Handover</a></li>
+    </ol>
+    <div className="dia-phase-output">
+      <small>Phase Outputs</small>
+      Detailed configuration and point drawings → Installation and deployment → As-built home model
+    </div>
+  </div>
+  <div className="dia-process-column">
+    <a className="dia-phase-name" href="#service">
+      <small>Phase 03</small>
+      <strong>Use: Daily Experience and Ongoing Service</strong>
+    </a>
+    <ol>
+      <li><a href="#step-09"><span>09</span>Daily Use and Optimization</a></li>
+      <li><a href="#step-10"><span>10</span>Authorized Service and Issue Resolution</a></li>
+    </ol>
+    <div className="dia-phase-output">
+      <small>Phase Outputs</small>
+      Customer use / Live states / Scene optimization / Service results
+    </div>
+  </div>
+</div>
+
+:::tip Feedback loops
+- Failed acceptance → Rectification and commissioning;
+- Site changes → Design revision;
+- Usage issues → Authorized service → Verification and resumed use.
+:::
+
+**Already in progress? Start at your current step**
+
+- Plan confirmed → [Create the Order and Project](#step-03)
+- Installation complete → [Connect, Onboard and Deploy](#step-06)
+- Customer acceptance complete → [Formal Handover](#step-08)
+- Delivered home needs assistance → [Remote Service](#step-10)
+
+## Presales: Requirements to Order {#presales}
+
+Deliver a concept the customer can understand.
+
+### 01 Capture Customer Requirements {#step-01}
+
+- **Roles**: Sales, Customer.
+- **Tools**: [Aqara Space Web Platform](https://asnp.aqara.com)
+- **Start when**: A new inquiry or an existing customer has new requirements for a property.
+- **What to do**: 
+  - Create customer and property records, document requirements, renovation status and follow-up. 
+  - Assign site measurement/survey tasks when needed; staff complete and save the on-site results.
+- **Deliverables**:
+  - Customer, property, requirements and site informatio.
+  - A clear next follow-up.
+- **Related articles**:
+  1. [Aqara Space Store Operating Manual — Customer Guide](https://asnp.aqara.com/operation-guide)
+  2. [Aqara Space Store Operating Manual — Project Overview Operating Guide](https://asnp.aqara.com/operation-guide)
+  3. [Aqara Space Store Operating Manual — To-Dos Operating Guide](https://asnp.aqara.com/operation-guide)
+- **Next step / Branch:** Proceed to design once requirements are sufficient; otherwise continue follow-up or assign a site task. [Continue to 02 →](#step-02)
+
+### 02 Design the Concept and Discuss Experience and Price {#step-02}
+
+- **Roles**: Designer, Sales and Customer.
+- **Tools**: [Aqara Builder](https://builder.aqara.com/) + [Aqara Space Web Platform](https://asnp.aqara.com/)
+- **Start when**: The customer, property and initial requirements are identified, with floor-plan or site materials.
+- **What to do**: 
+  - Use Builder to create spaces, device combinations and scenes, and explain effects using simple models and 3D preview. 
+  - Use the spatial graph to organize rooms, points and relationships for AI. 
+  - Use Space Platform to prepare the property-specific solution and quick quotation, checking products, charges and budget.
+- **Deliverables**: 
+  - A concept space plan, device combination, scene preview and quotation;
+  - The customer identifies the intended purchase.
+- **Related articles**:
+  1. [Aqara Builder Docs - Creating Space Plans: Floor Plans, Structures, Saving and Export](https://docs.aqara.com/docs/aqara-builder/user-guide/creating-space-plans)
+  2. [Aqara Builder Docs - Placing Smart Devices and Building the Spatial Graph](https://docs.aqara.com/docs/aqara-builder/user-guide/placing-smart-devices-and-spatial-graph)
+  3. [Aqara Builder Docs - Designing Scenes and Automations and Validating 3D Effects](https://docs.aqara.com/docs/aqara-builder/user-guide/designing-scenes-and-automations)
+  4. [Aqara Space Web Platform Docs - Solutions Operating Guide](https://asnp.aqara.com/operation-guide)
+- **Next step / Branch:** Return to design for requested changes; proceed to an order when the quotation is confirmed. [Continue to 03 →](#step-03)
+
+### 03 Confirm the Sale and Create the Fulfillment Project {#step-03}
+
+- **Roles**: Sales, Finance and Project Lead.
+- **Tools**: [Aqara Space Web Platform](https://asnp.aqara.com/)
+- **Start when**: The customer agrees to the solution and quotation.
+- **What to do**: 
+  - Generate an order from the agreed solution. 
+  - Check products and amounts.
+  - Record payments and advance-payment deductions.
+  - Retain contracts. 
+  - Generate the project and specify delivery information.
+- **Deliverables**: 
+  - Order, payment and contract records, project and delivery scope.
+  - Enter detailed implementation design after order confirmation.
+- **Related articles**:
+  1. [Aqara Space Web Platform Docs - Orders Operating Guide](https://asnp.aqara.com/operation-guide)
+- **Next step / Branch:** Proceed to detailed design after project creation; continue checking payment and contracts against commercial terms. [Continue to 04 →](#step-04)
+
+## Implementation: Design to Customer Receipt {#implementation}
+
+Implement the agreed experience in the actual home.
+
+### 04 Detail Device Points and Configuration and Assign Work {#step-04}
+
+- **Roles**: Detailed Designer, Project Manager.
+- **Tools**: [Aqara Builder](https://builder.aqara.com/) + [Aqara Space Web Platform](https://asnp.aqara.com/)
+- **Start when**: The order is confirmed and the fulfillment project and scope exist.
+- **What to do**: 
+  - Use the actual site, Studio and physical devices to detail models, installation points, switch relationships and scene configuration, and save a deployable version.
+  - Prepare available drawings and device lists. 
+  - The project manager assigns construction milestones, staff and installation work orders and checks Studio access.
+- **Deliverables**: 
+  - Implementation plan, point drawings, device list and deployment/configuration data.
+  - Installation and commissioning tasks. 
+  - Verify standalone configuration-file delivery against the current version.
+- **Related articles**:
+  1. [Aqara Builder Docs - Creating Space Plans: Floor Plans, Structures, Saving and Export](https://docs.aqara.com/docs/aqara-builder/user-guide/creating-space-plans)
+  2. [Aqara Builder Docs - Placing Smart Devices and Building the Spatial Graph](https://docs.aqara.com/docs/aqara-builder/user-guide/placing-smart-devices-and-spatial-graph)
+  3. [Aqara Builder Docs - Creating App Dashboards and Application Interfaces](https://docs.aqara.com/docs/aqara-builder/user-guide/creating-app-dashboards)
+  4. [Aqara Space Web Platform Docs - Project Control Overview Operating Guide](https://asnp.aqara.com/operation-guide)
+- **Next step / Branch:** Prepare and dispatch stock when designs and tasks are ready; return site changes to design revision. [Continue to 05 →](#step-05)
+
+### 05 Dispatch Stock, Install and Return Unused Items {#step-05}
+
+- **Roles**: Project Manager, Warehouse and Installer.
+- **Tools**: [Aqara Space Web Platform](https://asnp.aqara.com/) + [Aqara Space App](https://docs.aqara.com/docs/aqara-space/overview)
+- **Start when**: Implementation devices, installation tasks and executors are defined.
+- **What to do**: 
+  - After the installation work order requests stock, warehouse staff check inventory, warehouse, products and physical SNs, confirm dispatch and hand over items. 
+  - Install against drawings and confirm installed quantities. For partial installation, request return and process unused items back into stock until the work order is complete.
+- **Deliverables**: Dispatch/SN records, installed consumption, site results and unused-stock returns; work-order status matches physical items.
+- **Related articles**:
+  1. [Aqara Space Web Platform Docs - Project Overview Operating Guide](https://asnp.aqara.com/operation-guide)
+  2. [Aqara Space Web Platform Docs - Stock Out Operating Guide](https://asnp.aqara.com/operation-guide)
+  3. [Aqara Space Web Platform Docs - Stock In Operating Guide](https://asnp.aqara.com/operation-guide)
+  4. [Aqara Space Web Platform Docs - Warehouse and Staff Inventory Transactions Operating Guide](https://asnp.aqara.com/operation-guide)
+- **Next step / Branch:** Proceed to commissioning when all installation is complete; process unused items through the return branch until work orders close. [Continue to 06 →](#step-06)
+
+### 06 Connect Studio, Onboard Devices and Deploy {#step-06}
+
+- **Roles**: Installer, Commissioning Engineer.
+- **Tools**: [Aqara Space App](https://docs.aqara.com/docs/aqara-space/overview) + [Studio](https://docs.aqara.com/docs/aqara-studio/overview) + [Aqara Builder](https://builder.aqara.com/)
+- **Start when**: Installation is complete, devices have power and the phone can reach Studio.
+- **What to do**: 
+  - Connect the phone and Studio on the same LAN using discovery, QR code or IP. 
+  - Verify App account and project before cloud connection. Enable required Bluetooth, Wi-Fi and local-network permissions and onboard devices. 
+  - Select the Builder plan and target Studio, map virtual to physical devices, then write the spatial graph, scenes and automations after all associations are complete.
+- **Deliverables**: 
+  - Onboarded devices, complete point mappings and deployment results.
+  - Checked against actual on-site feedback.
+- **Related articles**:
+  1. [Aqara Space App Docs - Connect to Studio](https://docs.aqara.com/docs/aqara-space/user-guide#connect-aqara-studio)
+  2. [Aqara Space App Docs - Device Onboarding](https://docs.aqara.com/docs/aqara-space/user-guide#device-onboarding)
+  3. [Aqara Space App Docs - Plan Deployment](https://docs.aqara.com/docs/aqara-space/user-guide#solution-deployment)
+  4. [Aqara Builder Docs - Linking Studio, Matching Devices and Deploying On Site](https://docs.aqara.com/docs/aqara-builder/user-guide/linking-studio-matching-devices-and-deploying)
+- **Next step / Branch:** Remain in commissioning if mappings are incomplete or deployment fails; proceed to self-check after verifying real effects. [Continue to 07 →](#step-07)
+
+### 07 Self-Check, Rectify and Request Customer Acceptance (Developing...) {#step-07}
+
+- **Roles**: Commissioning Engineer, Customer.
+- **Tools**: [Aqara Space App](https://docs.aqara.com/docs/aqara-space/overview) + [Aqara Life App](https://docs.aqara.com/docs/life/overview) + [Aqara Builder](https://builder.aqara.com/)
+- **Start when**: All installation work orders are complete and deployment/on-site commissioning is finished.
+- **What to do**: 
+  - Check network quality, device functions, positions and names. Rectify issues and upload the self-check report required before customer acceptance. 
+  - The installer inputs the customer Aqara account and requests acceptance. In [Aqara Life App](https://docs.aqara.com/docs/life/overview/), the customer checks devices, runs scenes, rates the result, and accepts or specifies rectification. 
+  - The installer requests acceptance again after corrections.
+- **Deliverables**: 
+  - Latest self-check report, customer rating, acceptance result and rectification notes.
+- **Related articles**:
+  1. [Aqara Space App Docs - Installation Self-Check](https://docs.aqara.com/docs/aqara-space/user-guide#installation-self-check)
+  2. [Aqara Space App Docs - Customer Acceptance](https://docs.aqara.com/docs/aqara-space/user-guide#customer-acceptance)
+- **Next step / Branch:** Rectify and request acceptance again if failed; formal handover is still a separate step after acceptance. [Continue to 08 →](#step-08)
+
+### 08 Hand Over Studio and Complete Customer Receipt {#step-08}
+
+- **Roles**: Service Provider, Customer.
+- **Tools**: [Aqara Builder](https://builder.aqara.com/) + [Aqara Life App](https://docs.aqara.com/docs/life/overview/)
+- **Start when**: Customer acceptance, final payment and other handover conditions are confirmed.
+- **What to do**: 
+  - After commercial conditions are met, the service provider initiates Studio handover in [Aqara Builder](https://builder.aqara.com/). 
+  - The customer receives it in [Aqara Life App](https://docs.aqara.com/docs/life/overview/) and chooses their destination project. As described in the App manual, Studio then belongs to the customer and the original provider becomes the technical support provider.
+- **Deliverables**: 
+  - Customer receipt and Studio ownership handover, with the ongoing service relationship established. 
+  - Acceptance and formal transfer are separate checkpoints.
+- **Related articles**:
+  - [Aqara Builder Docs - Managing Studio, Project Members and Deployed Resources](https://docs.aqara.com/docs/aqara-builder/user-guide/managing-studio-and-members)
+- **Next step / Branch:** Begin daily use after receipt; the original provider supports the home under the service relationship. [Continue to 09 →](#step-09)
+
+## Use: Daily Experience and Ongoing Service {#service}
+
+Resolve issues using the home model and live states.
+
+### 09 Use the Home and Continue Improving the Experience {#step-09}
+
+- **Roles**: Customer, Family Members, Service Team.
+- **Tools**: [Aqara Life App](https://docs.aqara.com/docs/life/overview/) + [Aqara Builder](https://builder.aqara.com/) + [Aqara Studio](https://docs.aqara.com/docs/aqara-studio/overview/)
+- **Start when**: The customer has received Studio and started daily use.
+- **What to do**: 
+  - Customers view/control devices and use scenes. Actual habits and site changes generate adjustment needs. 
+  - Within applicable permissions, staff check configuration, model and spatial graph and validate changes. Detailed models represent the as-built home; Live mode corresponds to physical states.
+- **Deliverables**: 
+  - Usable scenes/interfaces, verified configuration changes and spatial/device updates requiring synchronization. 
+  - Full as-built capture and automatic backfill still need verification.
+- **Related articles**:
+  1. [Aqara Builder Docs - Designing Scenes and Automations and Validating 3D Effects](https://docs.aqara.com/docs/aqara-builder/user-guide/designing-scenes-and-automations)
+  2. [Aqara Builder Docs - Creating App Dashboards and Application Interfaces](https://docs.aqara.com/docs/aqara-builder/user-guide/creating-app-dashboards)
+  3. [Aqara Builder Docs - Applying for and Performing Remote Access](https://docs.aqara.com/docs/aqara-builder/user-guide/applying-for-remote-access)
+- **Next step / Branch:** Take experience-adjustment needs into service; otherwise continue daily use. [Continue to 10 →](#step-10)
+
+### 10 Authorize Remote Service and Arrange Site Assistance {#step-10}
+
+- **Roles**: Customer, Support, On-Site Staff.
+- **Tools**: [Aqara Life App](https://docs.aqara.com/docs/life/overview/) + [Aqara Builder](https://builder.aqara.com/) + [Aqara Space Web Platform](https://asnp.aqara.com/) + [Aqara Space App](https://docs.aqara.com/docs/aqara-space/overview/)
+- **Start when**: The customer reports an issue requiring professional assistance or on-site coordination.
+- **What to do**: 
+  - When remote requests are allowed, the provider requests a time-limited session in [Aqara Builder](https://builder.aqara.com/). The customer approves or rejects in [Aqara Life App](https://docs.aqara.com/docs/life/overview/). 
+  - During valid authorization, diagnose using the home model, graph and live states; arrange site work if needed and capture results. 
+  - Customers may end access early. Verify and retain the outcome.
+- **Deliverables**: 
+  - Authorization status, handling and verification results, and required configuration/model updates. 
+  - Allowing requests does not grant authorization for this session.
+- **Related articles**:
+  1. [Aqara Builder Docs - Applying for and Performing Remote Access](https://docs.aqara.com/docs/aqara-builder/user-guide/applying-for-remote-access)
+  2. [Aqara Builder Docs - Designing Scenes and Automations and Validating 3D Effects](https://docs.aqara.com/docs/aqara-builder/user-guide/designing-scenes-and-automations)
+  3. [Aqara Space Web Platform Docs - Project Overview Operating Guide](https://asnp.aqara.com/operation-guide)
+- **Next step / Branch:** Verify remotely resolved issues; assign a site task when needed. Update records and return to use after completion. [Return to Daily Use →](#step-09)
+
+## Tool Responsibilities and Supporting Articles {#tools}
+
+- **Aqara Space Web Platform** organizes customers, orders, projects and fulfillment; 
+- **Aqara Builder** handles design, graphs, configuration and professional management; 
+- **Aqara Space App** supports on-site implementation;
+-  **Aqara Life App** supports customer use, acceptance, receipt and authorization; 
+- **Aqara Studio** runs on-site devices and provides feedback.
+
+<details>
+<summary>Store Operations and Warehouse Support</summary>
+
+- Business Setup
+  -  [Aqara Space Web Platform Docs - Operations Administration Overview](https://asnp.aqara.com/operation-guide)
+  - [Aqara Space Web Platform Docs - To-Dos Operating Guide](https://asnp.aqara.com/operation-guide)
+- Material Supply and Traceability
+  - [Aqara Space Web Platform Docs - Stock In Operating Guide](https://asnp.aqara.com/operation-guide)
+  - [Aqara Space Web Platform Docs - Stock Transfers Operating Guide](https://asnp.aqara.com/operation-guide)
+  - [Aqara Space Web Platform Docs - Stocktaking Operating Guide](https://asnp.aqara.com/operation-guide)
+  - [Aqara Space Web Platform Docs - Warehouse and Staff Inventory Transactions Operating Guide](https://asnp.aqara.com/operation-guide)
+
+</details>
+
+<details>
+<summary>Builder Creation and Resource Support</summary>
+
+- [Aqara Builder - Getting Started with Builder: Projects and Agent](https://docs.aqara.com/docs/aqara-builder/user-guide/getting-started-with-builder)
+- [Aqara Builder - Creating Space Plans: Floor Plans, Structures, Saving and Export](https://docs.aqara.com/docs/aqara-builder/user-guide/creating-space-plans)
+- [Aqara Builder - Placing Smart Devices and Building the Spatial Graph](https://docs.aqara.com/docs/aqara-builder/user-guide/managing-studio-and-members)
+- [Aqara Builder - Plugins, Assets and Templates](https://docs.aqara.com/docs/aqara-builder/user-guide/plugins-assets-and-templates)
+
+</details>
+
+## Five Important Handover Distinctions {#gates}
+
+| Checkpoint | What to Confirm Separately |
+| --- | --- |
+| Stock Dispatch vs. Installation | Dispatch records material handover. Confirm actual installed quantities and return unused stock; dispatch alone does not establish installation completion. |
+| Onboarding vs. Deployment | Onboarding connects devices to Studio. Deployment also maps planned to physical devices and writes the spatial graph, scenes and automations. |
+| Saving vs. Running | Saving records a design version. Deployment, execution feedback and on-site verification establish operation. A successful spatial save may still retain the last successfully generated graph. |
+| Acceptance vs. Handover | Acceptance checks results and rectification; customers may trial as members. Formal handover completes the ownership transfer described in the App manual. |
+| Allowing Requests vs. Authorizing a Session | The switch allows service requests. Access is granted for the approved period only after the customer approves this request, and can be ended early. |

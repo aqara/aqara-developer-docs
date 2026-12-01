@@ -1,49 +1,107 @@
 ---
 title: "Builder Overview"
-description: "Builder is Aqara's product suite for smart space content discovery, solution creation, deployment, and management, including Community, Builder Lab, and Studio Manager."
-keywords: ["Aqara Docs", "Aqara Builder", "Builder Overview", "Builder Lab", "Studio Manager"]
+description: "How Aqara Builder turns customer requirements into space plans, scenes and automations, and App dashboards, deploys them to a real home's Studio, and works with the Space platform, Space App, and Life App."
+keywords: ["Aqara Docs", "Aqara Builder", "Builder Overview", "space plans", "spatial graph", "Studio"]
 ---
-# Overview
+
+# Builder Overview
 
 ## What is Builder?
 
-Builder is a set of tools for cultivating whole-home smart ideas, creating and deploying designs, and managing completed projects. It includes Community, Builder Lab, and Studio Manager.
+Builder is an AI-assisted platform for designing, deploying, and managing smart spaces. It helps designers, installers, and technical support teams turn customer requirements into space plans, device points, scenes and automations, and App control interfaces, then apply them to a real home's Studio.
 
-Whether you want to create a whole-home smart space, design your own solution, or deploy an existing design to a real project, Builder provides the tools you need.
+Before a sale, you can use a concept plan and 3D preview to show the intended smart-home experience. After the customer confirms the order, you can refine the design, match devices, and deploy against the site, the Studio, and the actual devices. After handover, you can keep checking operating status, adjust the experience, and provide support.
 
-## What can Community, Builder Lab, and Studio Manager do?
+## What can each Builder module do?
 
-| Tool | What it does |
+Builder organizes a customer's home—its plans, dashboards, Studio, and collaboration—as a **project**. Agent assists using the current project and the object you have open.
+
+| Module | What it does |
 | --- | --- |
-| Community | Discover and browse whole-home smart content and explore design ideas for different spaces. |
-| Builder Lab | Create space plans, scenes, automations, and Application UIs, then deploy them to a Studio. |
-| Studio Manager | Manage projects, Studios, Studio members, resources, history, and the UIs assigned to members. |
+| Home and Aqara Agent | Start from a requirement. Use conversation to suggest devices, create scenes, and generate dashboards, and review progress and results |
+| Space Plans | Create or import a floor plan, draw the structure, place furniture and devices, set device points and control relationships, save versions, and export drawings and models |
+| Scenes and automations | Design actions, triggers, and conditions from the plan's devices, review the logic, and run a simulation |
+| App Dashboard | Generate, preview, and adjust the control interface the customer uses, and deploy it to the relevant Studio members |
+| Studio | Link the on-site Studio, match devices and deploy, and view resources, history, and operating status |
+| Project members and settings | Maintain project information and organize collaboration by role and permission. Project membership and access to a single Studio are managed separately |
+| Plugins, assets, and templates | Find available resources, obtain and assign plugins, and reuse existing designs |
 
-You can use the three modules separately or together. Find inspiration in Community, complete your design in Builder Lab, and manage real projects in Studio Manager.
+## How do I start a whole-home smart space?
 
-## How can Builder help me get started with a whole-home smart space?
+Create or open the customer's project, then start from an example or a blank plan. If you already have floor-plan materials, import the reference image and calibrate the scale, then place rooms, furniture, and devices. If a Studio and devices are already available, you can continue the design from the on-site devices.
 
-Start in Community to explore whole-home smart ideas and design approaches. Then use Builder Lab to create your own space plan from scratch.
+Before you send a requirement to Agent, open the target plan or dashboard and confirm the current project. After generation, check the actual content on the business page, review it, and save the result.
 
-If you already have an Aqara Studio and smart devices, you can also sync the devices connected to your Studio into Builder Lab and continue designing with your existing devices.
+## How do pre-sales concept design and implementation design differ?
 
-## What tools does Builder provide for creating a whole-home smart design?
+| Stage | Question it answers | Main results |
+| --- | --- | --- |
+| Pre-sales concept design | What experience does the customer want? Do the space, device combination, and scenes match the requirement? | Concept space plan, device combination, scenes, and 3D preview |
+| Implementation design | How will the site be installed, configured, and operated? How do plan points map to real devices? | Refined device points, control relationships, installation drawings, device list, and deployment configuration |
 
-Builder Lab provides two types of design tools: Space Plan and Application UI.
+After the customer confirms the plan and the order, continue the design against real dimensions, installation conditions, actual models, and the target Studio. A preview used for discussion still has to be applied to the real home through device matching, configuration delivery, and on-site commissioning.
 
-In Space Plan, you can draw the floor plan, add furniture and smart devices, set up light strips and switch controls, and design scenes and automations. In Application UI, you can create interfaces that Studio members can view and control.
+## Why build a spatial graph?
 
-## How do I deploy and manage an existing whole-home smart design?
+A spatial graph organizes **rooms, functional zones, devices, and the relationships among them** into context that AI can understand. It tells AI where a device is, which space it belongs to, and how devices supply power or control one another.
 
-You can deploy a space plan to a Studio. Before deployment, Builder matches the devices in your plan with the actual devices in the Studio.
+| Relationship | Example | What it enables |
+| --- | --- | --- |
+| Space to space | The living room contains a seating area and a dining area | Understand the room and activity area the user means |
+| Device to space | The floor lamp is in the living-room seating area | Find the correct device and avoid choosing one in another room |
+| Device to device | A standard floor lamp is powered by a smart switch | Identify the control device that must actually run the action |
 
-You can deploy an Application UI to selected Studio members. After deployment, use Studio Manager to view or change the UI assigned to each member and to manage related projects, Studios, members, resources, and history.
+For “turn off the living-room floor lamp when leaving home,” AI can use the graph to find the lamp and the switch that powers it, then create the action from the device's real capabilities. The graph supplies relationships. Device capabilities decide which operations can run. Triggers and conditions are defined in the scene and automation design.
 
-## What is the difference between Space Plan and Application UI?
+**A 3D model helps people understand the space and the effect. A spatial graph helps AI understand objects and relationships.** While designing, enter accurate room names, device names, and positions, and save the control relationships. During deployment, associate plan points with real devices.
 
-Space Plan covers the floor plan, furniture, device placement, scenes, and automations. It is deployed to a Studio. Before deployment, you must match the devices in the plan with the actual devices in the Studio.
+## How do scenes, automations, and 3D preview work together?
 
-Application UI controls the interface that users see and operate. It is deployed to specific members of a Studio. Device matching is not required, but the members must first be added in Studio Manager.
+A scene groups device actions or target states. For example, “when watching a movie, turn off the main light and adjust the other lights.” An automation adds what triggers that scene and which conditions must be met.
 
-Space Plan and Application UI are separate modules, so you can create and deploy them independently.
+In the current space plan, describe the requirement to Agent, check the devices and actions it uses, then open Scene Builder to preview it. Use 2D, the simple model, the detailed model, and different viewpoints to check the space and the effect. Use device states and execution feedback to check the linkage.
 
+Simulation is for design review. Live mode, after you connect a Studio, shows real device states. Before a demo or a debugging session, confirm whether the page shows **Simulation mode** or **Live mode**.
+
+## How do a space plan and an App dashboard differ?
+
+| | Space plan | App dashboard |
+| --- | --- | --- |
+| Focus | Floor plan, furniture, device points, spatial graph, and scenes and automations | The interface, controls, and states the customer sees and uses |
+| Main use | Express the spatial design and map the configuration to on-site devices | Provide a daily entry for checking status and running actions |
+| Deploy to | A specified Studio | The relevant members of a specified Studio |
+| Check before deploy | Device matching, references, and capabilities | Interface content, target Studio, and receiving members |
+
+The two results can be created and deployed separately. After an App dashboard is generated, check the rooms, controls, and copy in the actual preview one by one. A simulated preview still needs to be checked against real data and on-site use.
+
+## I already have a design. How do I deploy it to a real home?
+
+1. Save the plan and confirm the version and target project.
+2. Connect the correct Studio through the cloud or locally.
+3. Check plan points against the actual devices, review automatic matching, and manually correct unmatched or mismatched devices.
+4. Check references, device capabilities, and permissions, confirm the scope, and deploy.
+5. Review the delivery result and Studio resources, then verify key devices and scenes on site.
+
+**Saving the design, matching devices, and deploying the plan are three different steps.** Saving records the result. Matching identifies the real device that will run the action. Deploying applies the confirmed content to the Studio. The actual effect is confirmed by execution feedback and on-site verification.
+
+## After handover, how do I manage and maintain the customer's home?
+
+In the project's Studio list, find the target Studio and review deployed resources, history, members, and settings. To check live operation, connect the Studio and use Live mode together with the home model, spatial graph, and device states to locate the issue.
+
+Revise the design to match the final installation so later checks and debugging stay close to the real home. Device control, configuration changes, and remote service should stay within the relevant permissions and a valid authorization.
+
+## How do Builder, the Space platform, Space App, and Life App work together?
+
+| Tool | Role in the overall flow |
+| --- | --- |
+| Builder | Spatial and device design, the spatial graph, scenes, interfaces, deployment, and professional management |
+| Space platform | Customers, quotes, orders, projects, work orders, and warehouse fulfillment |
+| Space App | On-site tasks, connecting Studio, device onboarding, associating and deploying, and installation commissioning |
+| Life App | The customer's daily use, and, where the flow applies, acceptance, handover, and service authorization |
+| Studio | Connects real devices, runs configuration and linkage, and provides status and execution feedback |
+
+In the business flow, you can complete the concept design and quote first. After the order is confirmed, refine the design and organize installation, then onboard devices, deploy and commission, run acceptance, and complete handover. After that, the customer uses the home and support continues.
+
+## Where do I find plugins and templates?
+
+In **Plugins**, browse plugin descriptions, versions, and supported clients. In **My Assets**, view and assign assets you already have. While creating, you can use the templates and marketplace resources that are currently available. After reuse, check that the rooms, devices, scenes, or interface bindings fit this project.
