@@ -187,25 +187,9 @@
     "message": "功能",
     "description": "The label for category 'Features' in sidebar 'aqaraDeveloperSidebar'"
   },
-  "sidebar.aqaraBuilderSidebar.category.Builder Lab": {
-    "message": "Builder 工坊",
-    "description": "The label for category 'Builder Lab' in sidebar 'aqaraBuilderSidebar'"
-  },
-  "sidebar.aqaraBuilderSidebar.category.Space Plan": {
-    "message": "空间规划",
-    "description": "The label for category 'Space Plan' in sidebar 'aqaraBuilderSidebar'"
-  },
-  "sidebar.aqaraBuilderSidebar.category.Layout and Device Placement": {
-    "message": "户型与点位设计",
-    "description": "The label for category 'Layout and Device Placement' in sidebar 'aqaraBuilderSidebar'"
-  },
-  "sidebar.aqaraBuilderSidebar.category.Application UI": {
-    "message": "界面设计",
-    "description": "The label for category 'Application UI' in sidebar 'aqaraBuilderSidebar'"
-  },
-  "sidebar.aqaraBuilderSidebar.category.Studio Manager": {
-    "message": "Studio 站点管理",
-    "description": "The label for category 'Studio Manager' in sidebar 'aqaraBuilderSidebar'"
+  "sidebar.aqaraBuilderSidebar.category.User Guide": {
+    "message": "用户指南",
+    "description": "The label for category 'User Guide' in sidebar 'aqaraBuilderSidebar'"
   },
   "sidebar.aqaraOpenLinkSidebar.category.Aqara Standard Protocol Modules": {
     "message": "Aqara 标准协议模组",
