@@ -1,0 +1,306 @@
+---
+title: "DIA 工具链用户旅程"
+description: "按售前、实施与使用服务组织 DIA 工具链入口：说明每一步何时开始、由谁处理、交出什么，以及接下来去哪里。"
+keywords: ["Aqara 文档", "DIA 工具链", "用户旅程", "Builder", "Space", "Studio"]
+sidebar_label: "DIA 工具链用户旅程"
+---
+
+# DIA 工具链用户旅程
+
+一套家庭，沿着这条流程完成设计、交付与服务。先找到自己所在的业务节点，再查看该节点需要的功能文章。本篇按流程组织入口：每一步说明何时开始、由谁处理、交出什么，以及接下来去哪里。
+
+## 全流程导航 {#flow}
+
+从左到右经过售前、实施与使用服务；每列自上而下推进。点击流程节点查看交接要求，再进入对应功能文章。
+
+<div className="dia-process-map">
+  <div className="dia-process-column">
+    <a className="dia-phase-name" href="#presales">
+      <small>阶段 01</small>
+      <strong>售前：从需求到成交</strong>
+    </a>
+    <ol>
+      <li><a href="#step-01"><span>01</span>客户需求</a></li>
+      <li><a href="#step-02"><span>02</span>概念设计与报价</a></li>
+      <li><a href="#step-03"><span>03</span>订单与项目</a></li>
+    </ol>
+    <div className="dia-phase-output">
+      <small>阶段成果</small>
+      概念空间 / 设备组合 / 场景 / 简模预览
+    </div>
+  </div>
+  <div className="dia-process-column">
+    <a className="dia-phase-name" href="#implementation">
+      <small>阶段 02</small>
+      <strong>实施：从设计到客户接收</strong>
+    </a>
+    <ol>
+      <li><a href="#step-04"><span>04</span>深化与派单</a></li>
+      <li><a href="#step-05"><span>05</span>备货出库与安装</a></li>
+      <li><a href="#step-06"><span>06</span>入网、关联与部署</a></li>
+      <li><a href="#step-07"><span>07</span>自检与客户验收 (开发中...)</a></li>
+      <li><a href="#step-08"><span>08</span>Studio 正式移交</a></li>
+    </ol>
+    <div className="dia-phase-output">
+      <small>阶段成果</small>
+      深化配置与点位图 → 安装部署 → 竣工家庭模型
+    </div>
+  </div>
+  <div className="dia-process-column">
+    <a className="dia-phase-name" href="#service">
+      <small>阶段 03</small>
+      <strong>使用：从日常体验到持续服务</strong>
+    </a>
+    <ol>
+      <li><a href="#step-09"><span>09</span>日常使用与优化</a></li>
+      <li><a href="#step-10"><span>10</span>授权服务与问题处理</a></li>
+    </ol>
+    <div className="dia-phase-output">
+      <small>阶段成果</small>
+      客户使用 / 实时状态 / 场景优化 / 服务结果
+    </div>
+  </div>
+</div>
+
+:::tip 反馈回流
+- 验收不通过 → 整改与调试；
+- 现场变更 → 修订设计；
+- 使用问题 → 授权服务 → 验证后继续使用。
+:::
+
+**已有业务进度，可以从中途进入**
+
+- 客户已确认方案 → [生成订单与项目](#step-03)
+- 现场已安装 → [连接、入网与部署](#step-06)
+- 客户已验收 → [正式移交](#step-08)
+- 已交付家庭需要帮助 → [远程服务](#step-10)
+
+## 售前：从需求到成交 {#presales}
+
+先交出客户看得懂的概念方案。
+
+### 01 接住客户需求 {#step-01}
+
+- **参与角色**：销售、客户。
+- **工具**：[Aqara Space Web 平台](https://asnp.aqara.com/)
+- **从这里开始**：新客户咨询，或已有客户提出新的房屋需求。
+- **要做什么**：
+  - 客户咨询后，先建立客户与房屋档案，记录需求、装修状态和跟进情况；
+  - 需要量房、勘察时派现场任务，人员完成并保存现场结果。
+- **交出什么**：
+  - 客户、房屋、需求与现场资料。
+  - 明确的下一次跟进安排。
+- **阅读相关文档**：
+  1. [Aqara Space 门店操作手册 - 客户 操作指引](https://asnp.aqara.com/operation-guide)
+  2. [Aqara Space 门店操作手册 - 项目总控 操作指引](https://asnp.aqara.com/operation-guide)
+  3. [Aqara Space 门店操作手册 - 待办 操作指引](https://asnp.aqara.com/operation-guide)
+- **下一步 / 分支：** 需求充分后进入方案设计；资料不足则继续跟进或派现场任务。 [继续到 02 →](#step-02)
+
+### 02 设计概念方案，沟通体验与报价 {#step-02}
+
+- **参与角色**：设计师、销售、客户。
+- **工具**：[Aqara Builder](https://builder.aqara.com/) + [Aqara Space Web 平台](https://asnp.aqara.com/)
+- **从这里开始**：已明确客户、房屋及初步需求；有户型或现场资料。
+- **要做什么**：
+  - 在 Builder 创建空间、设备组合与场景，用简模和 3D 预览帮助客户理解效果；
+  - 利用空间图谱组织房间、点位与设备关系，供 AI 理解。
+  - 在 Space Web 平台 按客户房屋制作方案与快速报价，核对产品、收费与预算。
+- **交出什么**：
+  - 概念空间方案、设备组合、场景预览及报价；
+  - 客户明确希望购买的方案。
+- **阅读相关文档**：
+  1. [Aqara Builder - 创建空间方案：户型、结构、保存与导出](https://docs.aqara.com/zh/docs/aqara-builder/user-guide/creating-space-plans)
+  2. [Aqara Builder - 布置智能设备，构建空间图谱](https://docs.aqara.com/zh/docs/aqara-builder/user-guide/placing-smart-devices-and-spatial-graph)
+  3. [Aqara Builder - 设计场景与自动化，验证三维效果](https://docs.aqara.com/zh/docs/aqara-builder/user-guide/designing-scenes-and-automations)
+  4. [Aqara Space 门店操作手册 - 方案 操作指引](https://asnp.aqara.com/operation-guide)
+- **下一步 / 分支：** 客户要求修改则返回设计；确认报价后进入订单。 [继续到 03 →](#step-03)
+
+### 03 确认成交，生成订单与履约项目 {#step-03}
+
+- **参与角色**：销售、财务、项目负责人。
+- **工具**：[Aqara Space Web 平台](https://asnp.aqara.com/)
+- **从这里开始**：客户认可方案与报价，进入成交确认。
+- **要做什么**：
+  - 选择成交方案生成订单。
+  - 核对产品与金额。
+  - 记录收款和预收款抵扣。
+  - 保存合同。
+  - 由订单生成项目，明确项目交付信息。
+- **交出什么**：
+  - 订单、收款与合同记录、项目及交付范围。
+  - 客户确认订单后进入实施深化。
+- **阅读相关文档**：
+  - [Aqara Space 门店操作手册 - 订单 操作指引](https://asnp.aqara.com/operation-guide)
+- **下一步 / 分支：** 订单生成项目后进入深化；收款、合同按商务条件继续核对。 [继续到 04 →](#step-04)
+
+## 实施：从设计到客户接收 {#implementation}
+
+把确认的体验落到真实家庭。
+
+### 04 深化点位与配置，组织实施任务 {#step-04}
+
+- **参与角色**：深化设计师、项目经理。
+- **工具**：[Aqara Builder](https://builder.aqara.com/) + [Aqara Space Web 平台](https://asnp.aqara.com/)
+- **从这里开始**：订单已确认，已生成履约项目与交付范围。
+- **要做什么**：
+  - 结合真实现场、Studio 和实际设备，细化型号、安装位置、开关控制关系与场景配置，保存可部署版本；
+  - 准备可用的图纸与设备清单。
+  - 项目经理安排施工节点、执行人员和安装工单，核对项目成员的 Studio 权限。
+- **交出什么**：
+  - 实施方案、点位图与设备清单、配置及部署所需数据.
+  - 安装与调试任务。
+  - 配置独立文件的交付方式按当前版本核对。
+- **阅读相关文档**：
+  1. [Aqara Builder - 创建空间方案：户型、结构、保存与导出](https://docs.aqara.com/zh/docs/aqara-builder/user-guide/creating-space-plans)
+  2. [Aqara Builder - 布置智能设备，构建空间图谱](https://docs.aqara.com/zh/docs/aqara-builder/user-guide/placing-smart-devices-and-spatial-graph)
+  3. [Aqara Builder - 创建 App 看板与应用界面](https://docs.aqara.com/zh/docs/aqara-builder/user-guide/creating-app-dashboards)
+  4. [Aqara Space 门店操作手册 - 项目总控 操作指引](https://asnp.aqara.com/operation-guide)
+- **下一步 / 分支：** 深化成果和任务就绪后备货出库，现场变更回到设计修订。 [继续到 05 →](#step-05)
+
+### 05 备货出库，安装并处理余料 {#step-05}
+
+- **参与角色**：项目经理、仓储、安装人员。
+- **工具**：[Aqara Space Web 平台](https://asnp.aqara.com/) + [Aqara Space App](https://docs.aqara.com/zh/docs/aqara-space/overview/)
+- **从这里开始**：已确定实施设备、安装任务及执行人员。
+- **要做什么**：
+  - 安装工单申请备货后，由仓储核对库存、仓库、产品与实物 SN，确认出库并交给执行人员；
+  - 安装人员按图施工，确认实际安装数量。部分安装后的未用产品走申请退回与返库入库，直到工单完结。
+- **交出什么**：出库及 SN 记录、安装消耗、现场结果和余料返库；工单状态与实物一致。
+- **阅读相关文档**：
+  1. [Aqara Space 门店操作手册 - 项目总控 操作指引](https://asnp.aqara.com/operation-guide)
+  2. [Aqara Space 门店操作手册 - 出库 操作指引](https://asnp.aqara.com/operation-guide)
+  3. [Aqara Space 门店操作手册 - 入库操作指引](https://asnp.aqara.com/operation-guide)
+  4. [Aqara Space 门店操作手册 - 库存流水与人员库存流水 操作指引](https://asnp.aqara.com/operation-guide)
+- **下一步 / 分支：** 全部安装完成后进入调试；余料进入返库分支，直到安装工单完结。 [继续到 06 →](#step-06)
+
+### 06 连接 Studio，设备入网与方案部署 {#step-06}
+
+- **参与角色**：安装人员、调试人员。
+- **工具**：[Aqara Space App](https://docs.aqara.com/zh/docs/aqara-space/overview/) + [Studio](https://docs.aqara.com/zh/docs/aqara-studio/overview/) + [Aqara Builder](https://builder.aqara.com/)
+- **从这里开始**：现场安装完成、设备上电；手机能访问目标 Studio。
+- **要做什么**：
+  - 手机与 Studio 在同一局域网，按发现、二维码或 IP 方式连接。
+  - 核对当前 App 账号和项目后连云；开启所需蓝牙、Wi-Fi 与本地网络权限，完成设备入网。
+  - 选择 Builder 方案和目标 Studio，将虚拟设备对应到真实设备，全部关联后写入空间图谱、场景与自动化。
+- **交出什么**：
+  - 已入网设备、完整点位映射与部署结果；
+  - 现场反馈核对实际效果。
+- **阅读相关文档**：
+  1. [Aqara Space App - 连接 Aqara Studio](https://docs.aqara.com/zh/docs/aqara-space/user-guide#%E8%BF%9E%E6%8E%A5-aqara-studio)
+  2. [Aqara Space App - 设备入网](https://docs.aqara.com/zh/docs/aqara-space/user-guide#%E8%AE%BE%E5%A4%87%E5%85%A5%E7%BD%91)
+  3. [Aqara Space App - 方案部署](https://docs.aqara.com/zh/docs/aqara-space/user-guide#%E6%96%B9%E6%A1%88%E9%83%A8%E7%BD%B2)
+  4. [Aqara Builder - 关联 Studio，匹配设备并完成现场部署](https://docs.aqara.com/zh/docs/aqara-builder/user-guide/linking-studio-matching-devices-and-deploying)
+- **下一步 / 分支：** 关联不全或部署异常时留在调试；核对真实效果后进入自检。 [继续到 07 →](#step-07)
+
+### 07 自检整改，提交客户验收 (开发中...) {#step-07}
+
+- **参与角色**：调试人员、客户。
+- **工具**：[Aqara Space App](https://docs.aqara.com/zh/docs/aqara-space/overview/) + [Aqara Life App](https://docs.aqara.com/zh/docs/life/overview/) + [Aqara Builder](https://builder.aqara.com/)
+- **从这里开始**：安装工单全部完结，部署和现场调试已完成。
+- **要做什么**：
+  - 安装工单全部完结后，按自检流程检查网络质量、设备功能、位置与名称，整改并上传报告；以报告作为发起客户验收的前置。
+  - 安装方填写客户 Aqara 账号发起验收，客户在 [Aqara Life App](https://docs.aqara.com/zh/docs/life/overview/) 检查设备、执行场景并评分，通过或填写整改要求；
+  - 安装方在整改后可重新发起验收。
+- **交出什么**：
+  - 最新、客户评分与验收结果、整改说明。
+- **阅读相关文档**：
+  1. [Aqara Space App - 安装自检](https://docs.aqara.com/zh/docs/aqara-space/user-guide#%E5%AE%89%E8%A3%85%E8%87%AA%E6%A3%80)
+  2. [Aqara Space App - 客户验收](https://docs.aqara.com/zh/docs/aqara-space/user-guide#%E5%AE%A2%E6%88%B7%E9%AA%8C%E6%94%B6)
+- **下一步 / 分支：** 未通过则整改并重新发起验收；通过后仍需另行正式移交。 [继续到 08 →](#step-08)
+
+### 08 正式移交 Studio，完成客户接收 {#step-08}
+
+- **参与角色**：服务商、客户。
+- **工具**：[Aqara Builder](https://builder.aqara.com/) + [Aqara Life App](https://docs.aqara.com/zh/docs/life/overview/)
+- **从这里开始**：客户验收与尾款等交付条件已确认。
+- **要做什么**：
+  - 验收与尾款等商务条件确认后，服务商在 [Aqara Builder](https://builder.aqara.com/) 发起 Studio 交付；
+  - 客户在 [Aqara Life App](https://docs.aqara.com/zh/docs/life/overview/) 接收，选择加入自己的项目。按 APP 手册描述，接收后 Studio 归属客户，原服务商转为服务者。
+- **交出什么**：
+  - 客户接收结果与 Studio 归属交接；明确后续服务关系。
+  - 验收通过和正式移交是两个独立节点。
+- **阅读相关文档**：
+  - [Aqara Builder - 管理 Studio、项目成员与已部署资源](https://docs.aqara.com/zh/docs/aqara-builder/user-guide/managing-studio-and-members)
+- **下一步 / 分支：** 客户接收完成后进入日常使用，原服务商按服务关系承接支持。 [继续到 09 →](#step-09)
+
+## 使用：从日常体验到持续服务 {#service}
+
+结合家庭模型与实时状态解决问题。
+
+### 09 日常使用，持续完善家庭体验 {#step-09}
+
+- **参与角色**：客户、家庭成员、服务团队。
+- **工具**：[Aqara Life App](https://docs.aqara.com/zh/docs/life/overview/) + [Aqara Builder](https://builder.aqara.com/) + [Aqara Studio](https://docs.aqara.com/zh/docs/aqara-studio/overview/)
+- **从这里开始**：客户已接收，家庭进入日常使用。
+- **要做什么**：
+  - 客户日常查看和控制设备、使用场景；真实习惯与现场变化形成调整需求。
+  - 服务人员在适用权限下核对配置、模型和空间图谱，验证调整。精模用于表达竣工家庭，Live mode 用于对应真实设备状态。
+- **交出什么**：
+  - 客户可用的场景与界面、经过验证的配置调整，以及需同步的空间和设备变化。
+  - 完整竣工采集与自动回填仍需核验。
+- **阅读相关文档**：
+  1. [Aqara Builder - 设计场景与自动化，验证三维效果](https://docs.aqara.com/zh/docs/aqara-builder/user-guide/designing-scenes-and-automations)
+  2. [Aqara Builder - 创建 App 看板与应用界面](https://docs.aqara.com/zh/docs/aqara-builder/user-guide/creating-app-dashboards)
+  3. [Aqara Builder - 申请并执行远程访问](https://docs.aqara.com/zh/docs/aqara-builder/user-guide/applying-for-remote-access)
+- **下一步 / 分支：** 体验调整需求进入服务；不涉及故障时继续日常使用。 [继续到 10 →](#step-10)
+
+### 10 授权远程服务，必要时到场处理 {#step-10}
+
+- **参与角色**：客户、技术支持、现场人员。
+- **工具**：[Aqara Life App](https://docs.aqara.com/zh/docs/life/overview/) + [Aqara Builder](https://builder.aqara.com/) + [Aqara Space Web 平台](https://asnp.aqara.com/) + [Aqara Space App](https://docs.aqara.com/zh/docs/aqara-space/overview/)
+- **从这里开始**：客户提出问题；需要专业服务或现场配合。
+- **要做什么**：
+  - 客户允许远程服务后，服务者在 Aqara Builder 发起带时长的申请；客户在 Aqara Life App 同意或拒绝。
+  - 授权有效期间，结合家庭模型、图谱与实时状态定位问题；需要到场时安排任务并反馈现场结果。
+  - 客户可提前结束授权，处理结果需验证并留存。
+- **交出什么**：
+  - 授权状态、问题处理及验证结果；同步需要变更的配置与模型信息。
+  - 允许申请开关开启，不等于已获得本次访问授权。
+- **阅读相关文档**：
+  1. [Aqara Builder - 申请并执行远程访问](https://docs.aqara.com/zh/docs/aqara-builder/user-guide/applying-for-remote-access)
+  2. [Aqara Builder - 设计场景与自动化，验证三维效果](https://docs.aqara.com/zh/docs/aqara-builder/user-guide/designing-scenes-and-automations)
+  3. [Aqara Space 门店操作手册 - 项目总控 操作指引](https://asnp.aqara.com/operation-guide)
+- **下一步 / 分支：** 远程可解决则验证结果；需到场则派现场任务；完成后更新相应记录并回到使用。 [返回日常使用 →](#step-09)
+
+## 工具分工与贯穿全程的支持文章 {#tools}
+
+- **Aqara Space Web 平台** 组织客户、订单、项目与履约；
+- **Aqara Builder** 负责设计、图谱、配置与专业管理；
+- **Aqara Space App** 承接现场实施；
+- **Aqara Life App** 承接客户使用、验收接收及授权；
+- **Aqara Studio** 负责现场设备运行与反馈。
+
+<details>
+<summary>门店运营与仓储支持</summary>
+
+- 业务基础配置
+  - [Aqara Space 门店操作手册 - 运营后台功能介绍](https://asnp.aqara.com/operation-guide)
+  - [Aqara Space 门店操作手册 - 待办 操作指引](https://asnp.aqara.com/operation-guide)
+- 物资供应与追溯
+  - [Aqara Space 门店操作手册 - 入库操作指引](https://asnp.aqara.com/operation-guide)
+  - [Aqara Space 门店操作手册 - 调拨 操作指引](https://asnp.aqara.com/operation-guide)
+  - [Aqara Space 门店操作手册 - 盘点 操作指引](https://asnp.aqara.com/operation-guide)
+  - [Aqara Space 门店操作手册 - 库存流水与人员库存流水 操作指引](https://asnp.aqara.com/operation-guide)
+
+</details>
+
+<details>
+<summary>Builder 创作与资源支持</summary>
+
+- [Aqara Builder - 开始使用 Builder：项目与 Agent](https://docs.aqara.com/zh/docs/aqara-builder/user-guide/getting-started-with-builder)
+- [Aqara Builder - 创建空间方案：户型、结构、保存与导出](https://docs.aqara.com/zh/docs/aqara-builder/user-guide/creating-space-plans)
+- [Aqara Builder - 管理 Studio、项目成员与已部署资源](https://docs.aqara.com/zh/docs/aqara-builder/user-guide/managing-studio-and-members)
+- [Aqara Builder - 插件、资产与模板](https://docs.aqara.com/zh/docs/aqara-builder/user-guide/plugins-assets-and-templates)
+
+</details>
+
+## 交接时最容易混淆的五件事 {#gates}
+
+| 节点 | 需要分别确认 |
+| --- | --- |
+| 出库与安装 | 出库代表物资交接；安装要确认实际数量，余料还需返库，不能仅以出库判断施工完成。 |
+| 入网与部署 | 入网使设备接入 Studio；部署还需完成方案设备与真实设备关联，并写入空间图谱、场景和自动化。 |
+| 保存与运行 | Builder 保存记录设计版本；下发、执行反馈和现场验证确认实际运行。空间保存成功时，图谱仍可能沿用上一次成功生成的版本。 |
+| 验收与移交 | 验收判断效果与整改；客户验收阶段可作为成员试用。正式移交后才完成 APP 手册所述的归属交接。 |
+| 允许服务与本次授权 | 开关允许服务者发起申请；客户批准本次申请后，才在有效期内提供相应访问。客户可提前结束。 |
+

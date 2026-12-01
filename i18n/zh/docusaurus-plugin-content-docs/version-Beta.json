@@ -191,6 +191,14 @@
     "message": "用户指南",
     "description": "The label for category 'User Guide' in sidebar 'aqaraBuilderSidebar'"
   },
+  "sidebar.aqaraSpaceSidebar.link.DIA Toolchain User Journey": {
+    "message": "DIA 工具链用户旅程",
+    "description": "The label for category 'DIA Toolchain User Journey' in sidebar 'aqaraSpaceSidebar'"
+  },
+  "sidebar.aqaraLifeSidebar.link.DIA Toolchain User Journey": {
+    "message": "DIA 工具链用户旅程",
+    "description": "The label for category 'DIA Toolchain User Journey' in sidebar 'aqaraLifeSidebar'"
+  },
   "sidebar.aqaraOpenLinkSidebar.category.Aqara Standard Protocol Modules": {
     "message": "Aqara 标准协议模组",
     "description": "The label for category 'Aqara Standard Protocol Modules' in sidebar 'aqaraOpenLinkSidebar'"
