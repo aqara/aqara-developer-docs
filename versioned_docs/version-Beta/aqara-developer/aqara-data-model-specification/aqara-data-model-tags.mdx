@@ -51970,7 +51970,7 @@ This command is used to respond to `DeleteAqaraUser`, reporting the user deletio
 
 #### AqaraUserList Response Data Format {#ref_AqaraUserListResponseFormat}
 
-The device returns user records in this response; the `SourceId` in the Extension response does not enter the Trait.; the Trait only stores `Users`, not including `ErrorCode`. Field IDs follow the Extension definitions.
+The device returns user records in this response; the `SourceId` in the Extension response does not enter the Trait.
 
 <table>
   <thead>
@@ -121653,10 +121653,6 @@ This Command has no parameters.
 
 ## LightBoxManagement {#ref_Aqara_Spec_LightBoxManagement}
 
-:::note
-The Function ID and Trait ID of this Function are provisional and will be replaced once they are registered.
-:::
-
 ### Introduction
 
 LightBoxManagement describes the channel occupancy relationship, expansion port enablement, the current active channel count, whether light box assembly across light control devices is supported, and monitoring of the remaining Flash storage.
@@ -121850,7 +121846,7 @@ Represents the remaining Flash storage available to the light box instance. Unit
 
 #### ChannelOccupancy Trait (Channel Occupancy Relationship) {#ref_ChannelOccupancy}
 
-Establishes the relationship between a light box and the list of logical channels it occupies. Each record corresponds to one `virtual.device_id`.
+Establishes the relationship between a light box and the list of logical channels it occupies. Each record corresponds to one `VirtualDeviceId`.
 
 <table>
   <thead>
@@ -133059,7 +133055,7 @@ Total:   23 bytes
 
 Provides unified UI configuration for the screen, including page layout, label display, page carousel, level icons, and multi-page information management.
 
-This Function also carries the label, page presentation and level icon configuration of the Aqara Keypad Screen Configuration Cluster. The corresponding cluster Features are `LABEL`, `PRES` and `LVIC` respectively; `O` in the Function indicates that the capability is optional, and the attribute requirements after the Feature is enabled are subject to the device-side cluster specification. When the cluster is present, `KeypadEndpointList` is a mandatory attribute. `HomePageIndex`, `MaxPageNum` and `ThemeID` reuse existing Traits; the device-side `NumberOfPages` is mapped to `MaxPageNum`, whose uint8 value is losslessly extended to uint16; `ActiveThemeID` is mapped to `ThemeID`. The device-side `LABEL` Feature uses the boolean `ElderMode` to control elder mode and no longer uses the font size enumeration.
+This Function also carries the label, page presentation and level icon configuration of the Aqara Keypad Screen Configuration Cluster. The corresponding cluster Features are `LABEL`, `PRES` and `LVIC` respectively; `O` in the Function indicates that the capability is optional, and the attribute requirements after the Feature is enabled are subject to the device-side cluster specification. `HomePageIndex`, `MaxPageNum` and `ThemeID` reuse existing Traits; the device-side `NumberOfPages` is mapped to `MaxPageNum`, whose uint8 value is losslessly extended to uint16; `ActiveThemeID` is mapped to `ThemeID`. The device-side `LABEL` Feature uses the boolean `ElderMode` to control elder mode and no longer uses the font size enumeration.
 
 ### Function Identifier
 
@@ -133186,12 +133182,6 @@ This Function also carries the label, page presentation and level icon configura
       <td>0x4F8F</td>
       <td><a href="#ref_AllPagesInfo">AllPagesInfo</a></td>
       <td>All pages information</td>
-      <td>O</td>
-    </tr>
-    <tr>
-      <td>0x525A</td>
-      <td><a href="#ref_KeypadEndpointList">KeypadEndpointList</a></td>
-      <td>List of endpoints represented by the screen cluster</td>
       <td>O</td>
     </tr>
     <tr>
@@ -133815,11 +133805,6 @@ This structure defines the level icon slot layout for each page.
     <tr>
       <td>0x4F8F</td>
       <td><a href="#ref_AllPagesInfo">AllPagesInfo</a></td>
-      <td>O</td>
-    </tr>
-    <tr>
-      <td>0x525A</td>
-      <td><a href="#ref_KeypadEndpointList">KeypadEndpointList</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -134566,35 +134551,6 @@ This Trait is used for the access and reporting of data related to "Home Page In
       <td></td>
       <td>0</td>
       <td>RW</td>
-      <td>O</td>
-    </tr>
-  </tbody>
-</table>
-
-#### KeypadEndpointList Trait (0x525A) {#ref_KeypadEndpointList}
-
-Lists the endpoints represented by the keypad screen configuration instance. An empty list means the instance represents the entire node; a non-empty list includes the hosting endpoint and may include other represented endpoints.
-
-<table>
-  <thead>
-    <tr>
-      <th>Parameter ID</th>
-      <th>Name</th>
-      <th>Type</th>
-      <th>Constraint</th>
-      <th>Default</th>
-      <th>Access</th>
-      <th>Conformance</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0x0001</td>
-      <td>Present Value</td>
-      <td>list[uint16]</td>
-      <td>Endpoint IDs</td>
-      <td></td>
-      <td>RV</td>
       <td>O</td>
     </tr>
   </tbody>
