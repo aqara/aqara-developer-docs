@@ -107,6 +107,10 @@
     "message": "屏",
     "description": "The label for category 'Screens' in sidebar 'aqaraStudioSidebar'"
   },
+  "sidebar.aqaraStudioSidebar.category.HVAC": {
+    "message": "环境调节",
+    "description": "The label for category 'HVAC' in sidebar 'aqaraStudioSidebar'"
+  },
   "sidebar.aqaraStudioSidebar.category.Lighting": {
     "message": "调光照明",
     "description": "The label for category 'Lighting' in sidebar 'aqaraStudioSidebar'"

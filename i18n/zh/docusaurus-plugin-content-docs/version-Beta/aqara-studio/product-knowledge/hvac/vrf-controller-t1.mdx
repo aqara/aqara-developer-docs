@@ -1,0 +1,246 @@
+---
+title: "VRF 控制器 T1"
+description: "本文涵盖 VRF 控制器 T1 的产品介绍、接线方式、硬件配置、快速设置、基本参数，以及保修说明。"
+keywords: ["Aqara 文档", "Aqara Studio", "产品手册", "VRF 控制器 T1", "VRFKTKZQ01ES"]
+---
+
+# VRF 控制器 T1
+
+## 产品介绍
+
+VRF 空调控制器是基于 Zigbee 无线协议的空调控制器。它可以将多联式空调系统接入到绿米智能家居系统中，搭配具备网关功能的设备后，可以实现通过手机 App 控制多联式空调的开关、温度调节、模式切换、风速调节、搭配其他绿米智能设备实现场景联动的功能。
+
+:::tip
+本产品限室内使用，使用前请将产品与网关连接。
+:::
+
+单个 B17 网关产品最多可接 1 种空调品牌，4 个室外机系统，64 台室内机！
+
+## 产品组件
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-1.jpg" alt="设备组件正面/背面示意图" style={{ width: '70%' }} />
+
+1. 液晶屏：显示是否通讯正常，显示正在控制的空调等环境系统品牌和数量及本产品设备参数。
+2. LED 指示灯：工作状态指示灯，ST1、ST2 及 NET 指示灯暂时保留。
+3. 按键：实现对液晶屏显示内容的翻页，及参数的查看并可通过组合键实现不同的功能。
+4. DB：调试和下载程序。
+5. AIR CON 接线端：根据协议通过不同接口与大金、日立、东芝、三菱电机、海信、海尔、松下、约克、三菱重工、美的、LG、奥克斯、博世、格力、天加、三星、志高、特灵、开利、麦克维尔等空调进行对接。
+6. RS485 接口：基于 485 协议的环境控制系统进行对接的接口。
+7. KNX 接口：基于 KNX 系统的智能家居与空调系统对接接口。
+8. BUS 接口： 基于 485 通讯的智能家居与空调系统对接接口。
+9. LAN 口：1 个 RJ45 接口。
+10. CONFIG1：拨码盘（红色）的功能是通过拔码选择需要使用的 AIR CON 的端口。
+11. CONFIG 2：拨码盘（蓝色）的功能是通过拨码对将要控制的空调品牌进行通讯参数匹配。
+12. POWER 接口：插孔及供电端子都可以供您接插电源。注意：电源规格为 DC12V，如果使用不匹配的电源，可能会导致本产品损坏。
+
+## 接线方式
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-2.jpg" alt="接线方式" style={{ width: '70%' }} />
+
+空调室内机与室外机的通讯线由空调施工方负责，与空调室内、外机之间的制冷剂铜管一样，它属于空调系统的一部分，无需弱电集成方考虑。
+
+本产品通过 2 芯线连接到空调系统室外机或室内机上，进而与该空调系统内所有的室内机通讯，实施监控。从空调室外机到本产品的屏蔽双绞线要求线径 0.75 mm2 以上，总长不超过 1000 米，可由空调施工方预留或后期增设。本产品与弱电集成系统之间的通讯也采用双绞线或网线实现，该通讯线的参数要求及施工细节请根据模块与弱电集成系统之间的位置确定。
+
+本产品需要安装在户内，可以安装在智能家居控制箱或者其附近。
+
+接线操作的注意事项，在进行接线操作的时候注意以下几点：
+- 不同协议的控制方式其输入端子和接线端子不同。
+- LAN 端口的网线请控制在 80 米以内。
+- 建议使用设备自带电源。
+- 如果接线错误的话，可能会造成本产品的损坏。
+- 接线作业时务必切断网关、空调的电源，否则可能会引起故障。
+- 请注意避免各信号线电缆之间、以及与电源线并排走线，否则可能会因信号互相干扰而产生错误动作。如果不能避免并排走线的话，请保持本产品相关的通讯线与空调系统间的通讯线的间隔距离在 15cm 以上，和其它接线距离 30cm 以上。或者将电缆接进铁制保护管并将保护管的一端接地。
+- 机箱必须进行 D 种接地。
+- 如因误操作将电源线接入到信号端子上，会造成产品部件烧毁。如发生此情况，请联系厂家，严禁私自拆卸维修。
+
+## 注意事项
+
+- 确认空调系统为上电状态：排查所有接入集中控制的空调室内、外机是否全部上电。
+- 确认空调系统已经经过空调厂商调试运转成功，无任何警报或异常。
+- 给本产品供电后（C12V）开始进行初始化并搜索空调，过程大概持续 2- 5 分钟。当液晶屏很快会显示出具体品牌，室内机数量 2- 5 分钟空调搜索完毕会显示出来。此时 SYS 绿灯慢闪、DEV、指示灯无规律闪烁。当一台空调也没有搜索到，液晶屏会显示本机空调数量 0，DEV 指示灯绿灯常亮。
+
+## LED 指示灯说明
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-3.jpg" alt="LED 指示灯说明" style={{ width: '70%' }} />
+
+## 硬件配置
+
+### 硬件配置准备
+
+- 确认空调系统处于上电状态：并排查所有接入集中控制的空调室内、外机是否全部上电；
+- 确认空调系统已经经过空调厂商调试运转成功，无任何警报或异常；
+- 确认空调室内机及对应的室外机的地址并记录（设定和查询方法请参见公司网站和微信公众号相关文档）；
+- 连接空调通信线到本产品相应接口；
+- 本产品进行端口选择和通讯参数匹配。
+
+### 设备升级
+
+VRF 空调控制器如何进行升级
+
+为了保证用户对于网关使用的实用性、便捷性和可变更性，所以用户拿到的网关默认是不支持任何品牌空调或协议的，需要在拿到产品后登录微信公众号去进行相应的固件升级操作，介绍以下固件升级的操作步骤：
+
+1. 将网关通过网线连接到网络中（百兆网口）。
+2. 通过微信扫描二维码，也可以在微信中搜索全称“空调网关固件升级”或模糊查找“空调网关”，在公众号页面找到“空调网关固件升级”并关注；
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-4.jpg" alt="设备升级" style={{ width: '70%' }} />
+
+3. 点击下方的 **远程升级**。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-5.jpg" alt="远程升级" style={{ width: '70%' }} />
+
+4. 进入远程升级的界面，请点击扫描二维码按钮，扫描网关启动时液晶屏显示的二维码；也可点击手动输入地址升级网关（需要进入网关 web 页面查看网关 MAC 地址）。扫描后进入选择升级类型的界面，根据用户需求选择“对接集成商-LM”、“空调品牌-实际空调品牌”、其余可选择默认选项。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-6.jpg" alt="选择升级类型" style={{ width: '70%' }} />
+
+5. 微信端选择完毕后点击“确认”，把网关重新上电，网关进入升级状态。此时 NET 灯会闪烁，液晶屏上显示如下图。
+
+6. 网关升级成功后，液晶屏显示如下图。
+
+7. 网关升级成功后会自动重启，然后就可以正式连接所需控制的空调设备了。
+
+### 按键指示说明
+
+| 按键 | 操作 |
+| -- | -- |
+| SET 键 | 配网（在搜索到空调后长按 5s 配网）。 |
+| SET 键 | 上电窗口期内（此时长按 set 复位） = 恢复出厂值。 |
+| UP 键 | 短按向上翻页。 |
+| DOWN 键 | 短按向下翻页。 |
+| SET 键 + UP 键 | （找到空调后）持续 5 秒后空调全部开启。 |
+| SET 键 + DOWN 键 | （找到空调后）持续 5 秒后空调全部关闭。 |
+| UP 键 + DOWN 键 | 持续 5 秒网关重启。 |
+
+### 产品端口选择及通讯匹配
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-7.jpg" alt="产品端口选择及通讯匹配" style={{ width: '70%' }} />
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-8.jpg" alt="产品端口选择及通讯匹配" style={{ width: '70%' }} />
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-9.jpg" alt="产品端口选择及通讯匹配" style={{ width: '70%' }} />
+
+:::tip
+- 电机为三菱电机简写。三菱电机多外机系统时集控线接 TB7“M1,M2”，并把室外机 PCB 板集控开关 CN41 的跳线帽插到 CN40 上。
+- 海尔空调系统有两种波特率，上表中海尔波特率为 9600，海尔-E 波特率为 2400。
+- 端口极性标注“无”，则网关接线端口与空调接线端口之间的接线可以随意；端口极性显示“有”，则网关接线端口与空调接线端口之间的接线必须根据说明书网关端口下方标注顺序与空调端口下方端口顺序对应接线。
+
+    例如：美的，网关接线端口极性标注“有”。则需要把空调 X 接线端口接到网关 X 接线端口，空调 Y 接线端口接到网关 Y 接线端口。
+:::
+
+### 设备使用步骤
+
+1. 网关接通 DC12V 电源，首先显示本网关的设备 ID 二维码，根据此码可以对本网关进行远程固件升级或产品信息查看，如图：
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-10.jpg" alt="设备使用步骤" style={{ width: '70%' }} />
+
+2. 二维码消失后液晶屏显示：“此时可长按 SET 5 秒复位”。如果不需要复位操作，可等待自动跳过；如果需要复位，在显示“此时可长按 SET5 秒复位”时，按下“SET”键持续 5s 左右液晶屏显示“复位成功”即完成复位。
+3. 此时将显示信息页，第一页显示空调品牌、所支持的协议、本机正常运行中/错误以及搜索到的空调数目（空调数为 0 时是搜索空调中，需等待 5 分钟左右，刷新界面即可显示搜索到的空调数），此时按“▼”可切换至下一页，第一行显示本机 IP，第二行显示固件版本号。此时再按“▼”可切换至最后一个信息页，显示远程功能等有无，各信息页可以通过“▲”和“▼”随意切换。
+4. 空调运行异常时，液晶面板上显示本机运行中的位置会变成显示空调故障代码字样及数字代码（如下图所示），根据空调故障码可以微信咨询我们产生原因及如何修复，或者直接找空调供应商修复空调。当空调故障解除后会显示本机运行中。
+
+## 接入 Aqara Studio
+
+要将 VRF 控制器 T1 接入 Aqara Studio，请把它作为子设备添加到支持 Aqara Studio 的屏类设备，例如 [妙控场景屏 AX150S](./../screens/panel-hub-ax150s.mdx)。操作步骤如下：
+
+下列步骤以 [妙控场景屏 AX150S](./../screens/panel-hub-ax150s.mdx) 为例，其他支持 Aqara Studio 的屏类设备操作步骤类似。
+
+### 步骤 1：将 VRF 控制器 T1 进入配网模式
+
+长按 VRF 控制器 T1 设备本体 Set 按键 10 秒，听到 “滴” 提示音，设备进入配网模式。
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-aqara-studio-1.png" alt="VRF 控制器 T1设备Set按键位置图" style={{ width: '70%' }} />
+
+### 步骤 2：妙控场景屏 AX150S 添加子设备
+
+:::tip
+在开始之前，请确保妙控场景屏 AX150S 已接入 Aqara Studio，详情请阅读 [妙控场景屏 AX150S](./../screens/panel-hub-ax150s.mdx)。
+:::
+
+您需要在妙控场景屏 AX150S 端进行以下操作：下拉设置页 → 设置 → 高级设置 → 添加子设备。
+
+:::tip
+如果子设备添加失败，重新长按 VRF 控制器 T1 的 Set 按键 10 秒重新进入配网模式重试。
+:::
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-aqara-studio-2.png" alt="妙控场景屏 AX150S 高级设置界面" style={{ width: '70%' }} />
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-aqara-studio-3.png" alt="妙控场景屏 AX150S 添加子设备等待配网界面" style={{ width: '70%' }} />
+
+
+### 步骤 3：在 Aqara Studio 确认设备接入成功
+
+1. 登录这台妙控场景屏 AX150S 所在的 Aqara Studio，打开 **设备管理**。
+2. 在 **协议和设备** 中展开 **Aqara Zigbee**，能看到 VRF 控制器 T1，即表示设备已成功添加。
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-aqara-studio-4.png" alt="Aqara Studio 设备管理页面‑VRF 控制器 T1在线状态" style={{ width: '85%' }} />
+
+
+### 步骤 4：屏幕面板配置（关键：务必做组件数据关联）
+
+1. 在 **协议和设备** 中展开 **AqaraHub**，找到 妙控场景屏 AX150S，切换至 **面板配置** 标签页。
+
+    点击 **新建面板** 按钮。    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-aqara-studio-5.png" alt="AX150S面板配置列表页" style={{ width: '85%' }} />
+
+    设置面板名称，点击 **新建** 按钮，进入面板编辑器。
+
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-aqara-studio-6.png" alt="新建面板弹窗填写面板名称" style={{ width: '85%' }} />
+
+2. 从组件库中找到 **温控器** 组件，将其拖拽至画布。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-aqara-studio-7.png" alt="拖拽温控器组件到画布操作界面" style={{ width: '85%' }} />
+
+3. 选中画布上该温控器组件（必做），点击 **关联数据**，选择 VRF 控制器 T1/lite。系统会自动映射匹配支持的功能项，完成后点击 **保存**。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-aqara-studio-8.png" alt="选中温控组件，未关联数据源状态界面" style={{ width: '85%' }} />
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-aqara-studio-9.png" alt="完成数据源关联后界面" style={{ width: '85%' }} />
+
+### 步骤 5：发布面板配置
+
+1. 保存后，返回面板列表。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-aqara-studio-10.png" alt="编辑面板页面返回箭头+保存按钮界面" style={{ width: '85%' }} />
+
+2. 选中面板列表中已配置完成的面板，点击发布。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-aqara-studio-11.png" alt="面板列表选中面板点击发布按钮界面" style={{ width: '85%' }} />
+
+3. 在弹窗中确定要发布的面板配置。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-aqara-studio-12.png" alt="发布弹窗确认发布面板界面" style={{ width: '85%' }} />
+
+4. 发布成功后，在妙控场景屏 AX150S 上查看最终运行效果。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-aqara-studio-13.png" alt="AX150S屏幕最终运行效果实拍图" style={{ width: '70%' }} />
+
+## 基本参数
+
+| 参数 | 说明 |
+| -- | -- |
+| 产品型号 | VRFKTKZQ01ES |
+| 产品尺寸 | 105 * 87 * 58mm |
+| 无线连接 | Zigbee |
+| 输入电压 | DC 12V |
+| 工作温度 | 0°C~40 °C |
+| 工作湿度 | 20%~85% （无凝露） |
+| 网线 | IEEE802.3 标准（10BASE-T/100BASE -TX） |
+
+## 保修声明
+
+本产品售后服务严格依据《中华人民共和国消费者权益保护法》、《中华人民共和国产品质量法》实行售后三包服务，服务内容如下：
+
+### 保修政策
+
+在三包有效期内，您可以依照本规定免费享受退货、换货、维修的服务，维修、换货、退货应当凭发票办理。
+
+- 签收次日起 7 天内无理由退货（电商购买渠道），由用户承担物流费用；
+- 本产品出现《产品性能故障表》所列性能故障的情况，经售后服务中心检测确定后，可以免费享受如下服务。
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-11.jpg" alt="保修声明" style={{ width: '70%' }} />
+
+### 友情提示
+
+因运输过程中需使用包装箱保证产品运输安全，建议您自签收次日起至少保留包装箱 30 天。
+
+### 产品性能故障表和非保修条例
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/vrf-controller-t1-12.jpg" alt="产品性能故障表和非保修条例" style={{ width: '70%' }} />

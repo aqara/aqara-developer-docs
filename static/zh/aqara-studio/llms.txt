@@ -101,8 +101,14 @@
 - 水浸传感器 T1: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/sensors/water-leak-sensor-t1
 - 四路控制模块 AW110K: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/controllers/din-rail-module-4-channels-aw110k
 - 智能阀门控制器 T1: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/controllers/valve-controller-t1
+- 智能墙壁开关 PR200K: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/controllers/wall-switch-pr200k
 - 无线开关 T1: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/controllers/wireless-mini-switch-t1
+- 无线开关 H1（贴墙式单键版 / 双键版）: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/controllers/wireless-remote-switch-h1
+- 无线开关 H1M（贴墙式单键版 / 双键版）: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/controllers/wireless-remote-switch-h1m
 - 妙控场景屏 AX150S: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/screens/panel-hub-ax150s
+- 集悦妙控屏 GX200S: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/screens/panel-hub-gx200s
+- VRF 控制器 T1: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/hvac/vrf-controller-t1
+- 温控伴侣 T1: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/hvac/temperature-control-mate-t1
 - 灯光场景控制器 AW100L: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/lighting/lighting-scene-controller-aw100l
 - 臻彩光四色光源模组 H1: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/lighting/pastel-light-module-h1
 - 臻彩光四色光源板 H1: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/lighting/pastel-light-board-h1
