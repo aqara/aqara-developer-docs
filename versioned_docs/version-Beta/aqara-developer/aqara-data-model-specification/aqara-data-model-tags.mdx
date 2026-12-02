@@ -35521,6 +35521,12 @@ Provides fan speed and mode control, supporting level adjustment and running sta
       <td>O</td>
     </tr>
     <tr>
+      <td>0x528A</td>
+      <td><a href="#ref_CurrentFanSpeed">CurrentFanSpeed</a></td>
+      <td>Current fan speed</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x0008</td>
       <td><a href="#ref_FanSpeed">FanSpeed</a></td>
       <td>Fan speed</td>
@@ -35778,6 +35784,11 @@ This enumeration defines the valid values of the Present Value of the WindSettin
       <td>O</td>
     </tr>
     <tr>
+      <td>0x528A</td>
+      <td><a href="#ref_CurrentFanSpeed">CurrentFanSpeed</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x0008</td>
       <td><a href="#ref_FanSpeed">FanSpeed</a></td>
       <td>O</td>
@@ -35925,7 +35936,7 @@ Defines the swing/rocking mode.
 
 #### FanSpeedSetting Trait {#ref_FanSpeedSetting}
 
-Defines the discrete fan speed settings and the current speed level. The `SpeedMax` attribute of the Matter Fan Control Cluster maps to the maximum value, `SpeedSetting` maps to the writable setting value, and `SpeedCurrent` maps to the read-only current value. The speed level ranges from 1 to `SpeedMax`.
+Defines the numeric fan speed setting, ranging from 1 to 100. The `SpeedMax` attribute of the Matter Fan Control Cluster maps to the maximum value, and `SpeedSetting` maps to the writable setting value; when `IsNull` reports true, the device is in automatic level mode.
 
 <table>
   <thead>
@@ -35961,7 +35972,7 @@ Defines the discrete fan speed settings and the current speed level. The `SpeedM
       <td>0x0001</td>
       <td>Present Value</td>
       <td>uint8</td>
-      <td>0 (off) or 1 to Maximum Value; corresponds to Matter <code>SpeedSetting</code></td>
+      <td>1-100; corresponds to Matter <code>SpeedSetting</code> value</td>
       <td></td>
       <td>RVW</td>
       <td>O</td>
@@ -35970,17 +35981,90 @@ Defines the discrete fan speed settings and the current speed level. The `SpeedM
       <td>0x0002</td>
       <td>Maximum Value</td>
       <td>uint8</td>
-      <td>1 to 100; corresponds to Matter <code>SpeedMax</code></td>
+      <td>1-100; corresponds to Matter <code>SpeedMax</code></td>
       <td></td>
       <td>R</td>
       <td>O</td>
     </tr>
     <tr>
-      <td>0x0008</td>
-      <td>Current Value</td>
+      <td>0x0003</td>
+      <td>Minimum Value</td>
       <td>uint8</td>
-      <td>0 (off) or 1 to Maximum Value; corresponds to Matter <code>SpeedCurrent</code></td>
+      <td>0-100</td>
+      <td>0</td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x000D</td>
+      <td>IsNull</td>
+      <td>boolean</td>
+      <td>Reports true when the device is in automatic level mode</td>
       <td></td>
+      <td>RV</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### CurrentFanSpeed Trait {#ref_CurrentFanSpeed}
+
+Represents the current fan speed level, ranging from 1 to 100.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x528A</td>
+      <td>CurrentFanSpeed</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>uint8</td>
+      <td>1-100; corresponds to Matter <code>SpeedCurrent</code></td>
+      <td></td>
+      <td>RV</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0002</td>
+      <td>Maximum Value</td>
+      <td>uint8</td>
+      <td>1-100; corresponds to Matter <code>SpeedMax</code></td>
+      <td></td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0003</td>
+      <td>Minimum Value</td>
+      <td>uint8</td>
+      <td>0-100</td>
+      <td>0</td>
       <td>R</td>
       <td>O</td>
     </tr>
@@ -168523,7 +168607,7 @@ The cumulative sold energy represents the cumulative active energy sold external
 
 ### Introduction
 
-Provides the chime control capability, which is used to enable or disable the chime function and optionally set the chime volume. When the number of volume levels does not exceed 4, use `GeneralConfiguration/VoiceVolume`; when it exceeds 4, use the `Speaker/Volume` percentage.
+Provides the chime control capability, which is used to enable or disable the chime function and to set the chime volume.
 
 ### Function Identification
 
@@ -168563,15 +168647,9 @@ Provides the chime control capability, which is used to enable or disable the ch
       <td>M</td>
     </tr>
     <tr>
-      <td>0x5054</td>
-      <td><a href="#ref_VoiceVolume">VoiceVolume</a></td>
-      <td>Voice volume</td>
-      <td>O</td>
-    </tr>
-    <tr>
-      <td>0x80C0</td>
-      <td><a href="#ref_Volume">Volume</a></td>
-      <td>Volume</td>
+      <td>0x5289</td>
+      <td><a href="#ref_ChimeVolume">ChimeVolume</a></td>
+      <td>Chime volume</td>
       <td>O</td>
     </tr>
   </tbody>
@@ -168598,13 +168676,81 @@ This Function does not contain any Commands.
       <td>M</td>
     </tr>
     <tr>
-      <td>0x5054</td>
-      <td><a href="#ref_VoiceVolume">VoiceVolume</a></td>
+      <td>0x5289</td>
+      <td><a href="#ref_ChimeVolume">ChimeVolume</a></td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### ChimeVolume Trait {#ref_ChimeVolume}
+
+Represents the chime volume, ranging from 0 to 100. Supports read, write, and report.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5289</td>
+      <td>ChimeVolume</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>uint8</td>
+      <td>0-100</td>
+      <td></td>
+      <td>RVW</td>
       <td>O</td>
     </tr>
     <tr>
-      <td>0x80C0</td>
-      <td><a href="#ref_Volume">Volume</a></td>
+      <td>0x0002</td>
+      <td>Maximum Value</td>
+      <td>uint8</td>
+      <td>0-100</td>
+      <td></td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0003</td>
+      <td>Minimum Value</td>
+      <td>uint8</td>
+      <td>0-100</td>
+      <td>0</td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0006</td>
+      <td>Supported Value</td>
+      <td>list[uint8]</td>
+      <td>0-100</td>
+      <td></td>
+      <td>R</td>
       <td>O</td>
     </tr>
   </tbody>
