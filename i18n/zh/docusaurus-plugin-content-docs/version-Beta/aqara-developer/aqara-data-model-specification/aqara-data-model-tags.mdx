@@ -35521,6 +35521,12 @@ SetTemperature 允许用户指定和调整设备或系统的目标温度。单�
       <td>O</td>
     </tr>
     <tr>
+      <td>0x528A</td>
+      <td><a href="#ref_CurrentFanSpeed">CurrentFanSpeed</a></td>
+      <td>当前风扇档位</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x0008</td>
       <td><a href="#ref_FanSpeed">FanSpeed</a></td>
       <td>风速</td>
@@ -35778,6 +35784,11 @@ SetTemperature 允许用户指定和调整设备或系统的目标温度。单�
       <td>O</td>
     </tr>
     <tr>
+      <td>0x528A</td>
+      <td><a href="#ref_CurrentFanSpeed">CurrentFanSpeed</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x0008</td>
       <td><a href="#ref_FanSpeed">FanSpeed</a></td>
       <td>O</td>
@@ -35925,7 +35936,7 @@ FanMode 定义了风扇的模式.
 
 #### FanSpeedSetting Trait（风扇档位设置） {#ref_FanSpeedSetting}
 
-定义风扇数值型速度设定及当前速度，取值范围为 1-100。Matter Fan Control Cluster 的 `SpeedMax` 映射到最大值，`SpeedSetting` 映射到可写设定值，`SpeedCurrent` 映射到只读当前值。
+定义风扇数值型速度设定，取值范围为 1-100。Matter Fan Control Cluster 的 `SpeedMax` 映射到最大值，`SpeedSetting` 映射到可写设定值；`IsNull` 上报为 true 时表示设备处于自动档位模式。
 
 <table>
   <thead>
@@ -35961,7 +35972,7 @@ FanMode 定义了风扇的模式.
       <td>0x0001</td>
       <td>Present Value</td>
       <td>uint8</td>
-      <td>1-100；对应 Matter <code>SpeedSetting</code></td>
+      <td>1-100；对应 Matter <code>SpeedSetting</code> 数值</td>
       <td></td>
       <td>RVW</td>
       <td>O</td>
@@ -35976,11 +35987,84 @@ FanMode 定义了风扇的模式.
       <td>O</td>
     </tr>
     <tr>
-      <td>0x0008</td>
-      <td>Current Value</td>
+      <td>0x0003</td>
+      <td>Minimum Value</td>
+      <td>uint8</td>
+      <td>0-100</td>
+      <td>0</td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x000D</td>
+      <td>IsNull</td>
+      <td>boolean</td>
+      <td>上报为 true 表示设备处于自动档位模式</td>
+      <td></td>
+      <td>RV</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### CurrentFanSpeed Trait（当前风扇档位） {#ref_CurrentFanSpeed}
+
+表示风扇当前档位，数值范围为 1-100。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x528A</td>
+      <td>CurrentFanSpeed</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
       <td>uint8</td>
       <td>1-100；对应 Matter <code>SpeedCurrent</code></td>
       <td></td>
+      <td>RV</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0002</td>
+      <td>Maximum Value</td>
+      <td>uint8</td>
+      <td>1-100；对应 Matter <code>SpeedMax</code></td>
+      <td></td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0003</td>
+      <td>Minimum Value</td>
+      <td>uint8</td>
+      <td>0-100</td>
+      <td>0</td>
       <td>R</td>
       <td>O</td>
     </tr>
@@ -168523,7 +168607,7 @@ PlayBuzzer Command 的参数结构体。
 
 ### 简介
 
-提供响铃器控制能力，用于启用或禁用响铃功能，并可选设置响铃音量。音量档位不超过 4 档时使用 `GeneralConfiguration/VoiceVolume`；超过 4 档时使用 `Speaker/Volume` 百分比。
+提供响铃器控制能力，用于启用或禁用响铃功能，并可设置响铃器音量。
 
 ### Function 标识
 
@@ -168563,15 +168647,9 @@ PlayBuzzer Command 的参数结构体。
       <td>M</td>
     </tr>
     <tr>
-      <td>0x5054</td>
-      <td><a href="#ref_VoiceVolume">VoiceVolume</a></td>
-      <td>语音音量</td>
-      <td>O</td>
-    </tr>
-    <tr>
-      <td>0x80C0</td>
-      <td><a href="#ref_Volume">Volume</a></td>
-      <td>音量</td>
+      <td>0x5289</td>
+      <td><a href="#ref_ChimeVolume">ChimeVolume</a></td>
+      <td>响铃器音量</td>
       <td>O</td>
     </tr>
   </tbody>
@@ -168598,13 +168676,81 @@ PlayBuzzer Command 的参数结构体。
       <td>M</td>
     </tr>
     <tr>
-      <td>0x5054</td>
-      <td><a href="#ref_VoiceVolume">VoiceVolume</a></td>
+      <td>0x5289</td>
+      <td><a href="#ref_ChimeVolume">ChimeVolume</a></td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### ChimeVolume Trait（响铃器音量） {#ref_ChimeVolume}
+
+表示响铃器音量，数值范围为 0 至 100。支持读取、写入和上报。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5289</td>
+      <td>ChimeVolume</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>uint8</td>
+      <td>0-100</td>
+      <td></td>
+      <td>RVW</td>
       <td>O</td>
     </tr>
     <tr>
-      <td>0x80C0</td>
-      <td><a href="#ref_Volume">Volume</a></td>
+      <td>0x0002</td>
+      <td>Maximum Value</td>
+      <td>uint8</td>
+      <td>0-100</td>
+      <td></td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0003</td>
+      <td>Minimum Value</td>
+      <td>uint8</td>
+      <td>0-100</td>
+      <td>0</td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0006</td>
+      <td>Supported Value</td>
+      <td>list[uint8]</td>
+      <td>0-100</td>
+      <td></td>
+      <td>R</td>
       <td>O</td>
     </tr>
   </tbody>
