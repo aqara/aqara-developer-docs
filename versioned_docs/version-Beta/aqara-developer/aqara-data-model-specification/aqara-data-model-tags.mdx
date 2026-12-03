@@ -1300,6 +1300,16 @@ This section summarizes all Function definitions in Aqara Spec. See the correspo
       <td>Recognizes smiling faces in the image and reports events, supporting enabling/disabling control of smile recognition capability.</td>
     </tr>
     <tr>
+      <td><a href="#ref_Aqara_Spec_MotionAlarm">0x0117</a></td>
+      <td>MotionAlarm</td>
+      <td>Detects moving targets in the environment and triggers an alarm; suitable for security monitoring, smart lighting and intrusion detection.</td>
+    </tr>
+    <tr>
+      <td><a href="#ref_Aqara_Spec_StayDetection">0x0118</a></td>
+      <td>StayDetection</td>
+      <td>Detects whether a person stays in the area longer than the configured stay duration and triggers an alarm.</td>
+    </tr>
+    <tr>
       <td><a href="#ref_Aqara_Spec_SO2">0x0128</a></td>
       <td>SO2</td>
       <td>Represents the monitoring functional domain for sulfur dioxide in the air, including but not limited to SO2 concentration measurement, SO2 detection status, over-limit alarm, sensor status and other capabilities.</td>
@@ -1355,8 +1365,8 @@ This section summarizes all Function definitions in Aqara Spec. See the correspo
       <td>Represents the monitoring functional domain for nitrogen oxides in the air, including but not limited to NOx concentration measurement, nitrogen oxide detection status, over-limit alarm, sensor status and other capabilities.</td>
     </tr>
     <tr>
-      <td><a href="#ref_Aqara_Spec_LiquidLevel">0x0133</a></td>
-      <td>LiquidLevel</td>
+      <td><a href="#ref_Aqara_Spec_LiquidLevelSensor">0x0133</a></td>
+      <td>LiquidLevelSensor</td>
       <td>Represents the monitoring functional domain for liquid level in containers or pipelines, including but not limited to liquid level height measurement, stored liquid volume determination, replenishment/drainage demand analysis, and high/low liquid level risk warning.</td>
     </tr>
     <tr>
@@ -1707,6 +1717,41 @@ Special types: Root, Public. They correspond to the Root Endpoint and Public End
       <td>O</td>
       <td></td>
     </tr>
+    <tr>
+      <td>0x0001</td>
+      <td>Public (Public Node)</td>
+      <td><a href="#ref_Aqara_Spec_MatterCommissioning">MatterCommissioning</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0001</td>
+      <td>Public (Public Node)</td>
+      <td><a href="#ref_Aqara_Spec_CustomizedConfiguration">CustomizedConfiguration</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0001</td>
+      <td>Public (Public Node)</td>
+      <td><a href="#ref_Aqara_Spec_TamperProtection">TamperProtection</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0001</td>
+      <td>Public (Public Node)</td>
+      <td><a href="#ref_Aqara_Spec_ThreadBorderRouter">ThreadBorderRouter</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0001</td>
+      <td>Public (Public Node)</td>
+      <td><a href="#ref_Aqara_Spec_WiFiNetworkDiagnostics">WiFiNetworkDiagnostics</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
   </tbody>
 </table>
 
@@ -1834,6 +1879,20 @@ Special types: Root, Public. They correspond to the Root Endpoint and Public End
       <td>O</td>
       <td></td>
     </tr>
+    <tr>
+      <td>0x000A</td>
+      <td>Light (Light)</td>
+      <td><a href="#ref_Aqara_Spec_IRControl">IRControl</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x000A</td>
+      <td>Light (Light)</td>
+      <td><a href="#ref_Aqara_Spec_EndpointLabel">EndpointLabel</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
   </tbody>
 </table>
 
@@ -1870,6 +1929,20 @@ Special types: Root, Public. They correspond to the Root Endpoint and Public End
       <td>0x000B</td>
       <td>Outlet (Socket)</td>
       <td><a href="#ref_Aqara_Spec_DeviceAnomalyMonitoring">DeviceAnomalyMonitoring</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x000B</td>
+      <td>Outlet (Socket)</td>
+      <td><a href="#ref_Aqara_Spec_SwitchConfiguration">SwitchConfiguration</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x000B</td>
+      <td>Outlet (Socket)</td>
+      <td><a href="#ref_Aqara_Spec_EndpointLabel">EndpointLabel</a></td>
       <td>O</td>
       <td></td>
     </tr>
@@ -1914,6 +1987,27 @@ Special types: Root, Public. They correspond to the Root Endpoint and Public End
       <td><a href="#ref_Aqara_Spec_DeviceAnomalyMonitoring">DeviceAnomalyMonitoring</a></td>
       <td>O</td>
       <td></td>
+    </tr>
+    <tr>
+      <td>0x000C</td>
+      <td>Switch (Switch)</td>
+      <td><a href="#ref_Aqara_Spec_SwitchConfiguration">SwitchConfiguration</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x000C</td>
+      <td>Switch (Switch)</td>
+      <td><a href="#ref_Aqara_Spec_EndpointLabel">EndpointLabel</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x007B</td>
+      <td>WindowCoveringSwitch (Window Covering Switch)</td>
+      <td><a href="#ref_Aqara_Spec_Output">Output</a></td>
+      <td>M</td>
+      <td>Only fully open or fully closed is supported; intermediate positions are not supported.</td>
     </tr>
     <tr>
       <td>0x004A</td>
@@ -2004,6 +2098,13 @@ Special types: Root, Public. They correspond to the Root Endpoint and Public End
       <td>Outdoor temperature uses <code>OutdoorTemperature</code>; indoor temperature reuses HeaterCooler's <code>CurrentTemperature</code>.</td>
     </tr>
     <tr>
+      <td>0x000D</td>
+      <td>AirConditioner (Air Conditioner, dual setpoint)</td>
+      <td><a href="#ref_Aqara_Spec_IRControl">IRControl</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
       <td>0x0087</td>
       <td>SingleSetpointAC (Single-setpoint Air Conditioner)</td>
       <td><a href="#ref_Aqara_Spec_Output">Output</a></td>
@@ -2067,6 +2168,13 @@ Special types: Root, Public. They correspond to the Root Endpoint and Public End
       <td></td>
     </tr>
     <tr>
+      <td>0x002D</td>
+      <td>Thermostat (Thermostat)</td>
+      <td><a href="#ref_Aqara_Spec_Output">Output</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
       <td>0x0061</td>
       <td>ThermostatController (Thermostat Controller)</td>
       <td><a href="#ref_Aqara_Spec_Binding">Binding</a></td>
@@ -2105,6 +2213,13 @@ Special types: Root, Public. They correspond to the Root Endpoint and Public End
       <td>0x0031</td>
       <td>Ventilation (Fresh Air)</td>
       <td><a href="#ref_Aqara_Spec_FreshAirControl">FreshAirControl</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0031</td>
+      <td>Ventilation (Fresh Air)</td>
+      <td><a href="#ref_Aqara_Spec_AirQuality">AirQuality</a></td>
       <td>O</td>
       <td></td>
     </tr>
@@ -2154,6 +2269,13 @@ Special types: Root, Public. They correspond to the Root Endpoint and Public End
       <td>0x0048</td>
       <td>Fan (Fan)</td>
       <td><a href="#ref_Aqara_Spec_Output">Output</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0048</td>
+      <td>Fan (Fan)</td>
+      <td><a href="#ref_Aqara_Spec_IRControl">IRControl</a></td>
       <td>O</td>
       <td></td>
     </tr>
@@ -2311,6 +2433,27 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td></td>
     </tr>
     <tr>
+      <td>0x000F</td>
+      <td>Camera (Camera)</td>
+      <td><a href="#ref_Aqara_Spec_CameraAVStreamManagement">CameraAVStreamManagement</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x000F</td>
+      <td>Camera (Camera)</td>
+      <td><a href="#ref_Aqara_Spec_WebRTC">WebRTC</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x000F</td>
+      <td>Camera (Camera)</td>
+      <td><a href="#ref_Aqara_Spec_IRControl">IRControl</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
       <td>0x0011</td>
       <td>Speaker (Speaker)</td>
       <td><a href="#ref_Aqara_Spec_Speaker">Speaker</a></td>
@@ -2321,6 +2464,13 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td>0x0011</td>
       <td>Speaker (Speaker)</td>
       <td><a href="#ref_Aqara_Spec_MediaPlayback">MediaPlayback</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0011</td>
+      <td>Speaker (Speaker)</td>
+      <td><a href="#ref_Aqara_Spec_IRControl">IRControl</a></td>
       <td>O</td>
       <td></td>
     </tr>
@@ -2342,6 +2492,27 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td>0x0012</td>
       <td>TV (TV)</td>
       <td><a href="#ref_Aqara_Spec_Speaker">Speaker</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0012</td>
+      <td>TV (TV)</td>
+      <td><a href="#ref_Aqara_Spec_IRControl">IRControl</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0079</td>
+      <td>DVD (DVD Player)</td>
+      <td><a href="#ref_Aqara_Spec_IRControl">IRControl</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x007A</td>
+      <td>STB (Set-Top Box)</td>
+      <td><a href="#ref_Aqara_Spec_IRControl">IRControl</a></td>
       <td>O</td>
       <td></td>
     </tr>
@@ -2416,6 +2587,13 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td></td>
     </tr>
     <tr>
+      <td>0x003F</td>
+      <td>Projector (Projector)</td>
+      <td><a href="#ref_Aqara_Spec_IRControl">IRControl</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
       <td>0x0039</td>
       <td>Panel (Panel)</td>
       <td><a href="#ref_Aqara_Spec_Speaker">Speaker</a></td>
@@ -2444,6 +2622,13 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td></td>
     </tr>
     <tr>
+      <td>0x0039</td>
+      <td>Panel (Panel)</td>
+      <td><a href="#ref_Aqara_Spec_ScreenUserInterface">ScreenUserInterface</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
       <td>0x003A</td>
       <td>VideoDoorbell (Video Doorbell)</td>
       <td><a href="#ref_Aqara_Spec_Camera">Camera</a></td>
@@ -2454,6 +2639,13 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td>0x003A</td>
       <td>VideoDoorbell (Video Doorbell)</td>
       <td><a href="#ref_Aqara_Spec_Speaker">Speaker</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x003A</td>
+      <td>VideoDoorbell (Video Doorbell)</td>
+      <td><a href="#ref_Aqara_Spec_Doorbell">Doorbell</a></td>
       <td>O</td>
       <td></td>
     </tr>
@@ -2554,10 +2746,24 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td></td>
     </tr>
     <tr>
+      <td>0x0015</td>
+      <td>ContactSensor (Contact Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_GeneralConfiguration">GeneralConfiguration</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
       <td>0x0016</td>
       <td>DoorLock (Door Lock)</td>
       <td><a href="#ref_Aqara_Spec_DoorLock">DoorLock</a></td>
       <td>M</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0016</td>
+      <td>DoorLock (Door Lock)</td>
+      <td><a href="#ref_Aqara_Spec_Camera">Camera</a></td>
+      <td>O</td>
       <td></td>
     </tr>
     <tr>
@@ -2617,6 +2823,111 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td>An Air Quality Sensor is a smart device designed to monitor the quality of the air within a home or other indoor environments.</td>
     </tr>
     <tr>
+      <td>0x0049</td>
+      <td>AirQualitySensor (Air Quality Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_CO">CO</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0049</td>
+      <td>AirQualitySensor (Air Quality Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_ParticulateMatter">ParticulateMatter</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0049</td>
+      <td>AirQualitySensor (Air Quality Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_SO2">SO2</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0049</td>
+      <td>AirQualitySensor (Air Quality Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_NO2">NO2</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0049</td>
+      <td>AirQualitySensor (Air Quality Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_O3">O3</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0049</td>
+      <td>AirQualitySensor (Air Quality Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_Formaldehyde">Formaldehyde</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0049</td>
+      <td>AirQualitySensor (Air Quality Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_O2">O2</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0049</td>
+      <td>AirQualitySensor (Air Quality Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_Chlorine">Chlorine</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0049</td>
+      <td>AirQualitySensor (Air Quality Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_HydrochloricAcid">HydrochloricAcid</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0049</td>
+      <td>AirQualitySensor (Air Quality Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_HydrogenSulfide">HydrogenSulfide</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0049</td>
+      <td>AirQualitySensor (Air Quality Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_Ammonia">Ammonia</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0049</td>
+      <td>AirQualitySensor (Air Quality Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_NitrogenOxides">NitrogenOxides</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0049</td>
+      <td>AirQualitySensor (Air Quality Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_Temperature">Temperature</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0049</td>
+      <td>AirQualitySensor (Air Quality Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_RelativeHumidity">RelativeHumidity</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0049</td>
+      <td>AirQualitySensor (Air Quality Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_CO2">CO2</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
       <td>0x007C</td>
       <td>WaterQualitySensor (Water Quality Sensor)</td>
       <td><a href="#ref_Aqara_Spec_WaterQuality">WaterQuality</a></td>
@@ -2648,6 +2959,13 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td>0x001E</td>
       <td>SmokeAlarm (Smoke Alarm)</td>
       <td><a href="#ref_Aqara_Spec_PowerSource">PowerSource</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x001E</td>
+      <td>SmokeAlarm (Smoke Alarm)</td>
+      <td><a href="#ref_Aqara_Spec_GeneralConfiguration">GeneralConfiguration</a></td>
       <td>O</td>
       <td></td>
     </tr>
@@ -2687,6 +3005,13 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td></td>
     </tr>
     <tr>
+      <td>0x0020</td>
+      <td>WaterLeakSensor (Water Leak Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_GeneralConfiguration">GeneralConfiguration</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
       <td>0x0021</td>
       <td>SleepMonitor (Sleep Monitor)</td>
       <td><a href="#ref_Aqara_Spec_Sleep">Sleep</a></td>
@@ -2697,7 +3022,49 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td>0x0022</td>
       <td>MotionSensor (Motion Sensor)</td>
       <td><a href="#ref_Aqara_Spec_OccupancySensing">OccupancySensing</a></td>
-      <td>M</td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0022</td>
+      <td>MotionSensor (Motion Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_MotionAlarm">MotionAlarm</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0022</td>
+      <td>MotionSensor (Motion Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_StayDetection">StayDetection</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0022</td>
+      <td>MotionSensor (Motion Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_GeneralConfiguration">GeneralConfiguration</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0022</td>
+      <td>MotionSensor (Motion Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_AmbientSensingConfiguration">AmbientSensingConfiguration</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0022</td>
+      <td>MotionSensor (Motion Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_RadarSensingUnion">RadarSensingUnion</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0022</td>
+      <td>MotionSensor (Motion Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_OccupantLocation">OccupantLocation</a></td>
+      <td>O</td>
       <td></td>
     </tr>
     <tr>
@@ -2729,6 +3096,13 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td></td>
     </tr>
     <tr>
+      <td>0x0027</td>
+      <td>OccupancySensor (Occupancy Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_GeneralConfiguration">GeneralConfiguration</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
       <td>0x0023</td>
       <td>Knob (Knob Switch)</td>
       <td><a href="#ref_Aqara_Spec_Knob">Knob</a></td>
@@ -2747,6 +3121,20 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td>Button (Wireless Switch)</td>
       <td><a href="#ref_Aqara_Spec_Button">Button</a></td>
       <td>M</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0024</td>
+      <td>Button (Wireless Switch)</td>
+      <td><a href="#ref_Aqara_Spec_TouchControl">TouchControl</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0024</td>
+      <td>Button (Wireless Switch)</td>
+      <td><a href="#ref_Aqara_Spec_EndpointLabel">EndpointLabel</a></td>
+      <td>O</td>
       <td></td>
     </tr>
     <tr>
@@ -2778,11 +3166,39 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td></td>
     </tr>
     <tr>
+      <td>0x0028</td>
+      <td>WaterHeater (Water Heater)</td>
+      <td><a href="#ref_Aqara_Spec_IRControl">IRControl</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0028</td>
+      <td>WaterHeater (Water Heater)</td>
+      <td><a href="#ref_Aqara_Spec_HeaterCooler">HeaterCooler</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0028</td>
+      <td>WaterHeater (Water Heater)</td>
+      <td><a href="#ref_Aqara_Spec_Mode">Mode</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
       <td>0x0044</td>
       <td>OnOffSensor (On/Off Sensor)</td>
       <td><a href="#ref_Aqara_Spec_OnOffSensor">OnOffSensor</a></td>
       <td>O</td>
       <td>An On/Off Sensor is a smart home device designed to detect and report the status of electrical appliances or systems-whether the</td>
+    </tr>
+    <tr>
+      <td>0x0044</td>
+      <td>OnOffSensor (On/Off Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_GeneralConfiguration">GeneralConfiguration</a></td>
+      <td>O</td>
+      <td></td>
     </tr>
     <tr>
       <td>0x0046</td>
@@ -2792,11 +3208,25 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td>A Rain Sensor is a smart device designed to detect rainfall and provide real-time information about weather conditions.</td>
     </tr>
     <tr>
+      <td>0x0046</td>
+      <td>RainSensor (Rain Sensor)</td>
+      <td><a href="#ref_Aqara_Spec_GeneralConfiguration">GeneralConfiguration</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
       <td>0x0045</td>
       <td>WaterFreezeDetector (Water Freeze Detector)</td>
       <td><a href="#ref_Aqara_Spec_WaterFreezeDetector">WaterFreezeDetector</a></td>
       <td>M</td>
       <td>A Water Freeze Detector is a smart device designed to monitor the temperature of water systems in the home.</td>
+    </tr>
+    <tr>
+      <td>0x0045</td>
+      <td>WaterFreezeDetector (Water Freeze Detector)</td>
+      <td><a href="#ref_Aqara_Spec_GeneralConfiguration">GeneralConfiguration</a></td>
+      <td>O</td>
+      <td></td>
     </tr>
     <tr>
       <td>0x004C</td>
@@ -2811,6 +3241,20 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td><a href="#ref_Aqara_Spec_HeatMeter">HeatMeter</a></td>
       <td>M</td>
       <td>Used for heat/cooling metering and statistics in heating/cooling supply systems.</td>
+    </tr>
+    <tr>
+      <td>0x007D</td>
+      <td>HeatMeter (Heat Meter)</td>
+      <td><a href="#ref_Aqara_Spec_Flow">Flow</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x007D</td>
+      <td>HeatMeter (Heat Meter)</td>
+      <td><a href="#ref_Aqara_Spec_Temperature">Temperature</a></td>
+      <td>O</td>
+      <td></td>
     </tr>
     <tr>
       <td>0x007E</td>
@@ -2843,7 +3287,7 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
     <tr>
       <td>0x0082</td>
       <td>LiquidLevelSensor (Liquid Level Sensor)</td>
-      <td><a href="#ref_Aqara_Spec_LiquidLevel">LiquidLevel</a></td>
+      <td><a href="#ref_Aqara_Spec_LiquidLevelSensor">LiquidLevelSensor</a></td>
       <td>M</td>
       <td>Used to monitor liquid level height and liquid level risks in containers or pipelines.</td>
     </tr>
@@ -2971,6 +3415,13 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td></td>
     </tr>
     <tr>
+      <td>0x0078</td>
+      <td>ExpressionDetector (Expression Detector)</td>
+      <td><a href="#ref_Aqara_Spec_SmileDetection">SmileDetection</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
       <td>0x006B</td>
       <td>VehicleDetector (Vehicle Detector)</td>
       <td><a href="#ref_Aqara_Spec_VehicleDetection">VehicleDetection</a></td>
@@ -3063,6 +3514,20 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td></td>
     </tr>
     <tr>
+      <td>0x004D</td>
+      <td>RoboticVacuumCleaner (Robotic Vacuum Cleaner)</td>
+      <td><a href="#ref_Aqara_Spec_VacuumRunMode">VacuumRunMode</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x004D</td>
+      <td>RoboticVacuumCleaner (Robotic Vacuum Cleaner)</td>
+      <td><a href="#ref_Aqara_Spec_VacuumCleanMode">VacuumCleanMode</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
       <td>0x004B</td>
       <td>AirPurifier (Air Purifier)</td>
       <td><a href="#ref_Aqara_Spec_Identify">Identify</a></td>
@@ -3094,6 +3559,13 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td>0x004B</td>
       <td>AirPurifier (Air Purifier)</td>
       <td><a href="#ref_Aqara_Spec_HEPAFilterMonitoring">HEPAFilterMonitoring</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x004B</td>
+      <td>AirPurifier (Air Purifier)</td>
+      <td><a href="#ref_Aqara_Spec_IRControl">IRControl</a></td>
       <td>O</td>
       <td></td>
     </tr>
@@ -3137,6 +3609,13 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td>TVBox (TV Box)</td>
       <td><a href="#ref_Aqara_Spec_BasicInformation">BasicInformation</a></td>
       <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x002B</td>
+      <td>TVBox (TV Box)</td>
+      <td><a href="#ref_Aqara_Spec_IRControl">IRControl</a></td>
+      <td>O</td>
       <td></td>
     </tr>
     <tr>
@@ -3506,10 +3985,31 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td></td>
     </tr>
     <tr>
+      <td>0x006A</td>
+      <td>Scene (Scene)</td>
+      <td><a href="#ref_Aqara_Spec_GeneralConfiguration">GeneralConfiguration</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
       <td>0x0077</td>
       <td>NAS (Network Attached Storage)</td>
       <td><a href="#ref_Aqara_Spec_BasicInformation">BasicInformation</a></td>
       <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0077</td>
+      <td>NAS (Network Attached Storage)</td>
+      <td><a href="#ref_Aqara_Spec_NASStorage">NASStorage</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0077</td>
+      <td>NAS (Network Attached Storage)</td>
+      <td><a href="#ref_Aqara_Spec_Storage">Storage</a></td>
+      <td>O</td>
       <td></td>
     </tr>
     <tr>
@@ -4233,6 +4733,30 @@ The following table lists all Device Types in ascending ID order for easy lookup
       <td>NAS</td>
       <td>Network attached storage</td>
       <td>Other</td>
+    </tr>
+    <tr>
+      <td>[[devtype_0078]]0x0078</td>
+      <td>ExpressionDetector</td>
+      <td>Expression detector</td>
+      <td>Other</td>
+    </tr>
+    <tr>
+      <td>[[devtype_0079]]0x0079</td>
+      <td>DVD</td>
+      <td>DVD player</td>
+      <td>Other</td>
+    </tr>
+    <tr>
+      <td>[[devtype_007a]]0x007A</td>
+      <td>STB</td>
+      <td>Set-top box</td>
+      <td>Other</td>
+    </tr>
+    <tr>
+      <td>[[devtype_007b]]0x007B</td>
+      <td>WindowCoveringSwitch</td>
+      <td>Window covering switch</td>
+      <td>Switch</td>
     </tr>
     <tr>
       <td>[[devtype_007c]]0x007C</td>
@@ -137419,6 +137943,64 @@ height (uint32): the total height of the region in the specified unit.
 
 This Function does not contain any Commands.
 
+## MotionAlarm (Motion Alarm) {#ref_Aqara_Spec_MotionAlarm}
+
+### Introduction
+
+Detects moving targets in the environment by using sensing technologies such as video pixel change, millimeter-wave radar and ultrasound, and triggers an alarm when movement is detected. The feature can be applied to scenarios such as security monitoring, smart lighting and intrusion detection, and can also support push notifications, recording, and configuration of sensitivity, schedule periods, detection areas and alarm intervals; the capabilities actually supported depend on the device implementation.
+
+### Function Identifier
+
+<table>
+  <thead>
+    <tr>
+      <th>Function ID</th>
+      <th>Code</th>
+      <th>Name</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0117</td>
+      <td>MotionAlarm</td>
+      <td>Motion alarm</td>
+    </tr>
+  </tbody>
+</table>
+
+### Traits and Commands
+
+The Traits and Commands of this Function are not yet defined in this specification. The specific data fields, commands or mandatory device capabilities cannot be inferred from the introduction above alone.
+
+## StayDetection (Stay Detection) {#ref_Aqara_Spec_StayDetection}
+
+### Introduction
+
+Detects whether a person keeps staying in the detection area longer than the configured stay duration by using sensing technologies such as passive infrared (PIR), millimeter-wave radar, ultrasound or video AI human recognition, and triggers an alarm when the condition is met. The sensing methods actually supported and the alarm behavior depend on the device implementation.
+
+### Function Identifier
+
+<table>
+  <thead>
+    <tr>
+      <th>Function ID</th>
+      <th>Code</th>
+      <th>Name</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0118</td>
+      <td>StayDetection</td>
+      <td>Stay detection</td>
+    </tr>
+  </tbody>
+</table>
+
+### Traits and Commands
+
+The Traits and Commands of this Function are not yet defined in this specification. The specific data fields, commands or mandatory device capabilities cannot be inferred from the introduction above alone.
+
 ## Security (Privacy and Security) {#ref_Aqara_Spec_Security}
 
 ### Introduction
@@ -159529,7 +160111,7 @@ Represents the nitrogen oxides concentration in the air, used to evaluate combus
 
 This Function does not contain any Commands.
 
-## LiquidLevel (Liquid Level) {#ref_Aqara_Spec_LiquidLevel}
+## LiquidLevelSensor (Liquid Level Sensor) {#ref_Aqara_Spec_LiquidLevelSensor}
 
 ### Introduction
 
@@ -159548,11 +160130,13 @@ Represents the monitoring functional domain for the liquid level in containers o
   <tbody>
     <tr>
       <td>0x0133</td>
-      <td>LiquidLevel</td>
+      <td>LiquidLevelSensor</td>
       <td>Liquid level</td>
     </tr>
   </tbody>
 </table>
+
+anchor:ref_Aqara_Spec_LiquidLevel[]The original Function code was `LiquidLevel`; `LiquidLevelSensor` is now used uniformly. The Function ID and Traits remain unchanged.
 
 ### Trait
 
