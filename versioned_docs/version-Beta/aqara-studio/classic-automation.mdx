@@ -1,7 +1,4 @@
 ---
-hide_title: true
-hide_table_of_contents: true
-draft: true
 title: "Classic"
 description: "This article guides you through creating Classic automation in Aqara Studio using the When-And-Then structure."
 keywords: ["Aqara Docs", "Aqara Studio", "Classic"]
@@ -10,9 +7,20 @@ keywords: ["Aqara Docs", "Aqara Studio", "Classic"]
 
 Using Aqara Studio, you can quickly set up your own automation by specifying what triggers it (**When**), setting conditions (**And**), and defining the actions (**Then**) you want to happen.
 
-## Create an Automation
+## Prerequisites
 
-To learn how to create an Classic automation, please refer to [Automation - Create an Automation](./automation.mdx#create-an-automation).
+Before you begin, make sure you have added devices in Aqara Studio. For the related steps, see the [Device Integration](/docs/category/device-integration) documentation.
+
+## Create a Classic Automation
+
+1. In the left navigation bar, click **Automation**. Under the **Automation** tab, click the **Create** button.
+
+    ![Click the Create button](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Flow-ClickCreate.png)
+
+2. In the pop-up window, select **Flow** mode.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/AutomationPopup-SelectClassic.png" alt="Select Classic mode" style={{ width: '80%' }} />
+
 
 ## Set Up Automation
 
@@ -24,89 +32,39 @@ The **When** step defines the point triggering your automation, either a **devic
 
 #### Add triggers
 
-1. Click **Add Trigger**.<br/>
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-AddEvent.png" style={{width: '80%'}} />   
+1. Click **Add Trigger**.
 
-2. Choose **Device** or **Scheduled Trigger**.<br/>
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-EventTypes.png" style={{width: '80%'}} />   
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-AddATrigger.png" style={{ width: '80%' }} />
 
-- If you choose **Device**:
-    1. Add a device event<br/>
-        In the **Device** popup, select the device and function card you want, then click **Confirm**.   
-        <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-DevicePopup.png" style={{width: '80%'}} />   
-        Now, in the **When** section, you'll see Studio will monitor this device event and its default value **24/7**.   
-        <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-EventAdded.png" style={{width: '80%'}} />   
-    2. Edit the value<br/>
-        If you'd like to listen for another value, click the blue text in the event to modify it.<br/>
-        <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-ModifyEventParameter.png" style={{width: '80%'}} />   
-        3. Add time constraints
-            You can add two types of time constraints for event listening: the effective time period and the required event duration.
-            - Set effective listening period   
-                To monitor events only during specific dates/times, click **... > Time Period** to configure.
-                :::tip
-                Setting the time range as 00:00:00-00:00:00 means this logic is active all day.
-                :::
+2. Select **Device** or **Recurring Trigger**.
 
-                <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-SetEventTimePeriod.png" style={{width: '80%'}} />   
-            - Set event duration requirement
-                If you want the automation to trigger only when an event lasts a certain period, click **... > Duration Time** to set it.
-                <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-SetEventDuration.png" style={{width: '80%'}} />   
-    - If you choose **Trigger Time**:
-        1. Select which weekdays the action should run (multiple selections supported).
-            <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-SetEventDate.png" alt="Choose weekdays" style={{width: '80%'}} />   
-        2. Set the type of time.
-            <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-SetTimeType.png" alt="Choose time type" style={{width: '80%'}} />   
+    These triggers work the same way as in Flow. For details, see:
+    - [Flow - Trigger - Device](./flow/trigger.mdx#device)
+    - [Flow - Trigger - Time](./flow/trigger.mdx#time), under **Periodic Trigger**
 
-            :::tip
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-SelectATriggerType.png" style={{ width: '80%' }} />  
 
-            When selecting sunrise or sunset, please enter your home's latitude and longitude in the following format:
-            - North latitude, east longitude: use positive numbers (e.g., 35.0° N → `35.0`)
-            - South latitude, west longitude: use negative numbers (e.g., 120.0° W → `-120.0`)
-
-            <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-PassInLongitudeandLatitude.png" alt="Enter latitude/longitude" style={{width: '80%'}} />
-
-            ::: 
-
-        3. Set the exact time.
-            <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-SpecifyTime.png" alt="Set specific time" style={{width: '80%'}} />   
-
-#### Select Event Logic
-
-When you add multiple triggers, you can flexibly set their relationship logic:
-- **Any condition is triggered**: The automation will proceed if Studio detects any one of the conditions is met.
-- **Trigger in sequence**: Automation proceeds only if all conditions are met in the specified sequence.
-
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-SelectEventLogic.png" alt="Set trigger logic" style={{width: '80%'}} />   
-
-### 2. (Optional) Configure **And**
+### 2. (Optional) Configure And
 
 The **And** section is for adding extra conditions to further refine when your automation should be triggered. Only after the **When** conditions are met will the system start query whether the **And** conditions are met. Automation will only proceed if **all or some** of these conditions are satisfied, depending on your logic settings.
 
 For example: Set "someone detected in the room" as a **When** condition, then add "air conditioner is on" in **And**. The automation only proceeds when both conditions are true.
 
-#### Add Condition
+1. Click **Add Condition**.
 
-1. Click **Add Condition**.<br />
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-AddCondition.png" style={{width: '80%'}} />   
-2. Choose **Device**.<br />
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-AddConditionDevice.png" style={{width: '80%'}} />   
-3. Select the needed **device** and its **function card**, then click **Confirm**.<br />
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-SelectConditionFunction.png" style={{width: '80%'}} />   
-    After completion, you'll see the chosen device condition in the **And** section, showing its **default state**.<br />
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-ConditionAdded.png" style={{width: '80%'}} />    
-4. Edit target values for condition
-    To check for other device states or values, click the blue field in the condition, then select or enter your target value as needed.
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-ModifyConditionParameter.png" style={{width: '80%'}} />   
-5. Configure time constraints
-    You can apply two types of time limits: an effective period or a required minimum duration. The setup is the same as the **When** step.
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-AddACondition.png" alt="Add a condition" style={{ width: '80%' }} />
 
-#### Set Condition Logic
+2. Select **Device condition** or **Recurring time range**.
 
-When you add multiple status conditions, set the logic for judgment as follows:
-- **All conditions are met**: Actions will be executed only  when all conditions are met.
-- **Any condition is met**: Actions will be executed if any conditions are met.
+    These conditions work the same way as in Flow. For details, see:
+    - [Flow - Condition - Device](./flow/condition.mdx#device)
+    - [Flow - Condition - Time](./flow/condition.mdx#time), under **Periodic Check**
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-SelectConditionLogic.png" alt="Set condition logic" style={{width: '80%'}} />   
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-SelectAConditionType.png" alt="Select a condition type" style={{ width: '80%' }} />
+
+3. Set the match rule to **All Match** or **Any Match**.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-SetTheMatchRule.png" alt="Set the condition match rule" style={{ width: '80%' }} />
 
 ### 3. Configure Then
 
@@ -118,58 +76,26 @@ In **Then**, you can add multiple actions. Each action can be set up for a speci
 - Brightening or dimming the lights.;
 - Inserting delay steps so certain actions are executed after a set pause.
 
-All actions and delays in the **Then** area will execute in order, providing smart and flexible linkage.
+All actions and delays in the **Then** area will execute **in order**, providing smart and flexible linkage.
 
-#### Add Actions
+1. Click **Add action**.
 
-Actions refer to the device actions and delay steps that should be performed after the automation is triggered.
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-AddAnAction.png" alt="Add an action" style={{ width: '80%' }} />
 
-The process:
-1. Click **Add Action**.
-2. Choose **Device** or **Delay execution**.
-3. Select the needed **device** and its **function card**, then click **Confirm**.
-    - If you choose **Device**:
-        1. Add device action
-            In the **Device** popup, select the required device and function card, then click **Confirm**.
-            Now you can see the selected device action in **Then** with default parameter value. You can further change the value as needed.<br />
-            <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-ActionAdded.png" style={{width: '80%'}} />   
-        2. Edit action parameters
-            To adjust the action's parameters, click the blue field and select or input the target value.<br />
-            <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-ModifyAction.png" style={{width: '80%'}} />   
-        3. Configure time constraints
-            You can specify an effective period for the action, just like in the **When** section.
-    - If you choose **Delay**: Click the blue duration field to change the delay length.<br />
-        <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-DelayTimeSetting.png" style={{width: '80%'}} />   
+2. Select **Device action**, **Batch execute**, **Delay**, **Run scene**, or **Enable or disable automation**.
 
-        :::tip
-        **Delay** only affects the actions that follow it.  
-        For example:
+    These actions work the same way as in Flow. For details, see:
+    - [Flow - Action - Device](./flow/action.mdx#device)
+    - [Flow - Action - Batch Execute](./flow/action.mdx#batch-execute)
+    - [Flow - Action - Delay](./flow/action.mdx#delay)
+    - [Flow - Action - Scene](./flow/action.mdx#scene)
+    - [Flow - Action - Automation Enable/Disable](./flow/action.mdx#automation-enabledisable)
 
-        - Action A  
-        - Delay  
-        - Action B  
-
-        In this sequence, once the triggers are met, Studio will first execute Action A immediately, then wait for the delay period, and then execute Action B. The delay is only for postponing Action B; Action A executes right away.
-
-        If your sequence is:
-
-        - Delay  
-        - Action A  
-
-        Studio will first wait for the specified delay, then execute Action A.
-        :::
-
-#### Set Execution Logic
-
-After adding multiple actions, you can choose how they are executed:
-- **Execute all**: Whenever the triggers are met, Studio executes all set actions, one after another.
-- **Execute in rotation**: Each time the trigger fires, only one action is executed, rotating through the set list in order each time. The sequence repeats in a loop.
-
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-SelectActionLogic.png" alt="Set action execution logic" style={{width: '80%'}} />   
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Classic-SelectAnActionType.png" alt="Select an action type" style={{ width: '80%' }} />
 
 ### 4. Test Automation
 
-After configuration, click the **Test** button to check your automation.
+After configuration, click the **Test automation** button to check your automation.
 
 ### 5. Save
 

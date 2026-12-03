@@ -44,6 +44,7 @@
 - Light Boxes: https://docs.aqara.com/docs/aqara-studio/device-management/aqara-device-configuration/light-boxes
 - Screens: https://docs.aqara.com/docs/aqara-studio/device-management/aqara-device-configuration/screens
 - Automation: https://docs.aqara.com/docs/aqara-studio/automation
+- Classic: https://docs.aqara.com/docs/aqara-studio/classic-automation
 - Flow: https://docs.aqara.com/docs/aqara-studio/flow/flow-introduction
 - Trigger: https://docs.aqara.com/docs/aqara-studio/flow/trigger
 - Condition: https://docs.aqara.com/docs/aqara-studio/flow/condition
