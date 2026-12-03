@@ -22,9 +22,8 @@ Within Flow, you can perform the following actions:
 - [Variable](#variable): Modify or toggle variable values to enable dynamic data flow.
 - [Automation](#automation): Enable or disable other automations within the current automation for coordination and management.
 - [Event State Hold](#event-state-hold): After an event occurs, the block sets a boolean variable to `true`, holds it for a duration, then sets it to `false`.
-- [Loop Manage](#loop-manage):
-- [Script](#script):
-- [Message Push](#message-push):
+- [Loop Manage](#loop-manage): Start or stop a selected loop trigger in this or another flow.
+- [Script](#script): Run custom JavaScript to read or write flow, global, and device variables.
 
 ## Device
 
@@ -281,8 +280,6 @@ Enable or disable a selected automation to control whether it responds to trigge
 
 Action blocks related to process control include [Automation enable/disable · Enable](#automation-enabledisable), and [Automation enable/disable · Disable](#automation-enabledisable).
 
-
-
 ### Automation Enable/Disable
 
 You can dynamically enable or disable other automations that have already been created from within the current automation.
@@ -307,7 +304,7 @@ You can dynamically enable or disable other automations that have already been c
 
 When the flow reaches this block, the block sets a selected writable boolean variable to `true` and starts the timer. If the block is triggered again before the hold duration ends, the block restarts the timer and the variable stays `true`. After the preset hold duration elapses from the last time the block was triggered, the variable is set to `false`.
 
-#### How to Use
+### How to Use
 
 1. In the left sidebar under **Action**, select **Event State Hold** and add the block to the canvas.
 
@@ -327,12 +324,47 @@ When the flow reaches this block, the block sets a selected writable boolean var
 
 Start or stop a selected loop trigger in this or another flow. Starting a stopped loop resets its count and waits one full interval before triggering. Starting an already running loop does not reset its count.
 
+### How to Use
+
+1. In the left sidebar under **Action**, select **Loop Manage** and add the block to the canvas.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/LoopManage-AddABlock.png" alt="Add a loop manage block" style={{ width: '70%' }} />
+
+2. Select the operation: **Start** or **Stop**.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/LoopManage-SelectStopOrExecute.png" alt="Select start or stop" style={{ width: '70%' }} />
+
+3. Select the target loop trigger. It can be a loop in the current automation or in another automation.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/LoopManage-SelectAnIntervalTrigger.png" alt="Select the target loop trigger" style={{ width: '70%' }} />
+
+4. Connect the input to a [trigger](./trigger.mdx) or [condition](./condition.mdx) block. When the preceding condition is met, the block starts or stops that loop as selected.
 
 ## Script
 
-Run custom JavaScript. Use ctx.readVar and ctx.writeVar to read or write flow, global and device variables. Later cards can reference the latest execution result; execution exceptions report an error.
+Run custom JavaScript. Use `ctx.readVar` and `ctx.writeVar` to read or write flow, global, and device variables. Later blocks can reference the latest execution result; execution exceptions report an error.
 
+### How to Use
 
-## Message Push
+1. In the left sidebar under **Action**, select **Script** and add the block to the canvas.
 
-Send custom text or a source's current value as a text message to a DingTalk or WeCom group bot through the configured webhook. DingTalk supports a signing secret.
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Script-AddABlock.png" alt="Add a script block" style={{ width: '70%' }} />
+
+2. On the block, click **Input** and select a global variable, local variable, device data, or [trigger value](./trigger.mdx#device) for the script to read.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Script-AddInputs.png" alt="Add inputs" style={{ width: '70%' }} />
+
+    After you select it, the script editor shows the code that reads the variable with `ctx.readVar`.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Script-InputCodeExample.png" alt="Input code example" style={{ width: '70%' }} />
+
+3. Click **Output** and select a global variable, local variable, or device data to store the script result.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Script-AddOutputs.png" alt="Add outputs" style={{ width: '70%' }} />
+
+    After you select it, the script editor shows the code that writes the variable with `ctx.writeVar`.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Script-OutputCodeExample.png" alt="Output code example" style={{ width: '70%' }} />
+
+4. Connect the input to a [trigger](./trigger.mdx) or [condition](./condition.mdx) block. The script runs when the preceding condition is met.
+5. Later blocks can reference this execution result. If the script fails, the flow reports an error.

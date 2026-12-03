@@ -22,9 +22,9 @@ keywords: ["Aqara 文档", "Aqara Studio", "Flow", "执行", "action"]
 - [变量](#变量)：可修改变量值和切换布尔变量的值，实现数据的动态流转。
 - [自动化](#自动化)：可在当前自动化中启用、停用其他自动化，实现多自动化联动与管理。
 - [事件状态保持](#事件状态保持)：事件发生后将布尔变量设为 `true`，保持一段时间后再设为 `false`。
-- [循环管理](#循环管理)
-- [脚本](#脚本)
-- [消息推送](#消息推送)
+- [循环管理](#循环管理)：运行或停止当前流程或其他流程中选定的循环触发卡片。
+- [脚本](#脚本)：执行自定义 JavaScript，读写流程变量、全局变量和设备变量。
+- [消息推送](#消息推送)：把自定义文本或数据源的当前值推送到钉钉或企业微信群机器人。
 
 
 ## 设备
@@ -368,13 +368,64 @@ Random 随机数卡片用于在每次执行时采集一个数值，并写入指�
 
 ## 循环管理
 
-运行或停止当前流程或其他流程中选定的循环触发卡片。从停止切换为运行时，循环计数清零，并等待一个完整间隔后开始触发；重复运行已运行的循环不会重置计数。
+执行或停止当前流程或其他流程中选定的 [循环触发](./trigger.mdx#时间) 卡片。从停止切换为执行时，循环计数清零，并等待一个完整间隔后开始触发；重复执行已执行的循环不会重置计数。
+
+### 使用步骤
+
+1. 在画布左侧边栏的**执行**下选择**循环管理**，将该卡片添加到画布。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/LoopManage-AddABlock.png" alt="添加循环管理卡片" style={{ width: '70%' }} />
+
+2. 选择要执行的操作：**执行**或**停止**。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/LoopManage-SelectStopOrExecute.png" alt="选择运行或停止" style={{ width: '70%' }} />
+
+3. 选择目标循环触发卡片。目标可以是当前自动化中的循环，也可以是其他自动化中的循环。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/LoopManage-SelectAnIntervalTrigger.png" alt="选择目标循环触发卡片" style={{ width: '70%' }} />
+
+4. 将输入点连接到 [触发](./trigger.mdx) 卡片或 [判断](./condition.mdx) 卡片。前置条件满足时，卡片会按所选操作运行或停止该循环。
 
 ## 脚本
 
-执行自定义 JavaScript 脚本，可通过 ctx.readVar 和 ctx.writeVar 读取或写入流程变量、全局变量及设备变量。最近一次执行结果可供后续卡片引用，执行异常会报告错误。
+您可以在此卡片中编写自定义 JavaScript 脚本，读取或写入流程变量、全局变量及设备变量。最近一次执行结果可供后续卡片引用，执行异常会报告错误。
 
+### 使用步骤
+
+1. 在画布左侧边栏的**执行**下选择**脚本**，将该卡片添加到画布。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/Script-AddABlock.png" alt="添加脚本卡片" style={{ width: '70%' }} />
+
+2. 在卡片中单击 **输入**，选择一个全局变量、局部变量、设备数据或 [触发值](./trigger.mdx#设备触发)，供脚本读取。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/Script-AddInputs.png" alt="添加输入" style={{ width: '70%' }} />
+
+    选择后，脚本编辑器会显示读取该变量的代码，其中使用 `ctx.readVar`。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/Script-InputCodeExample.png" alt="输入代码示例" style={{ width: '70%' }} />
+
+
+3. 单击 **输出**，选择一个全局变量、局部变量或设备数据，用于保存脚本的输出结果。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/Script-AddOutputs.png" alt="添加输出" style={{ width: '70%' }} />
+
+    选择后，脚本编辑器会显示写入该变量的代码，其中使用 `ctx.writeVar`。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/Script-OutputCodeExample.png" alt="输出代码示例" style={{ width: '70%' }} />
+
+4. 将输入点连接到 [触发](./trigger.mdx) 卡片或 [判断](./condition.mdx) 卡片。前置条件满足时执行脚本。
+5. 后续卡片可引用这次执行的结果。脚本执行出错时，流程会报告错误。
 
 ## 消息推送
 
 将自定义文本或数据源的当前值作为文本消息，通过配置的 Webhook 推送到钉钉或企业微信群机器人；钉钉支持配置加签密钥。
+
+### 使用步骤
+
+1. 在画布左侧边栏的**执行**下选择**消息推送**，将该卡片添加到画布。
+2. 设置消息内容。可以选择一段自定义文本，也可以选择一个数据源，推送时使用该数据源的当前值。
+3. 填写目标群机器人的 Webhook。推送到钉钉时，可按需填写加签密钥。
+4. 将输入点连接到 [触发](./trigger.mdx) 卡片或 [判断](./condition.mdx) 卡片。前置条件满足时，消息会发到对应的钉钉或企业微信群。
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/MessagePush-AddABlock.png" alt="添加消息推送卡片" style={{ width: '70%' }} />
+
