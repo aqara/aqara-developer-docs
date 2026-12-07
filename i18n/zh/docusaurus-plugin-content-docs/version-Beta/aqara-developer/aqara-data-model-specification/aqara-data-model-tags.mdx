@@ -12350,6 +12350,12 @@ StepBrightness Command 的参数结构体。
       <td>O</td>
     </tr>
     <tr>
+      <td>0x528C</td>
+      <td><a href="#ref_ColorTemperatureMode">ColorTemperatureMode</a></td>
+      <td>色温模式切换</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4E8B</td>
       <td><a href="#ref_StartUpColorTemperature">StartUpColorTemperature</a></td>
       <td>上电开灯色温值</td>
@@ -12576,6 +12582,32 @@ StepBrightness Command 的参数结构体。
       <td>0x02</td>
       <td>ColorTemperature</td>
       <td>由色温值决定当前颜色</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ColorTemperatureModeEnum8 Type {#ref_ColorTemperatureModeEnum8}
+
+该枚举定义 ColorTemperatureMode Trait 的 Present Value 有效取值。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>NaturalColorTemperature</td>
+      <td>自然色温</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>TradColorTemperature</td>
+      <td>传统色温</td>
     </tr>
   </tbody>
 </table>
@@ -14058,6 +14090,11 @@ MoveToSaturation Command 的参数结构体。
       <td>O</td>
     </tr>
     <tr>
+      <td>0x528C</td>
+      <td><a href="#ref_ColorTemperatureMode">ColorTemperatureMode</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4E8B</td>
       <td><a href="#ref_StartUpColorTemperature">StartUpColorTemperature</a></td>
       <td>O</td>
@@ -15054,6 +15091,61 @@ ColorRGB表示RGB颜色空间中的24位颜色值，按 `0xRRGGBB` 打包，不�
       <td>O</td>
       <td>270</td>
       <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### ColorTemperatureMode Trait（色温模式切换） {#ref_ColorTemperatureMode}
+
+该 Trait 用于切换色温模式，当前支持自然色温与传统色温两种模式。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x528C</td>
+      <td>ColorTemperatureMode</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_ColorTemperatureModeEnum8">ColorTemperatureModeEnum8</a></td>
+      <td></td>
+      <td></td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0006</td>
+      <td>Supported Value</td>
+      <td>list[<a href="#ref_ColorTemperatureModeEnum8">ColorTemperatureModeEnum8</a>]</td>
+      <td></td>
+      <td></td>
+      <td>R</td>
       <td>O</td>
     </tr>
   </tbody>
@@ -40119,6 +40211,7 @@ Loads home theater playback on the speaker.
 ##### BatChargeStateEnum8 Type {#ref_BatChargeStateEnum8}
 
 该枚举定义 BatChargeState Trait 的 Present Value 有效取值。
+值 0x05 和 0x06 为可选厂商扩展，用于报告充电 IC 状态。
 
 <table>
   <thead>
@@ -40153,6 +40246,16 @@ Loads home theater playback on the speaker.
       <td>0x04</td>
       <td>TheBatteryIsNotChargeable</td>
       <td>不可充电</td>
+    </tr>
+    <tr>
+      <td>0x05</td>
+      <td>IsChargeUnderVoltage</td>
+      <td>充电 IC 报告欠压</td>
+    </tr>
+    <tr>
+      <td>0x06</td>
+      <td>IsChargeOverVoltage</td>
+      <td>充电 IC 报告过压</td>
     </tr>
   </tbody>
 </table>
@@ -41054,7 +41157,7 @@ Supported Value 参数提供设备支持的电池描述字符串列表；实现�
 
 #### BatChargeState Trait（充电状态） {#ref_BatChargeState}
 
-指示电池充电状态。0：Unknown，1：Charging，2：Full charge，3：Not charging，4：Not chargeable。
+指示电池充电状态。0：Unknown，1：Charging，2：Full charge，3：Not charging，4：Not chargeable；5：充电 IC 欠压，6：充电 IC 过压（可选厂商扩展）。
 
 <table>
   <thead>
@@ -41663,6 +41766,12 @@ Supported Value 参数提供设备支持的电池描述字符串列表；实现�
       <td>0x526E</td>
       <td><a href="#ref_NumberOfTotalAqaraUsersSupported">NumberOfTotalAqaraUsersSupported</a></td>
       <td>Aqara用户总数</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x528D</td>
+      <td><a href="#ref_NumberOfTempAqaraUsersSupported">NumberOfTempAqaraUsersSupported</a></td>
+      <td>Aqara临时用户支持数</td>
       <td>O</td>
     </tr>
     <tr>
@@ -45994,6 +46103,11 @@ SetTravelCalibration Command 的参数结构体。
     <tr>
       <td>0x526E</td>
       <td><a href="#ref_NumberOfTotalAqaraUsersSupported">NumberOfTotalAqaraUsersSupported</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x528D</td>
+      <td><a href="#ref_NumberOfTempAqaraUsersSupported">NumberOfTempAqaraUsersSupported</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -50449,6 +50563,79 @@ InstallationOrientation 使用 InstallationOrientationEnum Type 指定锁体安�
     <tr>
       <td>0x526E</td>
       <td>NumberOfTotalAqaraUsersSupported</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>uint16</td>
+      <td></td>
+      <td>0</td>
+      <td>RV</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0002</td>
+      <td>Maximum Value</td>
+      <td>uint16</td>
+      <td></td>
+      <td>65535</td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0003</td>
+      <td>Minimum Value</td>
+      <td>uint16</td>
+      <td></td>
+      <td>0</td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0007</td>
+      <td>Default Value</td>
+      <td>uint16</td>
+      <td></td>
+      <td>0</td>
+      <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### NumberOfTempAqaraUsersSupported Trait（Aqara临时用户支持数） {#ref_NumberOfTempAqaraUsersSupported}
+
+该 Trait 用于「Aqara 临时用户支持数量」相关数据的访问与上报。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x528D</td>
+      <td>NumberOfTempAqaraUsersSupported</td>
     </tr>
   </tbody>
 </table>
@@ -85630,6 +85817,15 @@ TriggerWeatherUpdate Command 的参数结构体。
       <td>RVW</td>
       <td>O</td>
     </tr>
+    <tr>
+      <td>0x0006</td>
+      <td>Supported Value</td>
+      <td>list[characterString]</td>
+      <td>BCP 47 language tags</td>
+      <td></td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
   </tbody>
 </table>
 
@@ -113656,6 +113852,16 @@ ResetPresence 命令用于重置设备或空间的当前存在检测状态。
       <td>Near</td>
       <td>近</td>
     </tr>
+    <tr>
+      <td>0x03</td>
+      <td>Farther</td>
+      <td>较远</td>
+    </tr>
+    <tr>
+      <td>0x04</td>
+      <td>Nearer</td>
+      <td>较近</td>
+    </tr>
   </tbody>
 </table>
 
@@ -133876,6 +134082,12 @@ Total:   23 bytes
       <td>页面等级图标布局</td>
       <td>O</td>
     </tr>
+    <tr>
+      <td>0x528E</td>
+      <td><a href="#ref_ScreenFlip">ScreenFlip</a></td>
+      <td>屏幕翻转</td>
+      <td>O</td>
+    </tr>
   </tbody>
 </table>
 
@@ -134018,6 +134230,32 @@ SetOnePageInfo Command 的参数结构体。
       <td>0x02</td>
       <td>TextOnly</td>
       <td>仅显示文字</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ScreenFlipEnum8 Type {#ref_ScreenFlipEnum8}
+
+定义屏幕显示方向。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>Normal</td>
+      <td>正常方向显示</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Flip180</td>
+      <td>翻转 180 度显示</td>
     </tr>
   </tbody>
 </table>
@@ -135196,6 +135434,44 @@ Controls whether the theme background is hidden.
       <td>boolean</td>
       <td></td>
       <td>false</td>
+      <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### ScreenFlip Trait (0x528E)（屏幕翻转） {#ref_ScreenFlip}
+
+设置屏幕显示方向，支持正常方向和 180 度翻转。
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_ScreenFlipEnum8">ScreenFlipEnum8</a></td>
+      <td></td>
+      <td>Normal</td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0007</td>
+      <td>Default Value</td>
+      <td><a href="#ref_ScreenFlipEnum8">ScreenFlipEnum8</a></td>
+      <td></td>
+      <td>Normal</td>
       <td>RW</td>
       <td>O</td>
     </tr>
