@@ -36313,6 +36313,61 @@ SetTemperature 允许用户指定和调整设备或系统的目标温度。单�
       <td>Fixed</td>
       <td>固定风向</td>
     </tr>
+    <tr>
+      <td>0x16</td>
+      <td>Fixed2</td>
+      <td>固定风向2</td>
+    </tr>
+    <tr>
+      <td>0x17</td>
+      <td>Fixed3</td>
+      <td>固定风向3</td>
+    </tr>
+    <tr>
+      <td>0x18</td>
+      <td>Fixed4</td>
+      <td>固定风向4</td>
+    </tr>
+    <tr>
+      <td>0x19</td>
+      <td>Fixed5</td>
+      <td>固定风向5</td>
+    </tr>
+    <tr>
+      <td>0x1A</td>
+      <td>Fixed6</td>
+      <td>固定风向6</td>
+    </tr>
+    <tr>
+      <td>0x1B</td>
+      <td>Fixed7</td>
+      <td>固定风向7</td>
+    </tr>
+    <tr>
+      <td>0x1C</td>
+      <td>Fixed8</td>
+      <td>固定风向8</td>
+    </tr>
+    <tr>
+      <td>0x1D</td>
+      <td>Fixed9</td>
+      <td>固定风向9</td>
+    </tr>
+    <tr>
+      <td>0x1E</td>
+      <td>Fixed10</td>
+      <td>固定风向10</td>
+    </tr>
+    <tr>
+      <td>0x1F</td>
+      <td>Fixed11</td>
+      <td>固定风向11</td>
+    </tr>
+    <tr>
+      <td>0x20</td>
+      <td>Fixed12</td>
+      <td>固定风向12</td>
+    </tr>
   </tbody>
 </table>
 
@@ -38015,9 +38070,21 @@ WindSetting 定义了风的类型.
       <td>O</td>
     </tr>
     <tr>
+      <td>0x9DC6</td>
+      <td><a href="#ref_QueryTracksResponse">QueryTracksResponse</a></td>
+      <td>查询歌曲信息响应结果</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x9DC7</td>
       <td><a href="#ref_QueryPlaylists">QueryPlaylists</a></td>
       <td>查询歌单</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC8</td>
+      <td><a href="#ref_QueryPlaylistsResponse">QueryPlaylistsResponse</a></td>
+      <td>查询歌单响应结果</td>
       <td>O</td>
     </tr>
     <tr>
@@ -38036,6 +38103,12 @@ WindSetting 定义了风的类型.
       <td>0x9DAC</td>
       <td><a href="#ref_PlayFavorite">PlayFavorite</a></td>
       <td>播放收藏列表</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DB5</td>
+      <td><a href="#ref_PlayTTS">PlayTTS</a></td>
+      <td>文本转语音播放</td>
       <td>O</td>
     </tr>
     <tr>
@@ -39190,7 +39263,7 @@ Track 描述 QueryTracks 查询结果中的一首歌曲。
 
 ##### QueryTracksResponse Structure Type {#ref_QueryTracksResponseStructure}
 
-Response ID：`0x9DC6`（十进制 `40390`）。
+QueryTracksResponse Command 的参数结构体。
 
 作为 QueryTracks Command 的响应数据包。查询成功但没有匹配歌曲时，Tracks 必须返回空数组 `[]`；查询失败应使用标准命令错误状态，客户端不得将失败视为空列表。
 
@@ -39253,6 +39326,13 @@ Response ID：`0x9DC6`（十进制 `40390`）。
       <td>characterString</td>
       <td>O</td>
       <td>歌单名称；设备提供时返回。</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>CurrentTrackId</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>当前歌曲 ID</td>
     </tr>
   </tbody>
 </table>
@@ -39344,7 +39424,7 @@ Playlist 描述 QueryPlaylists 查询结果中的一个歌单。
 
 ##### QueryPlaylistsResponse Structure Type {#ref_QueryPlaylistsResponseStructure}
 
-Response ID：`0x9DC8`（十进制 `40392`）。
+QueryPlaylistsResponse Command 的参数结构体。
 
 作为 QueryPlaylists Command 的响应数据包，返回符合歌单分类和分页条件的歌单列表。查询成功但没有匹配歌单时，Playlists 必须返回空数组 `[]`；查询失败应使用标准命令错误状态，客户端不得将失败视为空列表。
 
@@ -40367,8 +40447,18 @@ PlayFavorite Command 的参数结构体。
       <td>O</td>
     </tr>
     <tr>
+      <td>0x9DC6</td>
+      <td><a href="#ref_QueryTracksResponse">QueryTracksResponse</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x9DC7</td>
       <td><a href="#ref_QueryPlaylists">QueryPlaylists</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC8</td>
+      <td><a href="#ref_QueryPlaylistsResponse">QueryPlaylistsResponse</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -40384,6 +40474,11 @@ PlayFavorite Command 的参数结构体。
     <tr>
       <td>0x9DAC</td>
       <td><a href="#ref_PlayFavorite">PlayFavorite</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DB5</td>
+      <td><a href="#ref_PlayTTS">PlayTTS</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -40549,15 +40644,27 @@ MediaPlaybackCommand表示媒体播放命令，适用于多种类型的媒体（
 
 查询歌曲信息。
 
-这是一个综合性的歌曲查询命令。通过 Scope 指定本地存储、歌单内歌曲、搜索、最近播放、正在播放或我的喜欢，并支持分页查询。查询成功时通过 [QueryTracksResponse](#ref_QueryTracksResponseStructure) 返回当前页歌曲及分页信息。
+这是一个综合性的歌曲查询命令。通过 Scope 指定本地存储、歌单内歌曲、搜索、最近播放、正在播放或我的喜欢，并支持分页查询。查询成功时通过 [QueryTracksResponse](#ref_QueryTracksResponse) Command 返回当前页歌曲及分页信息。
 
 ##### 参数
 
 [QueryTracks Command Structure](#ref_QueryTracksCommandStructure)
 
-##### 响应
+##### 上行结果
 
-[QueryTracksResponse Structure](#ref_QueryTracksResponseStructure)。查询成功且无匹配歌曲时 Tracks 返回空数组；查询失败应返回标准错误状态，不得作为空列表处理。
+设备 SHALL 通过 [QueryTracksResponse](#ref_QueryTracksResponse) Command 返回查询结果。
+
+#### QueryTracksResponse Command {#ref_QueryTracksResponse}
+
+中文名称：查询歌曲信息响应结果；英文名称：Query Tracks Response。
+
+该命令是 QueryTracks 的上行响应命令，Command ID 为 `0x9DC6`（十进制 `40390`），用于返回歌曲列表及分页信息，不作为客户端发起歌曲查询的下行命令。
+
+查询成功且无匹配歌曲时，Tracks 必须返回空数组 `[]`；查询失败应返回标准错误状态，客户端不得将失败视为空列表。
+
+##### 参数
+
+[QueryTracksResponse Structure](#ref_QueryTracksResponseStructure)
 
 #### QueryPlaylists Command {#ref_QueryPlaylists}
 
@@ -40569,9 +40676,21 @@ MediaPlaybackCommand表示媒体播放命令，适用于多种类型的媒体（
 
 [QueryPlaylists Command Structure](#ref_QueryPlaylistsCommandStructure)
 
-##### 响应
+##### 上行结果
 
-[QueryPlaylistsResponse Structure](#ref_QueryPlaylistsResponseStructure)。查询成功且无匹配歌单时 Playlists 返回空数组；查询失败应返回标准错误状态，不得作为空列表处理。
+设备 SHALL 通过 [QueryPlaylistsResponse](#ref_QueryPlaylistsResponse) Command 返回查询结果。
+
+#### QueryPlaylistsResponse Command {#ref_QueryPlaylistsResponse}
+
+中文名称：查询歌单响应结果；英文名称：Query Playlists Response。
+
+该命令是 QueryPlaylists 的上行响应命令，Command ID 为 `0x9DC8`（十进制 `40392`），用于返回歌单列表及分页信息，不作为客户端发起歌单查询的下行命令。
+
+查询成功且无匹配歌单时，Playlists 必须返回空数组 `[]`；查询失败应返回标准错误状态，客户端不得将失败视为空列表。
+
+##### 参数
+
+[QueryPlaylistsResponse Structure](#ref_QueryPlaylistsResponseStructure)
 
 #### Off Command {#ref_Off}
 
@@ -70984,42 +71103,42 @@ OpenMatterCommissioningWindow Command 的参数结构体。
     <tr>
       <td>0x00</td>
       <td>Unspecified</td>
-      <td>未配置任何按键模式。</td>
+      <td>未定义。未配置任何按键模式。</td>
     </tr>
     <tr>
       <td>0x01</td>
       <td>DualMode</td>
-      <td>按下物理按键时，同时控制继电器与 执行无线开关触发的自动化。</td>
+      <td>开关和无线开关。按下物理按键时，同时控制继电器与 执行无线开关触发的自动化。</td>
     </tr>
     <tr>
       <td>0x02</td>
       <td>StandardMode</td>
-      <td>按下物理按键时，仅控制继电器。</td>
+      <td>开关模式。按下物理按键时，仅控制继电器。</td>
     </tr>
     <tr>
       <td>0x03</td>
       <td>WirelessMode</td>
-      <td>按下物理按键时，仅执行 无线开关触发的自动化。</td>
+      <td>无线开关。按下物理按键时，仅执行 无线开关触发的自动化。</td>
     </tr>
     <tr>
       <td>0x04</td>
       <td>DeviceAssociationMode</td>
-      <td>按下物理按键时，控制已关联设备。</td>
+      <td>设备关联。按下物理按键时，控制已关联设备。</td>
     </tr>
     <tr>
       <td>0x05</td>
       <td>SceneAssociationMode</td>
-      <td>按下物理按键时，触发关联场景执行。</td>
+      <td>场景关联。按下物理按键时，触发关联场景执行。</td>
     </tr>
     <tr>
       <td>0x06</td>
       <td>QuickDoubleControlMode</td>
-      <td>按下物理按键时，切换关联开关继电器。</td>
+      <td>快捷双控。按下物理按键时，切换关联开关继电器。</td>
     </tr>
     <tr>
       <td>0x07</td>
       <td>MarsTechMode</td>
-      <td>按下物理按键时，按火星技术方式控制负载设备。</td>
+      <td>火星技术。按下物理按键时，按火星技术方式控制负载设备。</td>
     </tr>
   </tbody>
 </table>
