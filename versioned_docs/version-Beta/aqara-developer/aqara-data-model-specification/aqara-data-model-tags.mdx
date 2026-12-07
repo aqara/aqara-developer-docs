@@ -12350,6 +12350,12 @@ This Function does not handle brightness control; brightness is provided by the 
       <td>O</td>
     </tr>
     <tr>
+      <td>0x528C</td>
+      <td><a href="#ref_ColorTemperatureMode">ColorTemperatureMode</a></td>
+      <td>Color temperature mode switch</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4E8B</td>
       <td><a href="#ref_StartUpColorTemperature">StartUpColorTemperature</a></td>
       <td>Start-up color temperature value</td>
@@ -12576,6 +12582,32 @@ This enumeration defines the valid values of the Present Value of the ColorMode 
       <td>0x02</td>
       <td>ColorTemperature</td>
       <td>Current color determined by the color temperature value</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ColorTemperatureModeEnum8 Type {#ref_ColorTemperatureModeEnum8}
+
+This enumeration defines the valid values of the Present Value of the ColorTemperatureMode Trait.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>NaturalColorTemperature</td>
+      <td>Natural color temperature</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>TradColorTemperature</td>
+      <td>Traditional color temperature</td>
     </tr>
   </tbody>
 </table>
@@ -14058,6 +14090,11 @@ Parameter structure of the MoveToSaturation Command.
       <td>O</td>
     </tr>
     <tr>
+      <td>0x528C</td>
+      <td><a href="#ref_ColorTemperatureMode">ColorTemperatureMode</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4E8B</td>
       <td><a href="#ref_StartUpColorTemperature">StartUpColorTemperature</a></td>
       <td>O</td>
@@ -15054,6 +15091,61 @@ In implementation, Kelvin and Mired are often converted: `Mired = 1000000 / Kelv
       <td>O</td>
       <td>270</td>
       <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### ColorTemperatureMode Trait (Color temperature mode switch) {#ref_ColorTemperatureMode}
+
+This Trait is used to switch the color temperature mode and currently supports two modes: natural color temperature and traditional color temperature.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x528C</td>
+      <td>ColorTemperatureMode</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_ColorTemperatureModeEnum8">ColorTemperatureModeEnum8</a></td>
+      <td></td>
+      <td></td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0006</td>
+      <td>Supported Value</td>
+      <td>list[<a href="#ref_ColorTemperatureModeEnum8">ColorTemperatureModeEnum8</a>]</td>
+      <td></td>
+      <td></td>
+      <td>R</td>
       <td>O</td>
     </tr>
   </tbody>
@@ -37899,6 +37991,36 @@ Provides media playback control capabilities, including play, pause, track switc
       <td>O</td>
     </tr>
     <tr>
+      <td>0x9DC2</td>
+      <td><a href="#ref_SetTrackFavorite">SetTrackFavorite</a></td>
+      <td>Set song favorite</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC3</td>
+      <td><a href="#ref_PlayTrackIdList">PlayTrackIdList</a></td>
+      <td>Play song ID list</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC4</td>
+      <td><a href="#ref_RemoveTrackFromQueue">RemoveTrackFromQueue</a></td>
+      <td>Remove song from now playing</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC5</td>
+      <td><a href="#ref_QueryTracks">QueryTracks</a></td>
+      <td>Query song information</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC7</td>
+      <td><a href="#ref_QueryPlaylists">QueryPlaylists</a></td>
+      <td>Query playlists</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x9DA6</td>
       <td><a href="#ref_SearchAndPlay">SearchAndPlay</a></td>
       <td>Search and play song</td>
@@ -37956,6 +38078,209 @@ Provides media playback control capabilities, including play, pause, track switc
 </table>
 
 ### Data Types
+
+##### MediaInformationTraitPresentValueStructure Type {#ref_MediaInformationTraitPresentValueStructure}
+
+This structure describes the metadata and favorite status of the currently playing media. All members are read-only and reportable.
+
+<table>
+  <thead>
+    <tr>
+      <th>Struct Member No.</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Mandatory</th>
+      <th>Default</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Title</td>
+      <td>characterString</td>
+      <td>M</td>
+      <td>-</td>
+      <td>Media name, such as a song name or podcast name.</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Artist</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>Empty string</td>
+      <td>Artist name or author name.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>AlbumArtURL</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>Empty string</td>
+      <td>Download URL of the album artwork image.</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>AlbumArtId</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>Empty string</td>
+      <td>Index number or local cache key of the album artwork image.</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>AlbumName</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>Empty string</td>
+      <td>Album name of the current song.</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>IsFavorite</td>
+      <td><a href="#ref_IsFavoriteEnum8">IsFavoriteEnum8</a></td>
+      <td>O</td>
+      <td>0</td>
+      <td>Favorite status of the current media.</td>
+    </tr>
+  </tbody>
+</table>
+
+When an optional member is not provided, the client shall not treat it as information supported by the device; in particular, the absence of `IsFavorite` alone shall not be used to determine that the current media is not favorited.
+
+##### IsFavoriteEnum8 Type {#ref_IsFavoriteEnum8}
+
+This enumeration defines the valid values of the IsFavorite member in MediaInformation.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>NotFavorite</td>
+      <td>Not liked or not favorited</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Favorite</td>
+      <td>Liked or favorited</td>
+    </tr>
+  </tbody>
+</table>
+
+##### PlayTrackIdListStatusEnum8 Type {#ref_PlayTrackIdListStatusEnum8}
+
+This enumeration defines the response status codes of the PlayTrackIdList Command.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>SUCCESS</td>
+      <td>The command was accepted; the playback queue has been replaced and the first song has started playing.</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>RESOURCE_EXHAUSTED</td>
+      <td>The song ID list exceeds the device single-message length or playback queue capacity limit.</td>
+    </tr>
+    <tr>
+      <td>0x02</td>
+      <td>CONSTRAINT_ERROR</td>
+      <td>Invalid parameter, for example an empty list or an invalid song ID format.</td>
+    </tr>
+    <tr>
+      <td>0x03</td>
+      <td>BUSY</td>
+      <td>The device is busy and cannot process the request temporarily.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### SetTrackFavoriteStatusEnum8 Type {#ref_SetTrackFavoriteStatusEnum8}
+
+This enumeration defines the response status codes of the SetTrackFavorite Command.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>SUCCESS</td>
+      <td>Set successfully.</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>NOT_FOUND</td>
+      <td>The specified TrackId does not exist or has been removed from distribution.</td>
+    </tr>
+    <tr>
+      <td>0x02</td>
+      <td>CONSTRAINT_ERROR</td>
+      <td>Invalid parameter, for example an empty TrackId.</td>
+    </tr>
+    <tr>
+      <td>0x03</td>
+      <td>BUSY</td>
+      <td>The device is busy and cannot process the request temporarily.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### RemoveTrackFromQueueStatusEnum8 Type {#ref_RemoveTrackFromQueueStatusEnum8}
+
+This enumeration defines the response status codes of the RemoveTrackFromQueue Command.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>SUCCESS</td>
+      <td>The song has been successfully removed from the current playback queue.</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>NOT_FOUND</td>
+      <td>The specified TrackId does not exist in the current playback queue.</td>
+    </tr>
+    <tr>
+      <td>0x02</td>
+      <td>CONSTRAINT_ERROR</td>
+      <td>Invalid parameter, for example an empty TrackId.</td>
+    </tr>
+    <tr>
+      <td>0x03</td>
+      <td>BUSY</td>
+      <td>The device is busy and cannot process the request temporarily.</td>
+    </tr>
+  </tbody>
+</table>
 
 ##### CurrentPlaybackStateEnum8 Type {#ref_CurrentPlaybackStateEnum8}
 
@@ -38289,6 +38614,201 @@ Parameter structure of the MediaPlaybackCommand Command.
       <td>O</td>
       <td>Media name, e.g., "Qilixiang".</td>
     </tr>
+    <tr>
+      <td>3</td>
+      <td>TrackId</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>Song ID. An identifier that can be used to request playback from query results; no default value.</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Source</td>
+      <td><a href="#ref_MediaPlaybackTrackSourceEnum8">MediaPlaybackTrackSourceEnum8</a></td>
+      <td>O</td>
+      <td>Song source. Must pass <code>LocalStorage</code> (<code>0</code>) when playing a local song; pass <code>Online</code> (<code>1</code>) when playing an online song.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### MediaPlaybackTrackSourceEnum8 Type {#ref_MediaPlaybackTrackSourceEnum8}
+
+This enumeration defines the valid values of the song source in MediaPlaybackCommand and PlayPlaylist Command.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>LocalStorage</td>
+      <td>Local storage</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Online</td>
+      <td>Online song</td>
+    </tr>
+  </tbody>
+</table>
+
+##### QueryTracksScopeEnum8 Type {#ref_QueryTracksScopeEnum8}
+
+This enumeration defines the query scope of the QueryTracks Command.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>LocalStorage</td>
+      <td>Local storage</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Playlist</td>
+      <td>Songs in playlist</td>
+    </tr>
+    <tr>
+      <td>0x02</td>
+      <td>Search</td>
+      <td>Search</td>
+    </tr>
+    <tr>
+      <td>0x03</td>
+      <td>RecentlyPlayed</td>
+      <td>Recently played</td>
+    </tr>
+    <tr>
+      <td>0x04</td>
+      <td>NowPlaying</td>
+      <td>Now playing</td>
+    </tr>
+    <tr>
+      <td>0x05</td>
+      <td>MyFavorites</td>
+      <td>My favorites</td>
+    </tr>
+  </tbody>
+</table>
+
+##### QueryTracksPlaylistSourceEnum8 Type {#ref_QueryTracksPlaylistSourceEnum8}
+
+This enumeration defines the playlist source when Scope is Playlist.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>DevicePlaylist</td>
+      <td>Device playlist</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>OnlinePlaylist</td>
+      <td>Online playlist</td>
+    </tr>
+  </tbody>
+</table>
+
+##### QueryTracksPlayerEnum8 Type {#ref_QueryTracksPlayerEnum8}
+
+This enumeration defines the player identifier used by recently-played or now-playing queries.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>MainPlayer</td>
+      <td>Main player</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>SubPlayer</td>
+      <td>Sub player</td>
+    </tr>
+  </tbody>
+</table>
+
+##### QueryPlaylistsCategoryEnum8 Type {#ref_QueryPlaylistsCategoryEnum8}
+
+This enumeration defines the playlist category of the QueryPlaylists Command.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>Local</td>
+      <td>Local Playlists, playlists stored locally on the device, commonly used for "play playlist" in automations.</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Created</td>
+      <td>Created Playlists, playlists created by the user in the cloud or in the App.</td>
+    </tr>
+    <tr>
+      <td>0x02</td>
+      <td>Favorited</td>
+      <td>Favorited Playlists, playlists created by others that the user has favorited or followed.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### QueryPlaylistsSourceEnum8 Type {#ref_QueryPlaylistsSourceEnum8}
+
+This enumeration defines the playlist source in QueryPlaylistsResponse.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>Local</td>
+      <td>Local playlist</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Online</td>
+      <td>Online playlist</td>
+    </tr>
   </tbody>
 </table>
 
@@ -38359,6 +38879,520 @@ Parameter structure of the PlayMediaURL Command.
       <td>characterString</td>
       <td>O</td>
       <td>Media title, used only for display or media information; it does not change the playback target specified by MediaURL.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### SetTrackFavorite Command Structure Type {#ref_SetTrackFavoriteCommandStructure}
+
+Parameter structure of the SetTrackFavorite Command.
+
+<table>
+  <thead>
+    <tr>
+      <th>Struct Member No.</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Mandatory</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>TrackId</td>
+      <td>characterString</td>
+      <td>M</td>
+      <td>Unique identifier of the song. For online songs, a valid <code>thirdId</code> must be provided.</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>IsFavorite</td>
+      <td><a href="#ref_IsFavoriteEnum8">IsFavoriteEnum8</a></td>
+      <td>M</td>
+      <td>Whether to like or favorite the song: <code>Favorite</code> means favorite, <code>NotFavorite</code> means unfavorite.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### SetTrackFavorite Response Structure Type {#ref_SetTrackFavoriteResponseStructure}
+
+Response structure of the SetTrackFavorite Command.
+
+<table>
+  <thead>
+    <tr>
+      <th>Struct Member No.</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Mandatory</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Status</td>
+      <td><a href="#ref_SetTrackFavoriteStatusEnum8">SetTrackFavoriteStatusEnum8</a></td>
+      <td>M</td>
+      <td>Command execution result status.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### PlayTrackIdList Command Structure Type {#ref_PlayTrackIdListCommandStructure}
+
+Request parameter structure of the PlayTrackIdList Command.
+
+<table>
+  <thead>
+    <tr>
+      <th>Struct Member No.</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Mandatory</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>TrackIds</td>
+      <td>list[characterString]</td>
+      <td>M</td>
+      <td>Song ID list in playback order. The list shall not be empty; the list length is limited by the device single-message length and playback queue capacity.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### PlayTrackIdList Response Structure Type {#ref_PlayTrackIdListResponseStructure}
+
+Response structure of the PlayTrackIdList Command.
+
+<table>
+  <thead>
+    <tr>
+      <th>Struct Member No.</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Mandatory</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Status</td>
+      <td><a href="#ref_PlayTrackIdListStatusEnum8">PlayTrackIdListStatusEnum8</a></td>
+      <td>M</td>
+      <td>Command execution result status.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### RemoveTrackFromQueue Command Structure Type {#ref_RemoveTrackFromQueueCommandStructure}
+
+Request parameter structure of the RemoveTrackFromQueue Command.
+
+<table>
+  <thead>
+    <tr>
+      <th>Struct Member No.</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Mandatory</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>TrackId</td>
+      <td>characterString</td>
+      <td>M</td>
+      <td>ID of the song to be removed from the current playback queue.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### RemoveTrackFromQueue Response Structure Type {#ref_RemoveTrackFromQueueResponseStructure}
+
+Response structure of the RemoveTrackFromQueue Command.
+
+<table>
+  <thead>
+    <tr>
+      <th>Struct Member No.</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Mandatory</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Status</td>
+      <td><a href="#ref_RemoveTrackFromQueueStatusEnum8">RemoveTrackFromQueueStatusEnum8</a></td>
+      <td>M</td>
+      <td>Command execution result status.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### QueryTracks Command Structure Type {#ref_QueryTracksCommandStructure}
+
+Request parameter structure of the QueryTracks Command.
+
+<table>
+  <thead>
+    <tr>
+      <th>Struct Member No.</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Mandatory</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Scope</td>
+      <td><a href="#ref_QueryTracksScopeEnum8">QueryTracksScopeEnum8</a></td>
+      <td>M</td>
+      <td>Query scope; no default value.</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>PageIndex</td>
+      <td>uint32</td>
+      <td>O</td>
+      <td>Page number, default <code>1</code>, valid range <code>1</code> to <code>2147483647</code>.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>PageSize</td>
+      <td>uint32</td>
+      <td>O</td>
+      <td>Number of songs per page. Default <code>10</code> for the search scope and <code>20</code> for other scopes; recommended range <code>1</code> to <code>1000</code>.</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>PlaylistId</td>
+      <td>characterString</td>
+      <td>C</td>
+      <td>Playlist ID, maximum 256 characters. Mandatory when Scope is Playlist.</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Source</td>
+      <td><a href="#ref_QueryTracksPlaylistSourceEnum8">QueryTracksPlaylistSourceEnum8</a></td>
+      <td>C</td>
+      <td>Playlist source. Mandatory when Scope is Playlist.</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Keyword</td>
+      <td>characterString</td>
+      <td>C</td>
+      <td>Search keyword, maximum 512 characters, and shall not consist only of whitespace. Mandatory when Scope is Search.</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Player</td>
+      <td><a href="#ref_QueryTracksPlayerEnum8">QueryTracksPlayerEnum8</a></td>
+      <td>O</td>
+      <td>Player identifier, default <code>MainPlayer</code> (main player); may be provided when Scope is RecentlyPlayed or NowPlaying.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Track Structure Type {#ref_Track}
+
+Track describes one song in the query result of QueryTracks.
+
+<table>
+  <thead>
+    <tr>
+      <th>Struct Member No.</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Mandatory</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>TrackId</td>
+      <td>characterString</td>
+      <td>M</td>
+      <td>Unique song ID. Online songs use a valid <code>thirdId</code> and local songs use a valid <code>id</code>; the placeholder value <code>0</code> shall not be used.</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Source</td>
+      <td><a href="#ref_MediaPlaybackTrackSourceEnum8">MediaPlaybackTrackSourceEnum8</a></td>
+      <td>M</td>
+      <td>Song source: LocalStorage means local storage, Online means online song.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Title</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>Song name.</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Artist</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>Artist name.</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Album</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>Album name.</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Duration</td>
+      <td>uint32</td>
+      <td>O</td>
+      <td>Duration in seconds. A Duration of <code>0</code> does not mean that the real duration has been obtained.</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>IsFavorite</td>
+      <td><a href="#ref_IsFavoriteEnum8">IsFavoriteEnum8</a></td>
+      <td>O</td>
+      <td>Whether liked or favorited. This field shall not be populated for local songs that do not support favorites; false shall not be used to populate a missing state for local songs.</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>ArtworkUrl</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>URL of the song artwork image.</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>IsPlaying</td>
+      <td>boolean</td>
+      <td>O</td>
+      <td>Whether the song is playing. Used only for the current queue; omit it when duplicate entries make it impossible to determine uniquely.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### QueryTracksResponse Structure Type {#ref_QueryTracksResponseStructure}
+
+Response ID: `0x9DC6` (decimal `40390`).
+
+Acts as the response packet of the QueryTracks Command. When the query succeeds but no song matches, Tracks must return an empty array `[]`; query failures shall use the standard command error status, and the client shall not treat a failure as an empty list.
+
+<table>
+  <thead>
+    <tr>
+      <th>Struct Member No.</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Mandatory</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Scope</td>
+      <td><a href="#ref_QueryTracksScopeEnum8">QueryTracksScopeEnum8</a></td>
+      <td>M</td>
+      <td>Query scope, consistent with the request.</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>PageIndex</td>
+      <td>uint32</td>
+      <td>M</td>
+      <td>Page number returned this time.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>PageSize</td>
+      <td>uint32</td>
+      <td>M</td>
+      <td>Number of songs per page used this time.</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Tracks</td>
+      <td>list[<a href="#ref_Track">Track</a>]</td>
+      <td>M</td>
+      <td>Song list. Returns an empty array <code>[]</code> when the query succeeds and no song matches.</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Total</td>
+      <td>uint32</td>
+      <td>O</td>
+      <td>Total number of songs, provided only when the device can return a reliable total.</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>PlaylistId</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>Playlist ID; returned when the query scope involves a specific playlist.</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>PlaylistName</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>Playlist name; returned when the device provides it.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### QueryPlaylists Command Structure Type {#ref_QueryPlaylistsCommandStructure}
+
+Request parameter structure of the QueryPlaylists Command.
+
+<table>
+  <thead>
+    <tr>
+      <th>Struct Member No.</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Mandatory</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Category</td>
+      <td><a href="#ref_QueryPlaylistsCategoryEnum8">QueryPlaylistsCategoryEnum8</a></td>
+      <td>M</td>
+      <td>Playlist category; no default value.</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>PageIndex</td>
+      <td>uint32</td>
+      <td>O</td>
+      <td>Page number, default <code>1</code>, valid range <code>1</code> to <code>2147483647</code>.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>PageSize</td>
+      <td>uint32</td>
+      <td>O</td>
+      <td>Number of playlists per page, default <code>10</code>; recommended range <code>1</code> to <code>1000</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Playlist Structure Type {#ref_Playlist}
+
+Playlist describes one playlist in the query result of QueryPlaylists.
+
+<table>
+  <thead>
+    <tr>
+      <th>Struct Member No.</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Mandatory</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>PlaylistId</td>
+      <td>characterString</td>
+      <td>M</td>
+      <td>Unique playlist ID.</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Name</td>
+      <td>characterString</td>
+      <td>M</td>
+      <td>Playlist name.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Source</td>
+      <td><a href="#ref_QueryPlaylistsSourceEnum8">QueryPlaylistsSourceEnum8</a></td>
+      <td>M</td>
+      <td>Playlist source: Local means local playlist, Online means online playlist. The device must report the actual source and shall not guess.</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>ArtworkUrl</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>URL of the playlist artwork image; omit when missing.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### QueryPlaylistsResponse Structure Type {#ref_QueryPlaylistsResponseStructure}
+
+Response ID: `0x9DC8` (decimal `40392`).
+
+Acts as the response packet of the QueryPlaylists Command and returns playlists that match the playlist category and pagination conditions. When the query succeeds but no playlist matches, Playlists must return an empty array `[]`; query failures shall use the standard command error status, and the client shall not treat a failure as an empty list.
+
+<table>
+  <thead>
+    <tr>
+      <th>Struct Member No.</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Mandatory</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Category</td>
+      <td><a href="#ref_QueryPlaylistsCategoryEnum8">QueryPlaylistsCategoryEnum8</a></td>
+      <td>M</td>
+      <td>Playlist category, consistent with the request.</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>PageIndex</td>
+      <td>uint32</td>
+      <td>M</td>
+      <td>Page number returned this time.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>PageSize</td>
+      <td>uint32</td>
+      <td>M</td>
+      <td>Number of playlists per page used this time.</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Playlists</td>
+      <td>list[<a href="#ref_Playlist">Playlist</a>]</td>
+      <td>M</td>
+      <td>Playlist list. Returns an empty array <code>[]</code> when the query succeeds and no playlist matches.</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Total</td>
+      <td>uint32</td>
+      <td>O</td>
+      <td>Total number of playlists, provided only when the device can return a reliable total.</td>
     </tr>
   </tbody>
 </table>
@@ -38529,6 +39563,13 @@ Parameter structure of the PlayPlaylist Command.
       <td>characterString</td>
       <td>M</td>
       <td>Playlist ID.</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Source</td>
+      <td><a href="#ref_MediaPlaybackTrackSourceEnum8">MediaPlaybackTrackSourceEnum8</a></td>
+      <td>O</td>
+      <td>Song source. Must pass <code>LocalStorage</code> (<code>0</code>) when playing a local song; pass <code>Online</code> (<code>1</code>) when playing an online song.</td>
     </tr>
   </tbody>
 </table>
@@ -38999,7 +40040,13 @@ Indicates or sets the currently selected media output source (such as built-in s
 
 #### MediaInformation Trait {#ref_MediaInformation}
 
-Describes media information (title, artist, etc.).
+Media information of the current song.
+
+Describes the details of the currently playing media source, including media name, artist, album artwork, album name and favorite status. The Present Value of this Trait is a structure that is readable and reportable, allowing the client to display the metadata and interaction state of the currently playing media; all members, including `IsFavorite`, are not writable.
+
+:::note
+This definition changes the Present Value from the previous `characterString` type to a structure, which is not directly compatible with implementations that rely on the old type; devices and clients need to be upgraded in a coordinated manner.
+:::
 
 <table>
   <thead>
@@ -39034,7 +40081,7 @@ Describes media information (title, artist, etc.).
     <tr>
       <td>0x0001</td>
       <td>Present Value</td>
-      <td>characterString</td>
+      <td><a href="#ref_MediaInformationTraitPresentValueStructure">MediaInformationTraitPresentValueStructure</a></td>
       <td></td>
       <td></td>
       <td>RV</td>
@@ -39300,6 +40347,31 @@ Indicates the playback duration, in ms.
       <td>O</td>
     </tr>
     <tr>
+      <td>0x9DC2</td>
+      <td><a href="#ref_SetTrackFavorite">SetTrackFavorite</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC3</td>
+      <td><a href="#ref_PlayTrackIdList">PlayTrackIdList</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC4</td>
+      <td><a href="#ref_RemoveTrackFromQueue">RemoveTrackFromQueue</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC5</td>
+      <td><a href="#ref_QueryTracks">QueryTracks</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC7</td>
+      <td><a href="#ref_QueryPlaylists">QueryPlaylists</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x9DA6</td>
       <td><a href="#ref_SearchAndPlay">SearchAndPlay</a></td>
       <td>O</td>
@@ -39413,6 +40485,8 @@ Plays the audio resource specified by `MediaURL` directly. This Command is used 
 
 Loads and plays the specified playlist by playlist ID. The load action controls how the new content affects the current queue, and supports playback modes such as auto-play, shuffle, loop, and fade in/out.
 
+`Source` is an optional parameter that specifies the source of the songs in the playlist: `0` means local storage and `1` means online songs. `0` must be passed when playing local songs.
+
 ##### Parameters
 
 [PlayPlaylist Command Structure](#ref_PlayPlaylistCommandStructure)
@@ -39424,6 +40498,80 @@ Loads and plays the specified favorite content by favorite item ID. Supports con
 ##### Parameters
 
 [PlayFavorite Command Structure](#ref_PlayFavoriteCommandStructure)
+
+#### SetTrackFavorite Command {#ref_SetTrackFavorite}
+
+Sets the song favorite status.
+
+Sets the specified song as favorited (liked) or unfavorited by song ID. For online songs, the client must provide a valid `thirdId` in `TrackId`.
+
+When `TrackId` is empty or another parameter is invalid, the device shall return `CONSTRAINT_ERROR`; when the specified song does not exist or has been removed from distribution, it shall return `NOT_FOUND`; when the device is busy and cannot process the request, it shall return `BUSY`. Returns `SUCCESS` when the setting succeeds.
+
+##### Parameters
+
+[SetTrackFavorite Command Structure](#ref_SetTrackFavoriteCommandStructure)
+
+##### Response
+
+[SetTrackFavorite Response Structure](#ref_SetTrackFavoriteResponseStructure)
+
+#### PlayTrackIdList Command {#ref_PlayTrackIdList}
+
+Plays a list of song IDs.
+
+Replaces the current playback queue with the order of `TrackIds` and starts playback from the first song. The device must validate the entire list first; if the list is empty, contains invalid song IDs, or cannot be accepted in full due to message length or queue capacity limits, the device shall not partially replace the current playback queue. For commands that report the command result through a status response, the device shall return the status according to `PlayTrackIdListStatusEnum8`.
+
+##### Parameters
+
+[PlayTrackIdList Command Structure](#ref_PlayTrackIdListCommandStructure)
+
+##### Response
+
+[PlayTrackIdList Response Structure](#ref_PlayTrackIdListResponseStructure)
+
+#### RemoveTrackFromQueue Command {#ref_RemoveTrackFromQueue}
+
+Removes a song from now playing.
+
+Removes the specified song from the current playback queue by song ID. If the song corresponding to `TrackId` is currently playing, how the device handles the playback state after removal is determined by the device implementation; the device may stop the current playback or automatically continue with the next song. If the song is not in the current playback queue, the device shall return `NOT_FOUND`. Returns `SUCCESS` when the Command succeeds.
+
+When `TrackId` is empty or another parameter is invalid, the device shall return `CONSTRAINT_ERROR`; when the device is busy and cannot process the request, it shall return `BUSY`.
+
+##### Parameters
+
+[RemoveTrackFromQueue Command Structure](#ref_RemoveTrackFromQueueCommandStructure)
+
+##### Response
+
+[RemoveTrackFromQueue Response Structure](#ref_RemoveTrackFromQueueResponseStructure)
+
+#### QueryTracks Command {#ref_QueryTracks}
+
+Queries song information.
+
+This is a comprehensive song query Command. Scope specifies local storage, songs in a playlist, search, recently played, now playing or my favorites, and paginated queries are supported. When the query succeeds, the songs of the current page and the pagination information are returned through [QueryTracksResponse](#ref_QueryTracksResponseStructure).
+
+##### Parameters
+
+[QueryTracks Command Structure](#ref_QueryTracksCommandStructure)
+
+##### Response
+
+[QueryTracksResponse Structure](#ref_QueryTracksResponseStructure). When the query succeeds and no song matches, Tracks returns an empty array; a failed query shall return the standard error status and shall not be handled as an empty list.
+
+#### QueryPlaylists Command {#ref_QueryPlaylists}
+
+Queries playlists.
+
+Queries the playlists stored locally on the device or under the user account, and supports paginated queries by playlist category. The result can be used by users to select a playlist, especially to configure "play playlist" in automation scenarios. Song queries for "my favorites", "recently played" and "now playing" shall use `QueryTracks`.
+
+##### Parameters
+
+[QueryPlaylists Command Structure](#ref_QueryPlaylistsCommandStructure)
+
+##### Response
+
+[QueryPlaylistsResponse Structure](#ref_QueryPlaylistsResponseStructure). When the query succeeds and no playlist matches, Playlists returns an empty array; a failed query shall return the standard error status and shall not be handled as an empty list.
 
 #### Off Command {#ref_Off}
 
@@ -40119,6 +41267,7 @@ This enumeration defines the valid values of the Present Value of the StateOfLow
 ##### BatChargeStateEnum8 Type {#ref_BatChargeStateEnum8}
 
 This enumeration defines the valid values of the Present Value of the BatChargeState Trait.
+Values 0x05 and 0x06 are optional vendor extensions used to report charging IC status.
 
 <table>
   <thead>
@@ -40153,6 +41302,16 @@ This enumeration defines the valid values of the Present Value of the BatChargeS
       <td>0x04</td>
       <td>TheBatteryIsNotChargeable</td>
       <td>Not chargeable</td>
+    </tr>
+    <tr>
+      <td>0x05</td>
+      <td>IsChargeUnderVoltage</td>
+      <td>Charging IC reports under-voltage</td>
+    </tr>
+    <tr>
+      <td>0x06</td>
+      <td>IsChargeOverVoltage</td>
+      <td>Charging IC reports over-voltage</td>
     </tr>
   </tbody>
 </table>
@@ -41663,6 +42822,12 @@ Provides core smart door lock capabilities, including lock state, user/credentia
       <td>0x526E</td>
       <td><a href="#ref_NumberOfTotalAqaraUsersSupported">NumberOfTotalAqaraUsersSupported</a></td>
       <td>Aqara total user count</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x528D</td>
+      <td><a href="#ref_NumberOfTempAqaraUsersSupported">NumberOfTempAqaraUsersSupported</a></td>
+      <td>Aqara temporary user support count</td>
       <td>O</td>
     </tr>
     <tr>
@@ -45994,6 +47159,11 @@ Parameter structure of the SetTravelCalibration Command.
     <tr>
       <td>0x526E</td>
       <td><a href="#ref_NumberOfTotalAqaraUsersSupported">NumberOfTotalAqaraUsersSupported</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x528D</td>
+      <td><a href="#ref_NumberOfTempAqaraUsersSupported">NumberOfTempAqaraUsersSupported</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -50449,6 +51619,79 @@ This Trait is used for access to and reporting of "Aqara total user count" data.
     <tr>
       <td>0x526E</td>
       <td>NumberOfTotalAqaraUsersSupported</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>uint16</td>
+      <td></td>
+      <td>0</td>
+      <td>RV</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0002</td>
+      <td>Maximum Value</td>
+      <td>uint16</td>
+      <td></td>
+      <td>65535</td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0003</td>
+      <td>Minimum Value</td>
+      <td>uint16</td>
+      <td></td>
+      <td>0</td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0007</td>
+      <td>Default Value</td>
+      <td>uint16</td>
+      <td></td>
+      <td>0</td>
+      <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### NumberOfTempAqaraUsersSupported Trait (Aqara temporary user support count) {#ref_NumberOfTempAqaraUsersSupported}
+
+This Trait is used to access and report the data related to "Aqara temporary user support count".
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x528D</td>
+      <td>NumberOfTempAqaraUsersSupported</td>
     </tr>
   </tbody>
 </table>
@@ -84897,6 +86140,15 @@ This Trait is used for access to and reporting of "screen display language" data
       <td>Spanish (Chile)</td>
     </tr>
     <tr>
+      <td>0x0006</td>
+      <td>Supported Value</td>
+      <td>list[characterString]</td>
+      <td>BCP 47 language tags</td>
+      <td></td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>es-CO</td>
       <td>Spanish (Colombia)</td>
     </tr>
@@ -113656,6 +114908,16 @@ This enumeration defines the valid values of the Present Value of the ProximityD
       <td>Near</td>
       <td>Near</td>
     </tr>
+    <tr>
+      <td>0x03</td>
+      <td>Farther</td>
+      <td>Farther</td>
+    </tr>
+    <tr>
+      <td>0x04</td>
+      <td>Nearer</td>
+      <td>Nearer</td>
+    </tr>
   </tbody>
 </table>
 
@@ -133876,6 +135138,12 @@ This Function also carries the label, page presentation and level icon configura
       <td>Level icon layout per page</td>
       <td>O</td>
     </tr>
+    <tr>
+      <td>0x528E</td>
+      <td><a href="#ref_ScreenFlip">ScreenFlip</a></td>
+      <td>Screen flip</td>
+      <td>O</td>
+    </tr>
   </tbody>
 </table>
 
@@ -134018,6 +135286,32 @@ Defines how screen labels are displayed.
       <td>0x02</td>
       <td>TextOnly</td>
       <td>Text only</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ScreenFlipEnum8 Type {#ref_ScreenFlipEnum8}
+
+Defines the screen display orientation.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>Normal</td>
+      <td>Normal orientation</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Flip180</td>
+      <td>Flipped 180 degrees</td>
     </tr>
   </tbody>
 </table>
@@ -135196,6 +136490,44 @@ Controls whether the theme background is hidden.
       <td>boolean</td>
       <td></td>
       <td>false</td>
+      <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### ScreenFlip Trait (0x528E) (Screen flip) {#ref_ScreenFlip}
+
+Sets the screen display orientation; supports normal orientation and 180-degree flip.
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_ScreenFlipEnum8">ScreenFlipEnum8</a></td>
+      <td></td>
+      <td>Normal</td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0007</td>
+      <td>Default Value</td>
+      <td><a href="#ref_ScreenFlipEnum8">ScreenFlipEnum8</a></td>
+      <td></td>
+      <td>Normal</td>
       <td>RW</td>
       <td>O</td>
     </tr>
