@@ -1,91 +1,136 @@
 ---
 title: "Placing Smart Devices and Building the Spatial Graph"
-description: "Covers finding and placing smart devices in a plan, naming and adjusting their position, configuring lighting and switch relationships, and using the spatial graph to help AI understand spatial relationships."
-keywords: ["Aqara Docs", "Aqara Builder", "device placement", "spatial graph", "lighting configuration", "switch relationships"]
+description: "Covers choosing devices from the device library, Studio, or Builder Agent; placing, renaming, moving, and rotating them; configuring lighting and switch relationships; and generating a spatial graph so AI can understand space and control relationships."
+keywords: ["Aqara Docs", "Aqara Builder", "device library", "Studio devices", "AI device recommendations", "spatial graph"]
 ---
-
 # Placing Smart Devices and Building the Spatial Graph
 
-Goal: Place devices correctly and define clear room assignment, power and control relationships.
+This document explains how to find and place smart devices in an existing space plan. You can pick models from the device library, import devices you already have in Studio, or ask Builder Agent for recommendations. Then place, name, and adjust devices, configure lighting and switch relationships, and generate a spatial graph so AI can understand space and control relationships.
 
+## Prerequisites
 
-## Find Devices and Use Existing Devices
+Complete [Creating Space Plans](./creating-space-plans.mdx) first.
 
-### Select models from the library
+## Choose Devices
 
-1. Open **Devices** and browse categories or search.
-2. Verify model, name and available information; distinguish variants.
-3. When inspecting capabilities, check properties, commands, events and endpoints. Supported actions depend on the model's capability results.
+Choose how to add devices based on whether you already know the model:
 
-### AI device recommendations
+- Any supported model: [Select from the device library](#select-from-the-device-library)
+- Only devices already in Studio: [Import devices from Studio](#import-devices-from-studio)
+- Not sure what to put in a space: [Use AI device recommendations](#use-ai-device-recommendations)
 
-Open the target plan, explain room use, desired experience and existing devices to Agent, then check recommended models, capabilities and quantities. Verify actual points and saved results after applying recommendations.
+### Select from the device library
+
+The device library lists all supported devices, not only products already in your Studio. If the plan includes devices you do not yet own, buy them and add them to Studio before deployment; otherwise deployment fails.
+
+1. Open **Devices** and select **Device Library**.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/open-device-library.png" alt="Open the device library" style={{ width: '85%' }} />
+
+2. Search the library or browse by category.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/serach-device-name-or-filter-by-type.png" alt="Search by name or filter by type" style={{ width: '85%' }} />
+
+3. Check the model, name, and available information, and distinguish variants of the same product.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/distinguish-target-device.png" alt="Identify the target device" style={{ width: '85%' }} />
 
 ### Import devices from Studio
 
-Connect Studio through the available import/link control, load and select devices, check model and room assignment, then place or associate plan points. The former “Create from My Devices” entry has moved; look under the target plan's Studio linking and device controls.
+To use only devices already in Studio:
 
-## Place, Name and Adjust Devices
+1. Open **Devices** and select **Studio Devices**.
 
-**Select before moving.** Click the highlighted candidate to confirm selection; use the [Creating Space Plans](creating-space-plans.mdx) Tab workflow for overlapping objects. Verify the name in properties before changing position or parameters.
+    If this space plan is not linked to a Studio, the **Studio Devices** tab is empty. Select **Import**.
 
-1. Add the intended device to the canvas.
-2. Set its room, mounting surface, position, direction, height and available attributes.
-3. Name by room and purpose/location, such as “Living Room — Floor Lamp Right of Sofa.”
-4. Cross-check 2D and 3D location, orientation and room assignment, then save.
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/open-studio-devices.png" alt="Import Studio devices" style={{ width: '85%' }} />
 
-| Resource | Key checks |
-| --- | --- |
-| Wall switch | Wall position, height, button count and controlled targets |
-| Ceiling / track light | Correct ceiling or track, orientation, count and spacing |
-| Sensor / camera | Direction, obstructions, mounting and available coverage indication |
-| Door/window device | Correct opening and mounting direction |
-| Freestanding device | Actual furniture/floor position and room assignment |
+2. In the dialog, choose a [cloud-connected Studio](./../../aqara-studio/cloud.mdx) or a local Studio, then select **Connect**.
 
-### Move, rotate and adjust groups
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/connect-to-studio.png" alt="Connect to Studio" style={{ width: '60%' }} />
 
-| Situation | Operation | Check |
-| --- | --- | --- |
-| Move one object | Use movement controls; eligible single-selected 3D objects support Cmd/Ctrl+left-drag | Room, position and mounting surface |
-| Rotate precisely | Use rotation controls; eligible 3D objects support Cmd/Ctrl+right-drag left/right | Default angle snapping; add Shift for free rotation during that drag |
-| Turn quickly | R / T rotate eligible furniture/devices in opposite steps | Doors/windows have special handing or wall-side behavior |
-| Move several objects | Multi-select, drag the selection/dashed box; or click to pick up and click again to place | Entire group moves with expected relative layout |
-| Rotate a group | R / T in a supported multi-selection | Group rotates about its center; inspect position |
+3. **Studio Devices** lists devices from the connected Studio. Select the devices to add to the space plan.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/select-studio-devices.png" alt="Select Studio devices to import" style={{ width: '85%' }} />
+
+### Use AI device recommendations
+
+If you are not sure which devices to place, ask Builder Agent. Open Agent, describe what you need, and it will suggest devices. Then pick what to add from **Device Library** or **Studio Devices**.
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/ask-agent-for-device-advice.png" alt="Ask Agent for device recommendations" style={{ width: '85%' }} />
+
+## Place Devices
+
+1. [From **Device Library** or **Studio Devices**, click the device to add](#choose-devices).
+2. Click the target room or mounting surface to place the device, then set position, orientation, height, and other available attributes.
+3. Switch between 2D and 3D to check location, orientation, and room assignment, then save.
+
+    Key checks for some device types:
+
+    | Device | Key checks |
+    | --- | --- |
+    | Wall switch | Wall position, height, button count, and controlled targets |
+    | Ceiling / track light | Correct ceiling or track, orientation, count, and spacing |
+    | Sensor / camera | Direction, obstructions, mounting, and available coverage indication |
+    | Door/window device | Matching opening and mounting direction |
+    | Freestanding device | Actual furniture or floor position and room assignment |
 
 ### If a device will not fit or appears on the wrong side
 
-1. Check whether it requires a wall, floor, ceiling, opening or track host.
-2. Confirm the current floor and cross-check 2D/3D height and mounting.
-3. For an opposite-wall-side device, finish placement, select it alone and use the supported Tab flip; inspect orientation afterward.
-4. Check whether you are still carrying the object and confirm placement before selecting another.
-5. If obscured, select through the tree or change the view. For similar names, verify room and model first.
+1. Check whether the resource requires a wall, floor, ceiling, opening, or track host. Find the correct mounting surface first.
+2. Confirm the current floor and view. Cross-check in 2D and 3D; do not judge height from overlapping icons alone.
+3. If a wall-mounted device is on the other side of the wall, finish placement, select it alone, use the supported Tab flip, then check the wall and orientation.
+4. Check whether you are still carrying the object. Confirm placement before selecting another object so you do not keep dragging the previous one.
+5. If the object exists but is hidden, select it from the space tree or change the view. For similar names, verify room and model first.
+
+## Rename Devices
+
+Select a device on the canvas and change its name in the **Properties** panel. Name by room plus location or purpose, for example “Living Room — Spotlight Right of Sofa.”
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/rename-device.png" alt="Rename a device" style={{ width: '85%' }} />
+
+:::tip
+When devices overlap on the canvas, use the Tab method in [Creating Space Plans](./creating-space-plans.mdx#how-do-i-select-an-overlapping-object) to select the correct device.
+:::
+
+## Move and Rotate Devices
+
+To move or rotate devices:
+
+| Situation | Action | Afterward |
+| --- | --- | --- |
+| Move one piece of furniture or a device | Use the movement controls on the selected object. Eligible single-selected 3D objects support Cmd/Ctrl+left-drag | Confirm room, position, and mounting surface did not switch to an unintended object |
+| Rotate one object precisely | Use the rotation controls. Eligible 3D objects support Cmd/Ctrl+right-drag left or right | Check default angle snapping; hold Shift during that drag for free rotation |
+| Turn quickly | Use R / T on eligible furniture or devices to rotate in opposite steps | Doors and windows have special handing and wall-side behavior; do not treat them as ordinary furniture |
+| Move several pieces of furniture together | Multi-select, then drag the selection or dashed box; or click to pick up and click again to place | The whole group moves and relative layout stays as expected |
+| Rotate a multi-selection together | Use R / T in a supported multi-selection to rotate about the group center in steps | Check that the group center and overall position look right |
 
 ## Configure Lighting and Switch Relationships
 
 ### Tracks and track lights
 
-Draw the track, inspect its path, add compatible fixtures, and adjust count, position and orientation. Verify track attachment and conflicts with ceilings or structures.
+Draw the track and inspect its path. Add compatible fixtures to that track and adjust count, position, and orientation. Verify the fixtures attach to the correct track and do not conflict with the ceiling or other structure.
 
 ### Light strips and drivers
 
-1. Choose a strip and draw its installation path.
-2. Adjust path and length; check walls, ceilings and furniture.
-3. Choose a suitable driver through the configuration control, check the length/driver setup and save.
+1. Choose a strip resource and draw along the installation path.
+2. Adjust path and length; check walls, ceilings, and furniture.
+3. Choose a suitable driver in the configuration control, check the length and driver setup, then save.
 
-Driver resources were unavailable in one test. Check model and service messages if resources fail to load; complete driver configuration before validating effects.
+Driver resources were unavailable in one test. If a resource fails to load, check the model and service messages. Finish driver configuration before validating the result.
 
 ### Switches and controlled devices
 
 1. Place the switch and check button count.
-2. Select it and open its controlled-device configuration.
+2. Select the switch and open its controlled-device configuration.
 3. Select each button and its controlled devices.
-4. Check device type, targets and power relationships; save and reopen to verify.
+4. Check device type, targets, and power relationships; save and reopen to verify.
 
 Use the current panel's actual restrictions for mixing device types or repeated targets, rather than assuming legacy rules. For ordinary loads powered by a smart switch, identify the switch that actually executes the command.
 
 ### Coverage assistance
 
-Enable the appropriate sensor, camera, lighting or Wi-Fi coverage display. Adjust against room geometry, furniture and direction. These are design aids; verify actual coverage with hardware on site.
+Enable the coverage display for sensors, cameras, lighting, or Wi-Fi, then adjust position against the room, furniture, and orientation. Coverage overlays are design aids; verify actual range with the hardware on site.
 
 ## The Spatial Graph: Relationships AI Can Understand
 
@@ -96,17 +141,17 @@ Enable the appropriate sensor, camera, lighting or Wi-Fi coverage display. Adjus
 | Space to space | Living room contains seating and dining zones | Understand activity areas |
 | Device to space | Floor lamp is in the living-room seating zone | Select the right device and avoid cross-room errors |
 | Device to device | Smart switch powers the floor lamp | Identify the real control target |
-| Relationships plus capabilities | Switch supports power control; light has applicable dimming | Generate actions using available capabilities |
+| Relationships plus capabilities | Switch supports on/off; light has applicable dimming | Generate scene actions using available capabilities |
 
 ### Prepare information for the graph
 
-1. Complete room names, uses and zones.
-2. Verify points, room assignment and models.
-3. Configure switch/load relationships.
-4. Save before Agent scene creation or deployment that depends on the graph.
+1. Complete room names, uses, and zones.
+2. Verify device points, room assignment, and models.
+3. Configure switch, load, and other device relationships.
+4. Save the plan, then start Agent scene creation or deployment that depends on the spatial graph.
 
-Saving attempts to generate the graph. **A successful floor-plan save can still retain the previous successful graph version.** If Agent reads old rooms/devices, save again and inspect graph messages and actual read results.
+Saving attempts to generate the spatial graph. **A successful floor-plan save can still keep the previous successful graph version.** If you changed rooms or devices and Agent still uses old content, save again and check graph messages and what was actually read.
 
 ### Example
 
-“Turn off the living-room floor lamp when I leave.” AI locates the room and lamp, identifies the supplying switch, queries that switch's actions and prepares an action for review. Define automation triggers and conditions explicitly.
+Need: “Turn off the living-room floor lamp when I leave.” AI locates the living room and lamp, identifies the supplying switch, queries that switch's available actions, and prepares an action for review. Define automation triggers and conditions in scene design.
