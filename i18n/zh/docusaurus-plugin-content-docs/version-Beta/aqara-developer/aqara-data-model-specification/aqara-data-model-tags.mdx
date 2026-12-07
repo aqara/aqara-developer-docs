@@ -37991,6 +37991,36 @@ WindSetting 定义了风的类型.
       <td>O</td>
     </tr>
     <tr>
+      <td>0x9DC2</td>
+      <td><a href="#ref_SetTrackFavorite">SetTrackFavorite</a></td>
+      <td>设置歌曲收藏</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC3</td>
+      <td><a href="#ref_PlayTrackIdList">PlayTrackIdList</a></td>
+      <td>播放歌曲 ID 列表</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC4</td>
+      <td><a href="#ref_RemoveTrackFromQueue">RemoveTrackFromQueue</a></td>
+      <td>从正在播放移除歌曲</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC5</td>
+      <td><a href="#ref_QueryTracks">QueryTracks</a></td>
+      <td>查询歌曲信息</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC7</td>
+      <td><a href="#ref_QueryPlaylists">QueryPlaylists</a></td>
+      <td>查询歌单</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x9DA6</td>
       <td><a href="#ref_SearchAndPlay">SearchAndPlay</a></td>
       <td>搜索并播放歌曲</td>
@@ -38048,6 +38078,209 @@ WindSetting 定义了风的类型.
 </table>
 
 ### 数据类型
+
+##### MediaInformationTraitPresentValueStructure Type {#ref_MediaInformationTraitPresentValueStructure}
+
+该结构体描述当前播放媒体的元数据和收藏状态。所有成员均只读、可上报。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>默认值</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Title</td>
+      <td>characterString</td>
+      <td>M</td>
+      <td>-</td>
+      <td>媒体名称，如歌曲名或播客名。</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Artist</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>空字符串</td>
+      <td>歌手名或作者名。</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>AlbumArtURL</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>空字符串</td>
+      <td>专辑封面图片的下载地址。</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>AlbumArtId</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>空字符串</td>
+      <td>专辑封面图片的索引号或本地缓存 Key。</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>AlbumName</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>空字符串</td>
+      <td>当前歌曲的专辑名称。</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>IsFavorite</td>
+      <td><a href="#ref_IsFavoriteEnum8">IsFavoriteEnum8</a></td>
+      <td>O</td>
+      <td>0</td>
+      <td>当前媒体的收藏状态。</td>
+    </tr>
+  </tbody>
+</table>
+
+可选成员未提供时，客户端不得将其视为设备支持相应信息；尤其不能仅凭缺少 `IsFavorite` 判定当前媒体未收藏。
+
+##### IsFavoriteEnum8 Type {#ref_IsFavoriteEnum8}
+
+该枚举定义 MediaInformation 中 IsFavorite 成员的有效取值。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>NotFavorite</td>
+      <td>未喜欢或未收藏</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Favorite</td>
+      <td>已喜欢或已收藏</td>
+    </tr>
+  </tbody>
+</table>
+
+##### PlayTrackIdListStatusEnum8 Type {#ref_PlayTrackIdListStatusEnum8}
+
+该枚举定义 PlayTrackIdList Command 的响应状态码。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>SUCCESS</td>
+      <td>命令接收成功，播放队列已替换并已开始播放第一首歌曲。</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>RESOURCE_EXHAUSTED</td>
+      <td>歌曲 ID 列表超出设备单次报文长度或播放队列容量限制。</td>
+    </tr>
+    <tr>
+      <td>0x02</td>
+      <td>CONSTRAINT_ERROR</td>
+      <td>参数无效，例如列表为空或包含无效的歌曲 ID 格式。</td>
+    </tr>
+    <tr>
+      <td>0x03</td>
+      <td>BUSY</td>
+      <td>设备正忙，暂时无法处理。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### SetTrackFavoriteStatusEnum8 Type {#ref_SetTrackFavoriteStatusEnum8}
+
+该枚举定义 SetTrackFavorite Command 的响应状态码。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>SUCCESS</td>
+      <td>设置成功。</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>NOT_FOUND</td>
+      <td>指定的 TrackId 不存在或已下架。</td>
+    </tr>
+    <tr>
+      <td>0x02</td>
+      <td>CONSTRAINT_ERROR</td>
+      <td>参数无效，例如 TrackId 为空。</td>
+    </tr>
+    <tr>
+      <td>0x03</td>
+      <td>BUSY</td>
+      <td>设备正忙，暂时无法处理。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### RemoveTrackFromQueueStatusEnum8 Type {#ref_RemoveTrackFromQueueStatusEnum8}
+
+该枚举定义 RemoveTrackFromQueue Command 的响应状态码。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>SUCCESS</td>
+      <td>歌曲已成功从当前播放队列中移除。</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>NOT_FOUND</td>
+      <td>指定的 TrackId 不存在于当前播放队列中。</td>
+    </tr>
+    <tr>
+      <td>0x02</td>
+      <td>CONSTRAINT_ERROR</td>
+      <td>参数无效，例如 TrackId 为空。</td>
+    </tr>
+    <tr>
+      <td>0x03</td>
+      <td>BUSY</td>
+      <td>设备正忙，暂时无法处理。</td>
+    </tr>
+  </tbody>
+</table>
 
 ##### CurrentPlaybackStateEnum8 Type {#ref_CurrentPlaybackStateEnum8}
 
@@ -38381,6 +38614,201 @@ MediaPlaybackCommand Command 的参数结构体。
       <td>O</td>
       <td>媒体名称，比如&quot;七里香&quot;。</td>
     </tr>
+    <tr>
+      <td>3</td>
+      <td>TrackId</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>歌曲 ID。查询结果中可用于点播的标识；无默认值。</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Source</td>
+      <td><a href="#ref_MediaPlaybackTrackSourceEnum8">MediaPlaybackTrackSourceEnum8</a></td>
+      <td>O</td>
+      <td>歌曲来源。播放本地歌曲时必须传入 <code>LocalStorage</code>（<code>0</code>）；播放在线歌曲时传入 <code>Online</code>（<code>1</code>）。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### MediaPlaybackTrackSourceEnum8 Type {#ref_MediaPlaybackTrackSourceEnum8}
+
+该枚举定义 MediaPlaybackCommand 和 PlayPlaylist Command 中歌曲来源的有效取值。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>LocalStorage</td>
+      <td>本地存储</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Online</td>
+      <td>在线歌曲</td>
+    </tr>
+  </tbody>
+</table>
+
+##### QueryTracksScopeEnum8 Type {#ref_QueryTracksScopeEnum8}
+
+该枚举定义 QueryTracks Command 的查询范围。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>LocalStorage</td>
+      <td>本地存储</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Playlist</td>
+      <td>歌单内歌曲</td>
+    </tr>
+    <tr>
+      <td>0x02</td>
+      <td>Search</td>
+      <td>搜索</td>
+    </tr>
+    <tr>
+      <td>0x03</td>
+      <td>RecentlyPlayed</td>
+      <td>最近播放</td>
+    </tr>
+    <tr>
+      <td>0x04</td>
+      <td>NowPlaying</td>
+      <td>正在播放</td>
+    </tr>
+    <tr>
+      <td>0x05</td>
+      <td>MyFavorites</td>
+      <td>我的喜欢</td>
+    </tr>
+  </tbody>
+</table>
+
+##### QueryTracksPlaylistSourceEnum8 Type {#ref_QueryTracksPlaylistSourceEnum8}
+
+该枚举定义 Scope 为 Playlist 时的歌单来源。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>DevicePlaylist</td>
+      <td>设备歌单</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>OnlinePlaylist</td>
+      <td>在线歌单</td>
+    </tr>
+  </tbody>
+</table>
+
+##### QueryTracksPlayerEnum8 Type {#ref_QueryTracksPlayerEnum8}
+
+该枚举定义最近播放或正在播放查询使用的播放器标识。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>MainPlayer</td>
+      <td>主播放器</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>SubPlayer</td>
+      <td>副播放器</td>
+    </tr>
+  </tbody>
+</table>
+
+##### QueryPlaylistsCategoryEnum8 Type {#ref_QueryPlaylistsCategoryEnum8}
+
+该枚举定义 QueryPlaylists Command 的歌单分类。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>Local</td>
+      <td>本地歌单（Local Playlists），设备本地存储的歌单，常用于自动化中的"播放歌单"。</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Created</td>
+      <td>自建歌单（Created Playlists），用户在云端或 App 上自行创建的歌单。</td>
+    </tr>
+    <tr>
+      <td>0x02</td>
+      <td>Favorited</td>
+      <td>收藏歌单（Favorited Playlists），用户收藏或关注的他人歌单。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### QueryPlaylistsSourceEnum8 Type {#ref_QueryPlaylistsSourceEnum8}
+
+该枚举定义 QueryPlaylistsResponse 中歌单的来源。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>Local</td>
+      <td>本地歌单</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Online</td>
+      <td>在线歌单</td>
+    </tr>
   </tbody>
 </table>
 
@@ -38451,6 +38879,520 @@ PlayMediaURL Command 的参数结构体。
       <td>characterString</td>
       <td>O</td>
       <td>媒体标题，仅用于显示或媒体信息；不改变 MediaURL 指定的播放目标。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### SetTrackFavorite Command Structure Type {#ref_SetTrackFavoriteCommandStructure}
+
+SetTrackFavorite Command 的参数结构体。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>TrackId</td>
+      <td>characterString</td>
+      <td>M</td>
+      <td>歌曲的唯一标识。对于在线歌曲，必须传入有效的 <code>thirdId</code>。</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>IsFavorite</td>
+      <td><a href="#ref_IsFavoriteEnum8">IsFavoriteEnum8</a></td>
+      <td>M</td>
+      <td>是否喜欢或收藏该歌曲：<code>Favorite</code> 表示收藏，<code>NotFavorite</code> 表示取消收藏。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### SetTrackFavorite Response Structure Type {#ref_SetTrackFavoriteResponseStructure}
+
+SetTrackFavorite Command 的响应结构体。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Status</td>
+      <td><a href="#ref_SetTrackFavoriteStatusEnum8">SetTrackFavoriteStatusEnum8</a></td>
+      <td>M</td>
+      <td>命令执行结果状态。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### PlayTrackIdList Command Structure Type {#ref_PlayTrackIdListCommandStructure}
+
+PlayTrackIdList Command 的请求参数结构体。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>TrackIds</td>
+      <td>list[characterString]</td>
+      <td>M</td>
+      <td>按播放顺序排列的歌曲 ID 列表。列表不得为空；列表长度受设备单次报文长度和播放队列容量限制。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### PlayTrackIdList Response Structure Type {#ref_PlayTrackIdListResponseStructure}
+
+PlayTrackIdList Command 的响应结构体。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Status</td>
+      <td><a href="#ref_PlayTrackIdListStatusEnum8">PlayTrackIdListStatusEnum8</a></td>
+      <td>M</td>
+      <td>命令执行结果状态。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### RemoveTrackFromQueue Command Structure Type {#ref_RemoveTrackFromQueueCommandStructure}
+
+RemoveTrackFromQueue Command 的请求参数结构体。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>TrackId</td>
+      <td>characterString</td>
+      <td>M</td>
+      <td>要从当前播放队列移除的歌曲 ID。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### RemoveTrackFromQueue Response Structure Type {#ref_RemoveTrackFromQueueResponseStructure}
+
+RemoveTrackFromQueue Command 的响应结构体。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Status</td>
+      <td><a href="#ref_RemoveTrackFromQueueStatusEnum8">RemoveTrackFromQueueStatusEnum8</a></td>
+      <td>M</td>
+      <td>命令执行结果状态。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### QueryTracks Command Structure Type {#ref_QueryTracksCommandStructure}
+
+QueryTracks Command 的请求参数结构体。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Scope</td>
+      <td><a href="#ref_QueryTracksScopeEnum8">QueryTracksScopeEnum8</a></td>
+      <td>M</td>
+      <td>查询范围；无默认值。</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>PageIndex</td>
+      <td>uint32</td>
+      <td>O</td>
+      <td>页码，默认值为 <code>1</code>，有效范围为 <code>1</code> 至 <code>2147483647</code>。</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>PageSize</td>
+      <td>uint32</td>
+      <td>O</td>
+      <td>每页歌曲数。搜索范围默认 <code>10</code>，其他范围默认 <code>20</code>；建议范围为 <code>1</code> 至 <code>1000</code>。</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>PlaylistId</td>
+      <td>characterString</td>
+      <td>C</td>
+      <td>歌单 ID，最大 256 字符。Scope 为 Playlist 时必须提供。</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Source</td>
+      <td><a href="#ref_QueryTracksPlaylistSourceEnum8">QueryTracksPlaylistSourceEnum8</a></td>
+      <td>C</td>
+      <td>歌单来源。Scope 为 Playlist 时必须提供。</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Keyword</td>
+      <td>characterString</td>
+      <td>C</td>
+      <td>搜索关键词，最大 512 字符，不能仅为空白字符。Scope 为 Search 时必须提供。</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Player</td>
+      <td><a href="#ref_QueryTracksPlayerEnum8">QueryTracksPlayerEnum8</a></td>
+      <td>O</td>
+      <td>播放器标识，默认值为 MainPlayer（主播放器）；Scope 为 RecentlyPlayed 或 NowPlaying 时可提供。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Track Structure Type {#ref_Track}
+
+Track 描述 QueryTracks 查询结果中的一首歌曲。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>TrackId</td>
+      <td>characterString</td>
+      <td>M</td>
+      <td>歌曲唯一 ID。在线歌曲使用有效的 <code>thirdId</code>，本地歌曲使用有效的 <code>id</code>，不得使用占位值 <code>0</code>。</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Source</td>
+      <td><a href="#ref_MediaPlaybackTrackSourceEnum8">MediaPlaybackTrackSourceEnum8</a></td>
+      <td>M</td>
+      <td>歌曲来源：LocalStorage 表示本地存储，Online 表示在线歌曲。</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Title</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>歌曲名称。</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Artist</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>歌手名称。</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Album</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>专辑名称。</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Duration</td>
+      <td>uint32</td>
+      <td>O</td>
+      <td>时长，单位为秒。Duration 为 <code>0</code> 不代表已取得真实时长。</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>IsFavorite</td>
+      <td><a href="#ref_IsFavoriteEnum8">IsFavoriteEnum8</a></td>
+      <td>O</td>
+      <td>是否喜欢或收藏。本地歌曲不支持收藏时不得填充该字段；不得用 false 填充本地歌曲缺失状态。</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>ArtworkUrl</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>歌曲封面图片 URL。</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>IsPlaying</td>
+      <td>boolean</td>
+      <td>O</td>
+      <td>是否正在播放。仅用于当前队列；重复条目无法唯一判断时省略。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### QueryTracksResponse Structure Type {#ref_QueryTracksResponseStructure}
+
+Response ID：`0x9DC6`（十进制 `40390`）。
+
+作为 QueryTracks Command 的响应数据包。查询成功但没有匹配歌曲时，Tracks 必须返回空数组 `[]`；查询失败应使用标准命令错误状态，客户端不得将失败视为空列表。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Scope</td>
+      <td><a href="#ref_QueryTracksScopeEnum8">QueryTracksScopeEnum8</a></td>
+      <td>M</td>
+      <td>查询范围，与请求一致。</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>PageIndex</td>
+      <td>uint32</td>
+      <td>M</td>
+      <td>本次返回的页码。</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>PageSize</td>
+      <td>uint32</td>
+      <td>M</td>
+      <td>本次采用的每页歌曲数。</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Tracks</td>
+      <td>list[<a href="#ref_Track">Track</a>]</td>
+      <td>M</td>
+      <td>歌曲列表。查询成功且无匹配歌曲时返回空数组 <code>[]</code>。</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Total</td>
+      <td>uint32</td>
+      <td>O</td>
+      <td>歌曲总数，仅在设备能够返回可靠总数时提供。</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>PlaylistId</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>歌单 ID；查询范围涉及特定歌单时返回。</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>PlaylistName</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>歌单名称；设备提供时返回。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### QueryPlaylists Command Structure Type {#ref_QueryPlaylistsCommandStructure}
+
+QueryPlaylists Command 的请求参数结构体。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Category</td>
+      <td><a href="#ref_QueryPlaylistsCategoryEnum8">QueryPlaylistsCategoryEnum8</a></td>
+      <td>M</td>
+      <td>歌单分类；无默认值。</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>PageIndex</td>
+      <td>uint32</td>
+      <td>O</td>
+      <td>页码，默认值为 <code>1</code>，有效范围为 <code>1</code> 至 <code>2147483647</code>。</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>PageSize</td>
+      <td>uint32</td>
+      <td>O</td>
+      <td>每页歌单数量，默认值为 <code>10</code>；建议范围为 <code>1</code> 至 <code>1000</code>。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Playlist Structure Type {#ref_Playlist}
+
+Playlist 描述 QueryPlaylists 查询结果中的一个歌单。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>PlaylistId</td>
+      <td>characterString</td>
+      <td>M</td>
+      <td>歌单唯一 ID。</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Name</td>
+      <td>characterString</td>
+      <td>M</td>
+      <td>歌单名称。</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Source</td>
+      <td><a href="#ref_QueryPlaylistsSourceEnum8">QueryPlaylistsSourceEnum8</a></td>
+      <td>M</td>
+      <td>歌单来源：Local 表示本地歌单，Online 表示在线歌单。设备必须按实际来源报告，不得猜测。</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>ArtworkUrl</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>歌单封面图片 URL；缺失时省略。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### QueryPlaylistsResponse Structure Type {#ref_QueryPlaylistsResponseStructure}
+
+Response ID：`0x9DC8`（十进制 `40392`）。
+
+作为 QueryPlaylists Command 的响应数据包，返回符合歌单分类和分页条件的歌单列表。查询成功但没有匹配歌单时，Playlists 必须返回空数组 `[]`；查询失败应使用标准命令错误状态，客户端不得将失败视为空列表。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Category</td>
+      <td><a href="#ref_QueryPlaylistsCategoryEnum8">QueryPlaylistsCategoryEnum8</a></td>
+      <td>M</td>
+      <td>歌单分类，与请求一致。</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>PageIndex</td>
+      <td>uint32</td>
+      <td>M</td>
+      <td>本次返回的页码。</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>PageSize</td>
+      <td>uint32</td>
+      <td>M</td>
+      <td>本次采用的每页歌单数量。</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Playlists</td>
+      <td>list[<a href="#ref_Playlist">Playlist</a>]</td>
+      <td>M</td>
+      <td>歌单列表。查询成功且无匹配歌单时返回空数组 <code>[]</code>。</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Total</td>
+      <td>uint32</td>
+      <td>O</td>
+      <td>歌单总数，仅在设备能够返回可靠总数时提供。</td>
     </tr>
   </tbody>
 </table>
@@ -38621,6 +39563,13 @@ PlayPlaylist Command 的参数结构体。
       <td>characterString</td>
       <td>M</td>
       <td>播放列表 ID。</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Source</td>
+      <td><a href="#ref_MediaPlaybackTrackSourceEnum8">MediaPlaybackTrackSourceEnum8</a></td>
+      <td>O</td>
+      <td>歌曲来源。播放本地歌曲时必须传入 <code>LocalStorage</code>（<code>0</code>）；播放在线歌曲时传入 <code>Online</code>（<code>1</code>）。</td>
     </tr>
   </tbody>
 </table>
@@ -39091,7 +40040,13 @@ PlayFavorite Command 的参数结构体。
 
 #### MediaInformation Trait（媒体信息） {#ref_MediaInformation}
 
-描述媒体信息（标题、艺术家等）。
+当前歌曲的媒体信息。
+
+用于描述当前播放的媒体源详细信息，包括媒体名称、歌手、专辑封面、专辑名称和收藏状态等。该 Trait 的 Present Value 为结构体，可读、可上报，供客户端展示当前播放的媒体元数据及互动状态；包括 `IsFavorite` 在内的所有成员均不可写。
+
+:::note
+此定义将此前 `characterString` 类型的 Present Value 改为结构体，不能与依赖旧类型的实现直接兼容；设备和客户端需要协调升级。
+:::
 
 <table>
   <thead>
@@ -39126,7 +40081,7 @@ PlayFavorite Command 的参数结构体。
     <tr>
       <td>0x0001</td>
       <td>Present Value</td>
-      <td>characterString</td>
+      <td><a href="#ref_MediaInformationTraitPresentValueStructure">MediaInformationTraitPresentValueStructure</a></td>
       <td></td>
       <td></td>
       <td>RV</td>
@@ -39392,6 +40347,31 @@ PlayFavorite Command 的参数结构体。
       <td>O</td>
     </tr>
     <tr>
+      <td>0x9DC2</td>
+      <td><a href="#ref_SetTrackFavorite">SetTrackFavorite</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC3</td>
+      <td><a href="#ref_PlayTrackIdList">PlayTrackIdList</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC4</td>
+      <td><a href="#ref_RemoveTrackFromQueue">RemoveTrackFromQueue</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC5</td>
+      <td><a href="#ref_QueryTracks">QueryTracks</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC7</td>
+      <td><a href="#ref_QueryPlaylists">QueryPlaylists</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x9DA6</td>
       <td><a href="#ref_SearchAndPlay">SearchAndPlay</a></td>
       <td>O</td>
@@ -39505,6 +40485,8 @@ MediaPlaybackCommand表示媒体播放命令，适用于多种类型的媒体（
 
 通过播放列表 ID 将指定歌单加载并播放。加载动作控制新内容如何影响当前队列，支持自动播放及乱序、循环、淡入淡出等播放模式。
 
+`Source` 为可选参数，用于指定歌单中歌曲的来源：`0` 表示本地存储，`1` 表示在线歌曲。播放本地歌曲时必须传入 `0`。
+
 ##### 参数
 
 [PlayPlaylist Command Structure](#ref_PlayPlaylistCommandStructure)
@@ -39516,6 +40498,80 @@ MediaPlaybackCommand表示媒体播放命令，适用于多种类型的媒体（
 ##### 参数
 
 [PlayFavorite Command Structure](#ref_PlayFavoriteCommandStructure)
+
+#### SetTrackFavorite Command {#ref_SetTrackFavorite}
+
+设置歌曲收藏
+
+通过歌曲 ID 将指定歌曲设置为收藏（喜欢）或取消收藏。对于在线歌曲，客户端必须在 `TrackId` 中传入有效的 `thirdId`。
+
+当 `TrackId` 为空或其他参数无效时，设备应返回 `CONSTRAINT_ERROR`；当指定歌曲不存在或已下架时，应返回 `NOT_FOUND`；设备正忙、无法处理请求时，应返回 `BUSY`。设置成功时返回 `SUCCESS`。
+
+##### 参数
+
+[SetTrackFavorite Command Structure](#ref_SetTrackFavoriteCommandStructure)
+
+##### 响应
+
+[SetTrackFavorite Response Structure](#ref_SetTrackFavoriteResponseStructure)
+
+#### PlayTrackIdList Command {#ref_PlayTrackIdList}
+
+播放歌曲 ID 列表。
+
+按 `TrackIds` 的顺序替换当前播放队列，并从第一首歌曲开始播放。设备必须先校验整个列表；若列表为空、包含无效歌曲 ID，或因报文长度、队列容量限制而无法接受整个列表，设备不得部分替换当前播放队列。对于通过状态响应报告的命令结果，设备应按 `PlayTrackIdListStatusEnum8` 返回状态。
+
+##### 参数
+
+[PlayTrackIdList Command Structure](#ref_PlayTrackIdListCommandStructure)
+
+##### 响应
+
+[PlayTrackIdList Response Structure](#ref_PlayTrackIdListResponseStructure)
+
+#### RemoveTrackFromQueue Command {#ref_RemoveTrackFromQueue}
+
+从正在播放移除歌曲。
+
+通过歌曲 ID 将指定歌曲从当前播放队列中移除。若 `TrackId` 对应的歌曲当前正在播放，设备移除该歌曲后如何处理播放状态由设备实现决定；设备可以停止当前播放，也可以自动顺延播放下一首。若该歌曲不在当前播放队列中，设备应返回 `NOT_FOUND`。命令成功时返回 `SUCCESS`。
+
+当 `TrackId` 为空或其他参数无效时，设备应返回 `CONSTRAINT_ERROR`；设备正忙、无法处理请求时，应返回 `BUSY`。
+
+##### 参数
+
+[RemoveTrackFromQueue Command Structure](#ref_RemoveTrackFromQueueCommandStructure)
+
+##### 响应
+
+[RemoveTrackFromQueue Response Structure](#ref_RemoveTrackFromQueueResponseStructure)
+
+#### QueryTracks Command {#ref_QueryTracks}
+
+查询歌曲信息。
+
+这是一个综合性的歌曲查询命令。通过 Scope 指定本地存储、歌单内歌曲、搜索、最近播放、正在播放或我的喜欢，并支持分页查询。查询成功时通过 [QueryTracksResponse](#ref_QueryTracksResponseStructure) 返回当前页歌曲及分页信息。
+
+##### 参数
+
+[QueryTracks Command Structure](#ref_QueryTracksCommandStructure)
+
+##### 响应
+
+[QueryTracksResponse Structure](#ref_QueryTracksResponseStructure)。查询成功且无匹配歌曲时 Tracks 返回空数组；查询失败应返回标准错误状态，不得作为空列表处理。
+
+#### QueryPlaylists Command {#ref_QueryPlaylists}
+
+查询歌单。
+
+查询设备本地存储或用户账户下的歌单列表，并支持按歌单分类分页查询。结果可用于用户选择歌单，尤其可用于自动化场景中配置"播放歌单"。"我的喜欢""最近播放"和"正在播放"的歌曲查询应使用 `QueryTracks`。
+
+##### 参数
+
+[QueryPlaylists Command Structure](#ref_QueryPlaylistsCommandStructure)
+
+##### 响应
+
+[QueryPlaylistsResponse Structure](#ref_QueryPlaylistsResponseStructure)。查询成功且无匹配歌单时 Playlists 返回空数组；查询失败应返回标准错误状态，不得作为空列表处理。
 
 #### Off Command {#ref_Off}
 
