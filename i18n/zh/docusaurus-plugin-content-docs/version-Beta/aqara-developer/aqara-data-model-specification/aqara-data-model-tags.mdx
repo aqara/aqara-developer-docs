@@ -925,11 +925,6 @@ Present Value 不设默认读写权限，按具体 Trait 参数表的 `Access` �
       <td>提供 Zigbee 网络诊断能力，包括信道、PAN、邻居及路由等信息。</td>
     </tr>
     <tr>
-      <td><a href="#ref_Aqara_Spec_ZigbeeSubscribe">0x0125</a></td>
-      <td>ZigbeeSubscribe</td>
-      <td>提供 Zigbee 订阅能力，用于记录可订阅的设备资源、能力范围及订阅记录管理。</td>
-    </tr>
-    <tr>
       <td><a href="#ref_Aqara_Spec_AnalogInputObject">0x00CE</a></td>
       <td>AnalogInputObject</td>
       <td>以只读方式采集连续变化的模拟量输入（如电压、温度模拟信号）。</td>
@@ -1310,6 +1305,26 @@ Present Value 不设默认读写权限，按具体 Trait 参数表的 `Access` �
       <td>检测人员在区域内是否超过设定逗留时长，并触发报警。</td>
     </tr>
     <tr>
+      <td><a href="#ref_Aqara_Spec_SwitchConfiguration">0x011A</a></td>
+      <td>SwitchConfiguration</td>
+      <td>提供墙壁开关配置能力，包括接线方式、按键模式、防闪烁、强控开关与线路端子配置。</td>
+    </tr>
+    <tr>
+      <td><a href="#ref_Aqara_Spec_ZigbeeSubscribe">0x0125</a></td>
+      <td>ZigbeeSubscribe</td>
+      <td>提供 Zigbee 订阅能力，用于记录可订阅的设备资源、能力范围及订阅记录管理。</td>
+    </tr>
+    <tr>
+      <td><a href="#ref_Aqara_Spec_CameraAVStreamManagement">0x0126</a></td>
+      <td>CameraAVStreamManagement</td>
+      <td>提供摄像头音视频流分配与能力查询，支撑 WebRTC 直播及本地 SD 卡录像回放。</td>
+    </tr>
+    <tr>
+      <td><a href="#ref_Aqara_Spec_WebRTC">0x0127</a></td>
+      <td>WebRTC</td>
+      <td>提供 WebRTC 实时直播、录像回放及会话信令传输能力。</td>
+    </tr>
+    <tr>
       <td><a href="#ref_Aqara_Spec_SO2">0x0128</a></td>
       <td>SO2</td>
       <td>表示对空气中二氧化硫的监测功能域，包括但不限于 SO2 浓度测量、是否检测到 SO2、超标报警、传感器状态等能力。</td>
@@ -1423,6 +1438,11 @@ Present Value 不设默认读写权限，按具体 Trait 参数表的 `Access` �
       <td><a href="#ref_Aqara_Spec_PowerGeneration">0x013E</a></td>
       <td>PowerGeneration</td>
       <td>描述发电设备的额定功率和运行状态，以及燃气热电联产相关的能量、功率和热回收数据。</td>
+    </tr>
+    <tr>
+      <td><a href="#ref_Aqara_Spec_TouchControl">0x013F</a></td>
+      <td>TouchControl</td>
+      <td>表示设备触控条的输入控制功能域，覆盖触控条手势识别与滑动量采集能力。</td>
     </tr>
     <tr>
       <td><a href="#ref_Aqara_Spec_LightBoxManagement">0x0140</a></td>
@@ -41137,7 +41157,7 @@ Loads home theater playback on the speaker.
 
 ### 简介
 
-描述设备供电来源与电池状态，包括电量、充电状态、电池数量、可更换性，以及面向用户的电池更换规格描述等信息。
+描述设备供电来源与电池状态，包括电池安装状态、电量、充电状态、电池数量、可更换性，以及面向用户的电池更换规格描述等信息。
 
 ### Function 标识
 
@@ -41222,6 +41242,12 @@ Loads home theater playback on the speaker.
       <td>0x4E38</td>
       <td><a href="#ref_BatReplacementNeeded">BatReplacementNeeded</a></td>
       <td>是否需要更换电池</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x512C</td>
+      <td><a href="#ref_BatPresent">BatPresent</a></td>
+      <td>电池安装状态</td>
       <td>O</td>
     </tr>
     <tr>
@@ -41549,6 +41575,11 @@ Loads home theater playback on the speaker.
     <tr>
       <td>0x4E38</td>
       <td><a href="#ref_BatReplacementNeeded">BatReplacementNeeded</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x512C</td>
+      <td><a href="#ref_BatPresent">BatPresent</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -42202,6 +42233,52 @@ Supported Value 参数提供设备支持的电池描述字符串列表；实现�
       <td></td>
       <td>0</td>
       <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### BatPresent Trait（电池安装状态） {#ref_BatPresent}
+
+指示电池是否已安装。`false`（0）表示未安装，`true`（1）表示已安装。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x512C</td>
+      <td>BatPresent</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>boolean</td>
+      <td></td>
+      <td></td>
+      <td>RV</td>
       <td>O</td>
     </tr>
   </tbody>
@@ -45283,7 +45360,7 @@ Supported Value 参数提供设备支持的电池描述字符串列表；实现�
 
 ##### AqaraNFCCardInfoStruct Type {#ref_AqaraNFCCardInfoStruct}
 
-该结构体定义 NFC 凭证的附加卡片数据。
+该结构体定义 NFC 凭证的附加卡片数据。`Cid` 和 `Key` 为 `octstr`；JSON 传输时 SHALL 按 Aqara 数据编码统一规则使用 RFC 4648 Base64 字符串表示，且不得包含换行；CBOR 传输时编码为 CBOR Byte String。字段最大长度按解码后的字节数计算。
 
 <table>
   <thead>
@@ -45338,9 +45415,9 @@ Supported Value 参数提供设备支持的电池描述字符串列表；实现�
     <tr>
       <td>0</td>
       <td>PasswordData</td>
-      <td>octstr</td>
+      <td>characterString</td>
       <td>O</td>
-      <td>密码内容，最大 255 字节；仅 Password 凭证使用。</td>
+      <td>密码字符串，长度为 6-10 位数字；仅 Password 凭证使用。设备端协议使用字符字符串，网关直接透传，不做类型转换。</td>
     </tr>
     <tr>
       <td>1</td>
@@ -61141,7 +61218,7 @@ height（uint32）：指定单位下的区域总高度。
 
 #### RotationAngle Trait（旋转角度） {#ref_RotationAngle}
 
-该 Trait 用于「旋转角度」相关数据的访问与上报。
+该 Trait 用于「旋转角度」相关数据的访问与上报，单位为度（ deg），范围为 -360 deg 至 360 deg。
 
 <table>
   <thead>
@@ -61187,7 +61264,7 @@ height（uint32）：指定单位下的区域总高度。
       <td>Maximum Value</td>
       <td>float</td>
       <td></td>
-      <td>3600.0</td>
+      <td>360.0</td>
       <td>R</td>
       <td>O</td>
     </tr>
@@ -61196,7 +61273,7 @@ height（uint32）：指定单位下的区域总高度。
       <td>Minimum Value</td>
       <td>float</td>
       <td></td>
-      <td>-3600.0</td>
+      <td>-360.0</td>
       <td>R</td>
       <td>O</td>
     </tr>
