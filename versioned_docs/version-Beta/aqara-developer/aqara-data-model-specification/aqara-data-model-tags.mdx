@@ -925,11 +925,6 @@ This section summarizes all Function definitions in Aqara Spec. See the correspo
       <td>Provides Zigbee network diagnostic capability, including channel, PAN, neighbors and routing information.</td>
     </tr>
     <tr>
-      <td><a href="#ref_Aqara_Spec_ZigbeeSubscribe">0x0125</a></td>
-      <td>ZigbeeSubscribe</td>
-      <td>Provides Zigbee subscription capability, used to record subscribable device resources, capability scope and subscription record management.</td>
-    </tr>
-    <tr>
       <td><a href="#ref_Aqara_Spec_AnalogInputObject">0x00CE</a></td>
       <td>AnalogInputObject</td>
       <td>Collects continuously changing analog input in a read-only manner (such as voltage and temperature analog signals).</td>
@@ -1310,6 +1305,26 @@ This section summarizes all Function definitions in Aqara Spec. See the correspo
       <td>Detects whether a person stays in the area longer than the configured stay duration and triggers an alarm.</td>
     </tr>
     <tr>
+      <td><a href="#ref_Aqara_Spec_SwitchConfiguration">0x011A</a></td>
+      <td>SwitchConfiguration</td>
+      <td>Provides wall switch configuration capability, including wiring mode, button mode, anti-flicker, forced control switch and line terminal configuration.</td>
+    </tr>
+    <tr>
+      <td><a href="#ref_Aqara_Spec_ZigbeeSubscribe">0x0125</a></td>
+      <td>ZigbeeSubscribe</td>
+      <td>Provides Zigbee subscription capability, used to record subscribable device resources, capability scope and subscription record management.</td>
+    </tr>
+    <tr>
+      <td><a href="#ref_Aqara_Spec_CameraAVStreamManagement">0x0126</a></td>
+      <td>CameraAVStreamManagement</td>
+      <td>Provides camera audio/video stream allocation and capability query, supporting WebRTC live streaming and local SD card recording playback.</td>
+    </tr>
+    <tr>
+      <td><a href="#ref_Aqara_Spec_WebRTC">0x0127</a></td>
+      <td>WebRTC</td>
+      <td>Provides WebRTC real-time live streaming, recording playback and session signaling transport capabilities.</td>
+    </tr>
+    <tr>
       <td><a href="#ref_Aqara_Spec_SO2">0x0128</a></td>
       <td>SO2</td>
       <td>Represents the monitoring functional domain for sulfur dioxide in the air, including but not limited to SO2 concentration measurement, SO2 detection status, over-limit alarm, sensor status and other capabilities.</td>
@@ -1423,6 +1438,11 @@ This section summarizes all Function definitions in Aqara Spec. See the correspo
       <td><a href="#ref_Aqara_Spec_PowerGeneration">0x013E</a></td>
       <td>PowerGeneration</td>
       <td>Describes the rated power and operation status of power generation equipment, as well as energy, power and heat recovery data related to gas cogeneration.</td>
+    </tr>
+    <tr>
+      <td><a href="#ref_Aqara_Spec_TouchControl">0x013F</a></td>
+      <td>TouchControl</td>
+      <td>Indicates the input control functional domain of the touch strip of the device, covering touch strip gesture recognition and swipe amount collection capabilities.</td>
     </tr>
     <tr>
       <td><a href="#ref_Aqara_Spec_LightBoxManagement">0x0140</a></td>
@@ -1560,6 +1580,13 @@ Special types: Root, Public. They correspond to the Root Endpoint and Public End
       <td>0x0001</td>
       <td>Public (Public Node)</td>
       <td><a href="#ref_Aqara_Spec_ZigbeeNetworkDiagnostics">ZigbeeNetworkDiagnostics</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0001</td>
+      <td>Public (Public Node)</td>
+      <td><a href="#ref_Aqara_Spec_ZigbeeSubscribe">ZigbeeSubscribe</a></td>
       <td>O</td>
       <td></td>
     </tr>
@@ -3949,6 +3976,13 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td>0x0041</td>
       <td>MultiActionDetector (Multi-action Detector)</td>
       <td><a href="#ref_Aqara_Spec_Knob">Knob</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0041</td>
+      <td>MultiActionDetector (Multi-action Detector)</td>
+      <td><a href="#ref_Aqara_Spec_Button">Button</a></td>
       <td>O</td>
       <td></td>
     </tr>
@@ -36313,6 +36347,61 @@ This enumeration defines the valid values of the Present Value of the RockSettin
       <td>Fixed</td>
       <td>Fixed air direction</td>
     </tr>
+    <tr>
+      <td>0x16</td>
+      <td>Fixed2</td>
+      <td>Fixed air direction 2</td>
+    </tr>
+    <tr>
+      <td>0x17</td>
+      <td>Fixed3</td>
+      <td>Fixed air direction 3</td>
+    </tr>
+    <tr>
+      <td>0x18</td>
+      <td>Fixed4</td>
+      <td>Fixed air direction 4</td>
+    </tr>
+    <tr>
+      <td>0x19</td>
+      <td>Fixed5</td>
+      <td>Fixed air direction 5</td>
+    </tr>
+    <tr>
+      <td>0x1A</td>
+      <td>Fixed6</td>
+      <td>Fixed air direction 6</td>
+    </tr>
+    <tr>
+      <td>0x1B</td>
+      <td>Fixed7</td>
+      <td>Fixed air direction 7</td>
+    </tr>
+    <tr>
+      <td>0x1C</td>
+      <td>Fixed8</td>
+      <td>Fixed air direction 8</td>
+    </tr>
+    <tr>
+      <td>0x1D</td>
+      <td>Fixed9</td>
+      <td>Fixed air direction 9</td>
+    </tr>
+    <tr>
+      <td>0x1E</td>
+      <td>Fixed10</td>
+      <td>Fixed air direction 10</td>
+    </tr>
+    <tr>
+      <td>0x1F</td>
+      <td>Fixed11</td>
+      <td>Fixed air direction 11</td>
+    </tr>
+    <tr>
+      <td>0x20</td>
+      <td>Fixed12</td>
+      <td>Fixed air direction 12</td>
+    </tr>
   </tbody>
 </table>
 
@@ -38015,9 +38104,21 @@ Provides media playback control capabilities, including play, pause, track switc
       <td>O</td>
     </tr>
     <tr>
+      <td>0x9DC6</td>
+      <td><a href="#ref_QueryTracksResponse">QueryTracksResponse</a></td>
+      <td>Query song information response result</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x9DC7</td>
       <td><a href="#ref_QueryPlaylists">QueryPlaylists</a></td>
       <td>Query playlists</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC8</td>
+      <td><a href="#ref_QueryPlaylistsResponse">QueryPlaylistsResponse</a></td>
+      <td>Query playlist response result</td>
       <td>O</td>
     </tr>
     <tr>
@@ -38036,6 +38137,12 @@ Provides media playback control capabilities, including play, pause, track switc
       <td>0x9DAC</td>
       <td><a href="#ref_PlayFavorite">PlayFavorite</a></td>
       <td>Play favorites</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DB5</td>
+      <td><a href="#ref_PlayTTS">PlayTTS</a></td>
+      <td>Text-to-speech playback</td>
       <td>O</td>
     </tr>
     <tr>
@@ -39190,7 +39297,7 @@ Track describes one song in the query result of QueryTracks.
 
 ##### QueryTracksResponse Structure Type {#ref_QueryTracksResponseStructure}
 
-Response ID: `0x9DC6` (decimal `40390`).
+Parameter structure of the QueryTracksResponse Command.
 
 Acts as the response packet of the QueryTracks Command. When the query succeeds but no song matches, Tracks must return an empty array `[]`; query failures shall use the standard command error status, and the client shall not treat a failure as an empty list.
 
@@ -39253,6 +39360,13 @@ Acts as the response packet of the QueryTracks Command. When the query succeeds 
       <td>characterString</td>
       <td>O</td>
       <td>Playlist name; returned when the device provides it.</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>CurrentTrackId</td>
+      <td>characterString</td>
+      <td>O</td>
+      <td>Current song ID</td>
     </tr>
   </tbody>
 </table>
@@ -39344,7 +39458,7 @@ Playlist describes one playlist in the query result of QueryPlaylists.
 
 ##### QueryPlaylistsResponse Structure Type {#ref_QueryPlaylistsResponseStructure}
 
-Response ID: `0x9DC8` (decimal `40392`).
+Parameter structure of the QueryPlaylistsResponse Command.
 
 Acts as the response packet of the QueryPlaylists Command and returns playlists that match the playlist category and pagination conditions. When the query succeeds but no playlist matches, Playlists must return an empty array `[]`; query failures shall use the standard command error status, and the client shall not treat a failure as an empty list.
 
@@ -40367,8 +40481,18 @@ Indicates the playback duration, in ms.
       <td>O</td>
     </tr>
     <tr>
+      <td>0x9DC6</td>
+      <td><a href="#ref_QueryTracksResponse">QueryTracksResponse</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x9DC7</td>
       <td><a href="#ref_QueryPlaylists">QueryPlaylists</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DC8</td>
+      <td><a href="#ref_QueryPlaylistsResponse">QueryPlaylistsResponse</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -40384,6 +40508,11 @@ Indicates the playback duration, in ms.
     <tr>
       <td>0x9DAC</td>
       <td><a href="#ref_PlayFavorite">PlayFavorite</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DB5</td>
+      <td><a href="#ref_PlayTTS">PlayTTS</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -40549,15 +40678,27 @@ When `TrackId` is empty or another parameter is invalid, the device shall return
 
 Queries song information.
 
-This is a comprehensive song query Command. Scope specifies local storage, songs in a playlist, search, recently played, now playing or my favorites, and paginated queries are supported. When the query succeeds, the songs of the current page and the pagination information are returned through [QueryTracksResponse](#ref_QueryTracksResponseStructure).
+This is a comprehensive song query Command. Scope specifies local storage, songs in a playlist, search, recently played, now playing or my favorites, and paginated queries are supported. When the query succeeds, the songs of the current page and the pagination information are returned through the [QueryTracksResponse](#ref_QueryTracksResponse) Command.
 
 ##### Parameters
 
 [QueryTracks Command Structure](#ref_QueryTracksCommandStructure)
 
-##### Response
+##### Uplink Result
 
-[QueryTracksResponse Structure](#ref_QueryTracksResponseStructure). When the query succeeds and no song matches, Tracks returns an empty array; a failed query shall return the standard error status and shall not be handled as an empty list.
+The device SHALL return the query result through the [QueryTracksResponse](#ref_QueryTracksResponse) Command.
+
+#### QueryTracksResponse Command {#ref_QueryTracksResponse}
+
+Chinese Name: Song Query Information Response Result; English Name: Query Tracks Response.
+
+This Command is the uplink response Command of QueryTracks, with Command ID `0x9DC6` (decimal `40390`). It returns the song list and the pagination information, and is not a downlink Command initiated by the client to query songs.
+
+When the query succeeds and no song matches, Tracks shall return an empty array `[]`; a failed query shall return the standard error status, and the client shall not treat a failure as an empty list.
+
+##### Parameters
+
+[QueryTracksResponse Structure](#ref_QueryTracksResponseStructure)
 
 #### QueryPlaylists Command {#ref_QueryPlaylists}
 
@@ -40569,9 +40710,21 @@ Queries the playlists stored locally on the device or under the user account, an
 
 [QueryPlaylists Command Structure](#ref_QueryPlaylistsCommandStructure)
 
-##### Response
+##### Uplink Result
 
-[QueryPlaylistsResponse Structure](#ref_QueryPlaylistsResponseStructure). When the query succeeds and no playlist matches, Playlists returns an empty array; a failed query shall return the standard error status and shall not be handled as an empty list.
+The device SHALL return the query result through the [QueryPlaylistsResponse](#ref_QueryPlaylistsResponse) Command.
+
+#### QueryPlaylistsResponse Command {#ref_QueryPlaylistsResponse}
+
+Chinese Name: Playlist Query Response Result; English Name: Query Playlists Response.
+
+This Command is the uplink response Command of QueryPlaylists, with Command ID `0x9DC8` (decimal `40392`). It returns the playlist list and the pagination information, and is not a downlink Command initiated by the client to query playlists.
+
+When the query succeeds and no playlist matches, Playlists shall return an empty array `[]`; a failed query shall return the standard error status, and the client shall not treat a failure as an empty list.
+
+##### Parameters
+
+[QueryPlaylistsResponse Structure](#ref_QueryPlaylistsResponseStructure)
 
 #### Off Command {#ref_Off}
 
@@ -41004,7 +41157,7 @@ This Command has no parameters.
 
 ### Introduction
 
-Describes the power supply source and battery status of the device, including battery level, charging status, battery quantity, replaceability, and user-facing battery replacement specification descriptions, and other information.
+Describes the power supply source and battery status of the device, including battery installation state, battery level, charging status, battery quantity, replaceability, and user-facing battery replacement specification descriptions, and other information.
 
 ### Function Identification
 
@@ -41089,6 +41242,12 @@ Describes the power supply source and battery status of the device, including ba
       <td>0x4E38</td>
       <td><a href="#ref_BatReplacementNeeded">BatReplacementNeeded</a></td>
       <td>Battery replacement needed</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x512C</td>
+      <td><a href="#ref_BatPresent">BatPresent</a></td>
+      <td>Battery installation state</td>
       <td>O</td>
     </tr>
     <tr>
@@ -41416,6 +41575,11 @@ This enumeration defines the valid values of the Present Value of the BatChargeL
     <tr>
       <td>0x4E38</td>
       <td><a href="#ref_BatReplacementNeeded">BatReplacementNeeded</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x512C</td>
+      <td><a href="#ref_BatPresent">BatPresent</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -42069,6 +42233,52 @@ Indicates whether a wired power source (power adapter) is detected.
       <td></td>
       <td>0</td>
       <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### BatPresent Trait {#ref_BatPresent}
+
+Indicates whether the battery is installed. `false` (0) means not installed, `true` (1) means installed.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x512C</td>
+      <td>BatPresent</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>boolean</td>
+      <td></td>
+      <td></td>
+      <td>RV</td>
       <td>O</td>
     </tr>
   </tbody>
@@ -45150,7 +45360,7 @@ This structure defines the valid time and repeat schedule of a credential.
 
 ##### AqaraNFCCardInfoStruct Type {#ref_AqaraNFCCardInfoStruct}
 
-This structure defines the additional card data of an NFC credential.
+This structure defines the additional card data of an NFC credential. `Cid` and `Key` are `octstr`; when transmitted as JSON they SHALL be represented as RFC 4648 Base64 strings according to the unified rules of Aqara data encoding, and shall not contain line breaks; when transmitted as CBOR they are encoded as CBOR Byte Strings. The maximum length of the fields is calculated based on the decoded byte count.
 
 <table>
   <thead>
@@ -45205,9 +45415,9 @@ This structure carries the credential-type-specific content. The valid field is 
     <tr>
       <td>0</td>
       <td>PasswordData</td>
-      <td>octstr</td>
+      <td>characterString</td>
       <td>O</td>
-      <td>Password content, up to 255 bytes; only used by Password credentials.</td>
+      <td>Password string, 6 to 10 digits in length; only used by Password credentials. The device-side protocol uses a character string, and the gateway passes it through directly without type conversion.</td>
     </tr>
     <tr>
       <td>1</td>
@@ -61008,7 +61218,7 @@ This enumeration defines the valid values of the Present Value of the RotationDi
 
 #### RotationAngle Trait {#ref_RotationAngle}
 
-This Trait is used for access to and reporting of "rotation angle" data.
+This Trait is used for access to and reporting of "rotation angle" data. The unit is degrees (deg), and the range is -360 deg to 360 deg.
 
 <table>
   <thead>
@@ -61054,7 +61264,7 @@ This Trait is used for access to and reporting of "rotation angle" data.
       <td>Maximum Value</td>
       <td>float</td>
       <td></td>
-      <td>3600.0</td>
+      <td>360.0</td>
       <td>R</td>
       <td>O</td>
     </tr>
@@ -61063,7 +61273,7 @@ This Trait is used for access to and reporting of "rotation angle" data.
       <td>Minimum Value</td>
       <td>float</td>
       <td></td>
-      <td>-3600.0</td>
+      <td>-360.0</td>
       <td>R</td>
       <td>O</td>
     </tr>
@@ -70984,42 +71194,42 @@ This enumeration defines the valid values of the Present Value of the ButtonMode
     <tr>
       <td>0x00</td>
       <td>Unspecified</td>
-      <td>No button mode is configured.</td>
+      <td>Undefined. No button mode is configured.</td>
     </tr>
     <tr>
       <td>0x01</td>
       <td>DualMode</td>
-      <td>When the physical button is pressed, both the relay is controlled and the automation triggered by the wireless switch is executed.</td>
+      <td>Switch and wireless switch. When the physical button is pressed, both the relay is controlled and the automation triggered by the wireless switch is executed.</td>
     </tr>
     <tr>
       <td>0x02</td>
       <td>StandardMode</td>
-      <td>When the physical button is pressed, only the relay is controlled.</td>
+      <td>Switch mode. When the physical button is pressed, only the relay is controlled.</td>
     </tr>
     <tr>
       <td>0x03</td>
       <td>WirelessMode</td>
-      <td>When the physical button is pressed, only the automation triggered by the wireless switch is executed.</td>
+      <td>Wireless switch. When the physical button is pressed, only the automation triggered by the wireless switch is executed.</td>
     </tr>
     <tr>
       <td>0x04</td>
       <td>DeviceAssociationMode</td>
-      <td>When the physical button is pressed, the associated device is controlled.</td>
+      <td>Device association. When the physical button is pressed, the associated devices are controlled.</td>
     </tr>
     <tr>
       <td>0x05</td>
       <td>SceneAssociationMode</td>
-      <td>When the physical button is pressed, the associated scene is triggered.</td>
+      <td>Scene association. When the physical button is pressed, the associated scene is triggered.</td>
     </tr>
     <tr>
       <td>0x06</td>
       <td>QuickDoubleControlMode</td>
-      <td>When the physical button is pressed, the relay of the associated switch is toggled.</td>
+      <td>Quick dual control. When the physical button is pressed, the relay of the associated switch is toggled.</td>
     </tr>
     <tr>
       <td>0x07</td>
       <td>MarsTechMode</td>
-      <td>When the physical button is pressed, the load device is controlled in the Mars Technology manner.</td>
+      <td>Mars Technology. When the physical button is pressed, the load device is controlled in the Mars Technology manner.</td>
     </tr>
   </tbody>
 </table>
