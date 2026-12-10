@@ -22898,6 +22898,12 @@ P2P动态趣图状态开关
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5290</td>
+      <td><a href="#ref_StowState">StowState</a></td>
+      <td>收纳位置状态</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x80AE</td>
       <td><a href="#ref_WindowCoveringType">WindowCoveringType</a></td>
       <td>窗帘细分类型</td>
@@ -22960,6 +22966,12 @@ P2P动态趣图状态开关
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td>0x9DC9</td>
+      <td><a href="#ref_SetStowState">SetStowState</a></td>
+      <td>设置收纳状态</td>
+      <td>O</td>
+    </tr>
     <tr>
       <td>0x9DC1</td>
       <td><a href="#ref_ClearLimitPoint">ClearLimitPoint</a></td>
@@ -23882,6 +23894,35 @@ P2P动态趣图状态开关
   </tbody>
 </table>
 
+##### StowStateEnum Type {#ref_StowStateEnum}
+
+该数据类型派生自 enum8，用于指示可移动组件是否已到达产品定义的收纳位置。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Summary</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>NotStowed</td>
+      <td>尚未到达产品定义的收纳位置</td>
+      <td>M</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Stowed</td>
+      <td>已到达产品定义的收纳位置</td>
+      <td>M</td>
+    </tr>
+  </tbody>
+</table>
+
 ##### RemoveUserDefinedEffects Command Structure Type {#ref_RemoveUserDefinedEffectsCommandStructure}
 
 RemoveUserDefinedEffects Command 的参数结构体。
@@ -24299,6 +24340,31 @@ ExecuteWindowCoveringEffect Command 的参数结构体。
   </tbody>
 </table>
 
+##### SetStowState Command Structure Type {#ref_SetStowStateCommandStructure}
+
+SetStowState Command 的参数结构体。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>StowState</td>
+      <td><a href="#ref_StowStateEnum">StowStateEnum</a></td>
+      <td>M</td>
+      <td>请求可移动组件进入或离开产品定义的收纳位置。</td>
+    </tr>
+  </tbody>
+</table>
+
 ### Trait 定义
 
 <table>
@@ -24518,6 +24584,11 @@ ExecuteWindowCoveringEffect Command 的参数结构体。
     <tr>
       <td>0x4E43</td>
       <td><a href="#ref_MotorControllability">MotorControllability</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5290</td>
+      <td><a href="#ref_StowState">StowState</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -27387,6 +27458,52 @@ CurrentPositionRotationPercentage 特征的当前值以百分比表示实际俯�
   </tbody>
 </table>
 
+#### StowState Trait（收纳位置状态） {#ref_StowState}
+
+指示可移动组件是否已到达产品定义的收纳位置。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5290</td>
+      <td>StowState</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_StowStateEnum">StowStateEnum</a></td>
+      <td></td>
+      <td></td>
+      <td>RV</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
 #### MotorDirectionReversed Trait（电机方向反转） {#ref_MotorDirectionReversed}
 
 指定电机运行方向是否反转，影响窗饰设备的开合方式。
@@ -27792,6 +27909,11 @@ CurrentPositionRotationPercentage 特征的当前值以百分比表示实际俯�
   </thead>
   <tbody>
     <tr>
+      <td>0x9DC9</td>
+      <td><a href="#ref_SetStowState">SetStowState</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x9DC1</td>
       <td><a href="#ref_ClearLimitPoint">ClearLimitPoint</a></td>
       <td>O</td>
@@ -27903,6 +28025,29 @@ CurrentPositionRotationPercentage 特征的当前值以百分比表示实际俯�
     </tr>
   </tbody>
 </table>
+
+#### SetStowState Command {#ref_SetStowState}
+
+该命令应请求可移动组件进入或离开产品定义的收纳位置。
+
+<table>
+  <thead>
+    <tr>
+      <th>Command ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x9DC9</td>
+      <td>SetStowState</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+[SetStowState Command Structure](#ref_SetStowStateCommandStructure)
 
 #### ExecuteWindowCoveringEffect Command {#ref_ExecuteWindowCoveringEffect}
 
