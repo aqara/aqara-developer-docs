@@ -1,0 +1,67 @@
+.row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: calc(var(--ifm-pre-padding) / 2);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.input :global(.openapi-explorer__form-item-input) {
+  margin-top: 0;
+  height: 36px;
+  box-sizing: border-box;
+}
+
+.refresh {
+  flex: none;
+  height: 36px;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid var(--ifm-color-primary);
+  background: transparent;
+  color: var(--ifm-color-primary);
+  border-radius: 4px;
+  padding: 0 10px;
+  line-height: 36px;
+  cursor: pointer;
+}
+
+.refresh:hover {
+  background: var(--ifm-color-primary);
+  color: var(--ifm-font-color-base-inverse, #fff);
+}
+
+.secret {
+  position: relative;
+}
+
+.secret :global(.openapi-explorer__form-item-input) {
+  box-sizing: border-box;
+  height: 36px;
+  padding-right: 36px;
+}
+
+.eye {
+  position: absolute;
+  right: 2px;
+  top: calc(var(--ifm-pre-padding) / 2);
+  width: 32px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.eye svg {
+  width: 16px;
+  height: 16px;
+}
