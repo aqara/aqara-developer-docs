@@ -16,7 +16,7 @@ import Export from "@theme/ApiExplorer/Export";
 
 <span
   className={"theme-doc-version-badge badge badge--secondary"}
-  children={"Version: v4"}
+  children={"Version: v1"}
 >
 </span>
 
@@ -33,15 +33,15 @@ AIOT API Documentation
 
 ## Common Request Headers
 All APIs require the following header parameters (to be attached uniformly by the client):   
-| Header         | Required | Description                  |
-| -------------- | -------- | ---------------------------- |
+| Header | Required | Description |
+|--------|------|------|
 | Accesstoken | String | No  | Access token obtained via authorization. |
 | Appid       | String | Yes | App ID assigned when creating an application on the [Aqara Developer Platform](https://developer.aqara.com). |
 | Keyid       | String | Yes | Key ID assigned when creating an application on the [Aqara Developer Platform](https://developer.aqara.com). |
-| Nonce       | String | Yes | Random string, should be different for each request. |
+| Nonce       | String | Yes | Random string, different for each request. |
 | Time        | String | Yes | Request timestamp in milliseconds. |
-| Sign        | Yes    | Request signature. For signature generation method, please refer to [Sign Generation Rules](https://opendoc.aqara.com/en/docs/developmanual/apiIntroduction/signGenerationRules.html). |
-| Lang        | Enum   | No  | Language, default is English, possible values: 'zh', 'en' |
+| Sign | Yes | Request signature. For information on how to generate the signature, please refer to [Sign Generation Rules](https://opendoc.aqara.com/en/docs/developmanual/apiIntroduction/signGenerationRules.html). |
+| Lang        | Enum   | No  | Language. Defaults to English. Supported values: 'zh', 'en'. |
 
 
 <div

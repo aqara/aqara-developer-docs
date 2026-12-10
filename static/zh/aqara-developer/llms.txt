@@ -90,7 +90,7 @@
 - 修改空间名称: https://docs.aqara.com/zh/docs/aqara-developer/aiot-api/update-space-name
 - Device: https://docs.aqara.com/zh/docs/aqara-developer/aiot-api/device
 - 查询设备类型集合: https://docs.aqara.com/zh/docs/aqara-developer/aiot-api/get-device-types
-- 查询设备信息列表: https://docs.aqara.com/zh/docs/aqara-developer/aiot-api/get-devices
+- 查设备信息列表: https://docs.aqara.com/zh/docs/aqara-developer/aiot-api/get-devices
 - 查询设备模型定义: https://docs.aqara.com/zh/docs/aqara-developer/aiot-api/get-device-definitions
 - 通过 Trait 控制设备: https://docs.aqara.com/zh/docs/aqara-developer/aiot-api/execute-device-trait
 - 查询 Trait 值: https://docs.aqara.com/zh/docs/aqara-developer/aiot-api/get-trait-values

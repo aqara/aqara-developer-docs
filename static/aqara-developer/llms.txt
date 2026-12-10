@@ -90,7 +90,7 @@
 - Update A Space Name: https://docs.aqara.com/docs/aqara-developer/aiot-api/update-space-name
 - Device: https://docs.aqara.com/docs/aqara-developer/aiot-api/device
 - List Device Types: https://docs.aqara.com/docs/aqara-developer/aiot-api/get-device-types
-- List Devices: https://docs.aqara.com/docs/aqara-developer/aiot-api/get-devices
+- Query Device Information List: https://docs.aqara.com/docs/aqara-developer/aiot-api/get-devices
 - Query Device Model Definition: https://docs.aqara.com/docs/aqara-developer/aiot-api/get-device-definitions
 - Control Devices by Traits: https://docs.aqara.com/docs/aqara-developer/aiot-api/execute-device-trait
 - Query Trait Values: https://docs.aqara.com/docs/aqara-developer/aiot-api/get-trait-values

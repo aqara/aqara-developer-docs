@@ -17,7 +17,7 @@ info:
     | Time        | String | 是   | 请求时间戳，单位毫秒。           |
     | Sign | 是 | 请求签名。如需了解签名生成方法，请参考 [Sign 生成规则](https://opendoc.aqara.cn/docs/%E4%BA%91%E5%BC%80%E5%8F%91/API%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/Sign%E7%94%9F%E6%88%90%E8%A7%84%E5%88%99.html)。 |
     | Lang        | Enum   | 否   | 语言，默认英文，'zh', 'en'     |
-  version: v4
+  version: v1
 
 servers:
   - url: '{host}/v4.0/open/api'
@@ -204,7 +204,6 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerErrorResponse'
 
-
   # ────────────────────────────────────────────────────────────────
   # 查询设备类型集合
   # ────────────────────────────────────────────────────────────────
@@ -252,7 +251,9 @@ paths:
   /devices:
     get:
       tags: [Device]
-      summary: 查询设备信息列表
+      summary: 查设备信息列表
+      description: |
+        分页查询设备信息列表，支持按空间、在线状态、设备类型、设备名称等条件筛选。
       operationId: getDevices
       x-skill-intent: device.list
       x-idempotent: true
@@ -278,7 +279,7 @@ paths:
           explode: true
         - name: needChildren
           in: query
-          description: 是否需要查询子空间下的设备。仅当 spaceIds 不为空时，本参数才有用。
+          description: 是否需要查询子孙空间的设备，只有传了 spaceIds 条件，needChildren 参数才有用。
           required: false
           schema:
             type: boolean
@@ -349,7 +350,7 @@ paths:
                 devicesPage:
                   value:
                     type: GetDeviceInfoResponse
-                    version: v4
+                    version: v1
                     msgId: "1751609244328"
                     code: 0
                     message: success
@@ -492,7 +493,7 @@ paths:
                 partialFailed:
                   value:
                     type: ExecuteTraitResponse
-                    version: v4
+                    version: v1
                     msgId: "2df2f431-a58d-4fdb-b39c-4f0d29e7ecf7"
                     code: 0
                     message: success
@@ -562,7 +563,7 @@ paths:
                 traitValueSuccess:
                   value:
                     type: GetTraitValueResponse
-                    version: v4
+                    version: v1
                     msgId: "2df2f431-a58d-4fdb-b39c-4f0d29e7ecf8"
                     code: 0
                     message: success
@@ -639,7 +640,7 @@ paths:
                 commandFailed:
                   value:
                     type: ExecuteCommandResponse
-                    version: v4
+                    version: v1
                     msgId: "2df2f431-a58d-4fdb-b39c-4f0d29e7ecf9"
                     code: 0
                     message: success
@@ -677,7 +678,7 @@ components:
             $ref: '#/components/schemas/ErrorResponse'
             example:
               type: ErrorMessage
-              version: v4
+              version: v1
               msgId: "a1b2c3d4-e5f6-7890-abcd-err000000001"
               code: 400
               message: "参数 xxx 不能为空"
@@ -689,22 +690,22 @@ components:
             $ref: '#/components/schemas/ErrorResponse'
             example:
               type: ErrorMessage
-              version: v4
+              version: v1
               msgId: "a1b2c3d4-e5f6-7890-abcd-err000000002"
               code: 401
-              message: "token 已过期，请重新生成 token"
+              message: "未认证或认证失效"
     ForbiddenResponse:
       description: 无权限访问
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/ErrorResponse'
-            example: 
+            example:
               type: ErrorMessage
-              version: v4
+              version: v1
               msgId: "a1b2c3d4-e5f6-7890-abcd-err000000003"
               code: 403
-              message: "无权限访问该资源"
+              message: "无权限访问"
     NotFoundResponse:
       description: 资源不存在
       content:
@@ -713,7 +714,7 @@ components:
             $ref: '#/components/schemas/ErrorResponse'
             example:
               type: ErrorMessage
-              version: v4
+              version: v1
               msgId: "a1b2c3d4-e5f6-7890-abcd-err000000004"
               code: 404
               message: "资源不存在"
@@ -725,7 +726,7 @@ components:
             $ref: '#/components/schemas/ErrorResponse'
             example:
               type: ErrorMessage
-              version: v4
+              version: v1
               msgId: "a1b2c3d4-e5f6-7890-abcd-err000000005"
               code: 429
               message: "请求频率过高"
@@ -737,12 +738,10 @@ components:
             $ref: '#/components/schemas/ErrorResponse'
             example:
               type: ErrorMessage
-              version: v4
+              version: v1
               msgId: "a1b2c3d4-e5f6-7890-abcd-err000000006"
               code: 500
               message: "服务内部异常"
-
-
 
   # 公共请求头参数（所有接口均需携带，由客户端统一附加）
   parameters:
@@ -761,7 +760,7 @@ components:
       schema:
         type: string
         example: "{{Appid}}"
-      description: 在 [Aqara 开发者平台](https://developer.aqara.com/) 创建应用时分配的 App ID。
+      description: 在 [Aqara 开发者平台](https://developer.aqara.com/)创建应用时分配的 AppID。
     Keyid:
       name: Keyid
       in: header
@@ -770,22 +769,33 @@ components:
         type: string
         example: "{{Keyid}}"
       description: 在 [Aqara 开发者平台](https://developer.aqara.com/) 创建应用时分配的 Key ID。
+    Userid:
+      name: Userid
+      in: header
+      required: false
+      schema:
+        type: string
+        example: "{{Userid}}"
+      description: 用户ID（仅部分接口可选）
+    Time:
+      name: Time
+      in: header
+      required: true
+      schema:
+        type: integer
+        format: int64
+        example: 1710000000000
+      description: 时间戳（毫秒）。
     Nonce:
       name: Nonce
       in: header
       required: true
       schema:
         type: string
-        example: "{{Nonce}}"
-      description: 随机字符串，每次请求都不同。
-    Time:
-      name: Time
-      in: header
-      required: true
-      schema:
-        type: string
-        example: "{{Time}}"
-      description: 请求时间戳，单位毫秒。
+        minLength: 32
+        maxLength: 32
+        example: "1234567890abcdef1234567890abcdef"
+      description: 32 个字符的随机数。
     Sign:
       name: Sign
       in: header
@@ -817,7 +827,7 @@ components:
         version:
           type: string
           description: 接口版本。
-          example: v4
+          example: v1
         msgId:
           type: string
           description: 消息 ID。
@@ -832,6 +842,12 @@ components:
       description: 错误响应，错误信息通过 code 与 message 提供
       allOf:
         - $ref: '#/components/schemas/BaseResponse'
+      example:
+        type: ErrorMessage
+        version: v1
+        msgId: "a1b2c3d4-e5f6-7890-abcd-err000000001"
+        code: 400
+        message: "参数 deviceId 不能为空"
 
     # ── Space ────────────────────────────────────────────────────
     SpaceNode:
@@ -893,7 +909,7 @@ components:
 
     SpaceSettings:
       type: object
-      description: 空间配置属性。
+      description: 空间配置属性（创建/修改时均可选传入）。
       properties:
         gmtTimeZone:
           type: string
@@ -907,7 +923,7 @@ components:
         autoAdjustDst:
           type: boolean
           default: true
-          description: 是否自动适应夏令时（Daylight Saving Time）。
+          description: 是否自动调整夏令时（Daylight Saving Time）。
 
     CreateSpaceRequest:
       type: object
@@ -916,7 +932,7 @@ components:
         parentSpaceId:
           type: string
           nullable: true
-          description: 父空间 ID ；为空时创建顶级空间。
+          description: 父空间 ID；为空时创建顶级空间。
         name:
           type: string
           minLength: 1
@@ -941,7 +957,7 @@ components:
               description: 新创建的空间 ID。
       example:
         type: CreateSpaceResponse
-        version: v4
+        version: v1
         msgId: "a1b2c3d4-e5f6-7890-abcd-000000000006"
         code: 0
         message: success
@@ -971,7 +987,7 @@ components:
               description: 固定为空字符串。
       example:
         type: UpdateSpaceNameResponse
-        version: v4
+        version: v1
         msgId: "a1b2c3d4-e5f6-7890-abcd-000000000007"
         code: 0
         message: success
@@ -988,7 +1004,7 @@ components:
                 $ref: '#/components/schemas/SpaceNode'
       example:
         type: GetSpacesResponse
-        version: v4
+        version: v1
         msgId: "a1b2c3d4-e5f6-7890-abcd-000000000005"
         code: 0
         message: success
@@ -1011,7 +1027,7 @@ components:
       properties:
         deviceType:
           type: string
-          description: 设备类型编码。 
+          description: 设备类型编码。
         name:
           type: string
           description: 设备类型名称。
@@ -1044,7 +1060,29 @@ components:
           description: 设备在线状态。
         space:
           $ref: '#/components/schemas/DeviceSpace'
-          description: 设备关联的空间信息。
+          description: 设备所在空间。
+
+    DeviceListData:
+      type: object
+      required: [totalCount, pageNum, pageSize, data]
+      properties:
+        totalCount:
+          type: integer
+          description: 满足条件的设备总数。
+          example: 3
+        pageNum:
+          type: integer
+          description: 当前页码。
+          example: 1
+        pageSize:
+          type: integer
+          description: 当前页大小。
+          example: 200
+        data:
+          type: array
+          description: 当前页设备列表。
+          items:
+            $ref: '#/components/schemas/DeviceInfo'
 
     DeviceSpace:
       type: object
@@ -1099,34 +1137,16 @@ components:
                 $ref: '#/components/schemas/DeviceDefinition'
       example:
         type: GetDevicesResponse
-        version: v4
-        msgId: "123"
-        data:
-          - deviceId: lumi3.86108040f2b03a4e
-            gatewayId: lumi3.86108040f2b03a4e
-            name: Hub
-            deviceTypesList:
-              - Hub
-            endpoints:
-              - endpointId: 0
-                endpointName: Root
-                deviceType: Root
-                functions:
-                  - functionCode: BasicInformation
-                    traits:
-                      - traitCode: FirmwareRevisionString
-                        parameter:
-                          type: String
-                          readable: true
-                          writable: false
-                          subscribable: true
-                          unit: ""
-                        value: "4.5.50_0021"
-                        time: 1780900703977
-                        pointName: Firmware version number
-                    commands: []         
+        version: v1
+        msgId: "a1b2c3d4-e5f6-7890-abcd-000000000008"
         code: 0
         message: success
+        data:
+          - deviceId: "device-001"
+            gatewayId: "gateway-001"
+            name: "客厅灯"
+            deviceTypesList: ["light"]
+            endpoints: []
 
     Endpoint:
       type: object
@@ -1422,7 +1442,7 @@ components:
                 $ref: '#/components/schemas/TraitExecuteResult'
       example:
         type: ExecuteTraitResponse
-        version: v4
+        version: v1
         msgId: "a1b2c3d4-e5f6-7890-abcd-000000000009"
         code: 0
         message: success
@@ -1460,7 +1480,7 @@ components:
           type: array
           items:
             type: string
-          description: 待查询的功能点代码列表。
+          description: 要查询的功能点代码列表。
 
     TraitValueResult:
       type: object
@@ -1480,7 +1500,7 @@ components:
           description: 功能点代码。
         value:
           $ref: '#/components/schemas/FlexibleValue'
-          description: 当前值。类型与 trait 的 parameter.type 的值保持一致。
+          description: 当前值。值类型与对应 trait 的 parameter.type 保持一致。
         time:
           type: integer
           format: int64
@@ -1497,7 +1517,7 @@ components:
                 $ref: '#/components/schemas/TraitValueResult'
       example:
         type: GetTraitValueResponse
-        version: v4
+        version: v1
         msgId: "a1b2c3d4-e5f6-7890-abcd-00000000000d"
         code: 0
         message: success
@@ -1528,7 +1548,7 @@ components:
           description: 设备 ID。
         endpointId:
           type: integer
-          description: 端点 ID
+          description: 端点 ID。
         functionCode:
           type: string
           description: |
@@ -1577,7 +1597,7 @@ components:
           description: 错误码。
         message:
           type: string
-          description: 错误信息。
+          description: 错误信息
 
     CommandExecuteResponse:
       allOf:
@@ -1586,17 +1606,16 @@ components:
           properties:
             data:
               type: array
-              description: data 集合元素为执行失败的 command 数据
+              description: data 集合元素为执行失败的 command 数据。
               items:
                 $ref: '#/components/schemas/CommandExecuteResult'
       example:
         type: ExecuteCommandResponse
-        version: v4
+        version: v1
         msgId: "a1b2c3d4-e5f6-7890-abcd-000000000019"
         code: 0
         message: success
         data: []
-
 
     DeviceTypesResponse:
       allOf:
@@ -1609,7 +1628,7 @@ components:
                 $ref: '#/components/schemas/DeviceType'
       example:
         type: GetDeviceTypeInfosResponse
-        version: v4
+        version: v1
         msgId: "a1b2c3d4-e5f6-7890-abcd-000000000006"
         code: 0
         message: success
@@ -1618,28 +1637,6 @@ components:
             name: "灯"
           - deviceType: "switch"
             name: "开关"
-
-    DeviceListData:
-      type: object
-      required: [totalCount, pageNum, pageSize, data]
-      properties:
-        totalCount:
-          type: integer
-          description: 满足条件的设备总数。
-          example: 3
-        pageNum:
-          type: integer
-          description: 当前页码。
-          example: 1
-        pageSize:
-          type: integer
-          description: 当前页大小。
-          example: 200
-        data:
-          type: array
-          description: 当前页设备列表。
-          items:
-            $ref: '#/components/schemas/DeviceInfo'
 
     DevicesResponse:
       allOf:
@@ -1650,7 +1647,7 @@ components:
               $ref: '#/components/schemas/DeviceListData'
       example:
         type: GetDeviceInfoResponse
-        version: v4
+        version: v1
         msgId: "a1b2c3d4-e5f6-7890-abcd-000000000007"
         code: 0
         message: success
