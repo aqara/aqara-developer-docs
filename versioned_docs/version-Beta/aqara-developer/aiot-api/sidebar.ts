@@ -53,7 +53,7 @@ const sidebar: SidebarsConfig = {
         {
           type: "doc",
           id: "version-Beta/aqara-developer/aiot-api/get-devices",
-          label: "List Devices",
+          label: "Query Device Information List",
           className: "api-method get",
         },
         {
