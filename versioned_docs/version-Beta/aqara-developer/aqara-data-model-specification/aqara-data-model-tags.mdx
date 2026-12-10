@@ -22898,6 +22898,12 @@ The client should determine the current controllability and operation stage of t
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5290</td>
+      <td><a href="#ref_StowState">StowState</a></td>
+      <td>Stowed position state</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x80AE</td>
       <td><a href="#ref_WindowCoveringType">WindowCoveringType</a></td>
       <td>Window covering sub type</td>
@@ -22960,6 +22966,12 @@ The client should determine the current controllability and operation stage of t
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td>0x9DC9</td>
+      <td><a href="#ref_SetStowState">SetStowState</a></td>
+      <td>Set stowed state</td>
+      <td>O</td>
+    </tr>
     <tr>
       <td>0x9DC1</td>
       <td><a href="#ref_ClearLimitPoint">ClearLimitPoint</a></td>
@@ -23882,6 +23894,35 @@ This enumeration defines the valid values of the Present Value of the WindowCove
   </tbody>
 </table>
 
+##### StowStateEnum Type {#ref_StowStateEnum}
+
+This data type is derived from enum8 and is used to indicate whether the movable component has reached the product-defined stowed position.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Summary</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>NotStowed</td>
+      <td>Has not reached the product-defined stowed position</td>
+      <td>M</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Stowed</td>
+      <td>Has reached the product-defined stowed position</td>
+      <td>M</td>
+    </tr>
+  </tbody>
+</table>
+
 ##### RemoveUserDefinedEffects Command Structure Type {#ref_RemoveUserDefinedEffectsCommandStructure}
 
 Parameter structure of the RemoveUserDefinedEffects Command.
@@ -24299,6 +24340,31 @@ Parameter structure of the ExecuteWindowCoveringEffect Command.
   </tbody>
 </table>
 
+##### SetStowState Command Structure Type {#ref_SetStowStateCommandStructure}
+
+Parameter structure of the SetStowState Command.
+
+<table>
+  <thead>
+    <tr>
+      <th>Struct Member No.</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Mandatory</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>StowState</td>
+      <td><a href="#ref_StowStateEnum">StowStateEnum</a></td>
+      <td>M</td>
+      <td>Requests the movable component to enter or leave the product-defined stowed position.</td>
+    </tr>
+  </tbody>
+</table>
+
 ### Trait Definitions
 
 <table>
@@ -24518,6 +24584,11 @@ Parameter structure of the ExecuteWindowCoveringEffect Command.
     <tr>
       <td>0x4E43</td>
       <td><a href="#ref_MotorControllability">MotorControllability</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5290</td>
+      <td><a href="#ref_StowState">StowState</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -27387,6 +27458,52 @@ Reported by curtain-type devices to classify window covering devices into major 
   </tbody>
 </table>
 
+#### StowState Trait {#ref_StowState}
+
+Indicates whether the movable component has reached the product-defined stowed position.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5290</td>
+      <td>StowState</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_StowStateEnum">StowStateEnum</a></td>
+      <td></td>
+      <td></td>
+      <td>RV</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
 #### MotorDirectionReversed Trait {#ref_MotorDirectionReversed}
 
 Specifies whether the motor running direction is reversed, affecting the open/close manner of the window covering device.
@@ -27792,6 +27909,11 @@ This extended Trait is used to report the lift limit range.
   </thead>
   <tbody>
     <tr>
+      <td>0x9DC9</td>
+      <td><a href="#ref_SetStowState">SetStowState</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x9DC1</td>
       <td><a href="#ref_ClearLimitPoint">ClearLimitPoint</a></td>
       <td>O</td>
@@ -27903,6 +28025,29 @@ This extended Trait is used to report the lift limit range.
     </tr>
   </tbody>
 </table>
+
+#### SetStowState Command {#ref_SetStowState}
+
+This command should request the movable component to enter or leave the product-defined stowed position.
+
+<table>
+  <thead>
+    <tr>
+      <th>Command ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x9DC9</td>
+      <td>SetStowState</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+[SetStowState Command Structure](#ref_SetStowStateCommandStructure)
 
 #### ExecuteWindowCoveringEffect Command {#ref_ExecuteWindowCoveringEffect}
 
@@ -86350,15 +86495,6 @@ This Trait is used for access to and reporting of "screen display language" data
       <td>Spanish (Chile)</td>
     </tr>
     <tr>
-      <td>0x0006</td>
-      <td>Supported Value</td>
-      <td>list[characterString]</td>
-      <td>BCP 47 language tags</td>
-      <td></td>
-      <td>R</td>
-      <td>O</td>
-    </tr>
-    <tr>
       <td>es-CO</td>
       <td>Spanish (Colombia)</td>
     </tr>
@@ -87090,6 +87226,15 @@ This Trait is used for access to and reporting of "screen display language" data
       <td></td>
       <td></td>
       <td>RVW</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0006</td>
+      <td>Supported Value</td>
+      <td>list[characterString]</td>
+      <td>BCP 47 language tags</td>
+      <td></td>
+      <td>R</td>
       <td>O</td>
     </tr>
   </tbody>
