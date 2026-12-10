@@ -8,73 +8,102 @@ keywords: ["Aqara 文档", "Aqara Builder", "场景自动化", "Workflow", "三�
 
 本篇目标：让设备按约定方式联动，并区分模拟效果和现场真实反馈。
 
+## 进入场景编排
 
-## 进入场景编辑
+在空间方案中找到目标方案，点击 **更多操作**，进入 **场景编排**。
 
-从目标方案 **More actions → Scene Builder** 进入，检查方案名与右上角模式。场景和自动化围绕当前空间方案及设备工作。
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/enter-scene-builder.png" alt="进入场景编排" style={{ width: '85%' }} />
 
-| 内容 | 应明确什么 |
+在 **场景编排** 页面，你可以看到当前方案的场景和自动化列表。
+
+| 内容 | 描述 |
 | --- | --- |
-| 场景 Scene | 执行哪些设备动作，产生什么目标状态 |
-| 自动化 Automation | 什么触发、满足什么条件、随后执行哪些动作 |
+| 场景  | 执行哪些设备动作，产生什么目标状态，如打开玄关灯 |
+| 自动化 | 什么触发、满足什么条件、随后执行哪些动作，如玄关传感器检测到活动且环境较暗时，打开玄关灯 |
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/scene-builder-automation-and-scenes.png" alt="进入场景编排" style={{ width: '85%' }} />
 
 ## 用 Agent 创建场景与自动化
 
-### 描述需求
+1. 在 **场景编排** 页面呼出 Agent 对话框，向 Agent 描述需求，如描述房间、触发、条件、动作及限制。例如：
+  - 创建场景：“创建一个开启全屋灯的情景。”
 
-1. 打开正确方案并确认设备信息已保存。
-2. 描述房间、触发、条件、动作及限制。例如：“玄关传感器检测到活动且环境较暗时，打开玄关灯。”
-3. 按 Agent 要求补充信息，检查所用设备及能力。
-4. 生成完成后检查列表中的名称、说明与实际内容，重新打开核对是否已保存。
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/create-a-scene-by-agent.png" alt="创建场景" style={{ width: '85%' }} />
 
-### 标准场景适配
+  - 创建自动化： “创建一条自动化：当客厅有人时，开启客厅内所有灯。”
 
-现有标准场景实现包含“观影”和“回家”：根据本方案的房间、设备及能力选择动作。使用时先核对实际返回的可用预设和设备，缺少窗帘、媒体或调光能力时检查降级说明。
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/create-an-automation-by-agent.png" alt="创建自动化" style={{ width: '85%' }} />
 
-## 查看列表、Workflow 与引用
+2. Agent 会查找 [此空间方案中已有的设备](./placing-smart-devices-and-spatial-graph.mdx)，如果有匹配的设备，会自动生成场景与自动化；如果 Agent 对可用设备有疑问，会提示你补充信息。
+3. 生成完成后，可在 **自动化** 列表中查看刚生成的场景与自动化。
 
-### 查看与管理
+## 预览场景和自动化
 
-在场景 / 自动化列表查看名称、说明和设备引用。打开目标内容核对动作；删除前确认它是否仍被使用，并检查当前页面的引用提示。
+1. 在 **自动化** 列表中找到希望预览的场景或自动化，点击 **播放** 按钮。
 
-### 查看 Workflow
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/play-an-automation-or-scene.png" alt="播放场景或自动化" style={{ width: '85%' }} />
 
-打开对应自动化的 Workflow，检查触发、条件、动作和连接关系。Workflow 用于理解和核对触发、条件及动作之间的逻辑关系。
+2. 在画布上确认设备外观或状态是否已更新。
 
-### 导入与设备引用检查
+    如下图：客厅的 motion sensor（动静传感器）显示有人，客厅灯已点亮。
 
-使用当前开放的导入入口加载已有定义，核对格式、对象名称和引用设备。缺失、删除或失效的设备要先修正，再进行仿真和部署；不把外部方案的设备身份直接当作当前家庭设备。
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/check-devices-on-the-canvas.png" alt="检查设备是否已更新" style={{ width: '85%' }} />
 
-## 仿真与三维预览
+3. 展开 **设备状态**，核对对应属性是否已更新。
 
-### 运行自动化并查看状态
+    如下图：搜索 `motion`，找到客厅的 motion sensor，即可看到其 `OccupancySensing.Occupancy` 属性已为 `true`。
 
-**看状态，也看结果。**点 Play 后先观察是否进入执行，再检查设备状态及效果变化；仅看到播放按钮变化或“执行中”，还不能确认所有动作已完成。
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/check-device-status.png" alt="检查设备状态" style={{ width: '85%' }} />
+    
+## 认识底部工具栏
 
-1. 确认右上角为 **Simulation mode**。
-2. 展开 **Automations**，选择目标自动化，点 **Play**。
-3. 查看动作过程、**Device States** 及灯光、窗帘等支持的效果。
-4. 对有时间条件的规则，按当前提供的模拟时间控件测试；查看不支持动作、缺失引用与执行诊断。
+在画布的底部有一个工具栏。工具栏中包含了一些控件或模式，用于控制画布的显示和交互。
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/38-simulation-trigger.png" alt="示例自动化与仿真播放" style={{ width: '70%' }} />
+根据您使用的是 2D 视图、简模 3D 视图还是精模 3D 视图，底部工具栏的控件或模式会有所不同。
 
-*测试环境确认三条示例自动化加载、首条播放启动；执行结束后的全部状态变化尚未复核。*
+以下为 2D 视图的底部工具栏：
 
-### 简模、精模与视角
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/bottom-tool-bar.png" alt="底部工具栏" style={{ width: '85%' }} />
 
 | 控件或模式 | 用途 |
 | --- | --- |
-| 2D / 3D | 在平面与立体视图核对同一布局 |
-| Simple 3D | 用简模快速查看空间、点位和场景 |
-| Detailed 3D | 在资源可用时查看更细致的家具和材质 |
-| Top view / Overview / Free roam | 俯视、总览或进入空间漫游 |
-| 楼层、剖切与展示环境 | 检查不同楼层、遮挡与可用光照环境 |
+| 放大 | 放大画布，查看局部细节。 |
+| 缩小 | 缩小画布，查看更大范围。 |
+| 居中显示 | 将当前空间放置在画布中心。 |
+| 全屏显示 | 以全屏显示画布。 |
+| 2D / 3D | 单击切换使用平面视图（2D）或立体视图（3D），核对同一布局。 |
+| 简模 3D / 精模 3D | <ul><li>**简模 3D**：快速查看空间、点位和场景。仅在已处于 3D 时生效；当前为 2D 时单击无效。</li><li>**精模 3D**：2D 或 3D 下均可进入，查看更细致的家具和材质。</li></ul> |
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/简模.png" alt="简模空间与场景预览" style={{ width: '70%' }} />
+以下为简模 3D 视图的底部工具栏：
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/精模.png" alt="精模空间细节与视角控制" style={{ width: '70%' }} />
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/simple-3d-bottom-toolbar.png" alt="简模 3D 视图的底部工具栏" style={{ width: '85%' }} />
 
-*用户提供的产品截图。精模与各类效果依赖可用模型资源，使用时检查当前开放控件。*
+| 控件或模式 | 用途 |
+| --- | --- |
+| 放大 | 同上 | 
+| 缩小 | 同上 | 
+| 居中显示 | 同上 | 
+| 全屏显示 | 同上 | 
+| 进入漫游 | 在 3D 空间中自由移动和旋转视角，查看家具、家电和设备。 |
+| 音效开关 | 开启或关闭天气音效。 | 
+| 天气与光线 | 切换天气和光线效果。 | 
+| 地台 | 切换地台效果。 | 
+| 2D / 3D | 同上。 |
+| 简模 3D | 同上。 |
+| 精模 3D | 同上。 |
+
+以下为精模 3D 视图的底部工具栏：
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/detailed-3d-bottom-toolbar.png" alt="精模 3D 视图的底部工具栏" style={{ width: '85%' }} />
+
+| 控件或模式 | 用途 |
+| --- | --- |
+| 自由漫游/全景/俯视 | 以不同的模式进入 3D 空间。 |
+| 自然光 | 切换自然光效果。 |
+| 全屏显示 | 同上。 |
+| 音效开关 | 同上。 |
+| 天气与光线 | 同上。 |
+| 地台 | 同上。 |
 
 ## 查看真实设备状态与调试
 
@@ -84,6 +113,3 @@ keywords: ["Aqara 文档", "Aqara Builder", "场景自动化", "Workflow", "三�
 4. 在有权限的情况下控制设备或执行联动，结合实际反馈判断是否成功。
 5. 状态不更新时，依次检查 Studio 连接、设备在线、点位映射和规则引用。
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/实时灯光.png" alt="Live mode 中查看真实家庭设备与灯光状态" style={{ width: '70%' }} />
-
-*用户提供的实时状态截图；本轮未操作真实家庭设备。未关联时，测试页面曾仍显示 Simulation mode，应先检查模式再判断效果。*
