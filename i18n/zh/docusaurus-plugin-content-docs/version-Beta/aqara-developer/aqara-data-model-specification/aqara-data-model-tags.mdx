@@ -32630,6 +32630,12 @@ success（uint32）：状态码，0 表示成功，1 表示失败（或其他非
       <td>检测开窗后暂停控温时长</td>
       <td>O</td>
     </tr>
+    <tr>
+      <td>0x528B</td>
+      <td><a href="#ref_ACControlRange">ACControlRange</a></td>
+      <td>空调控制范围</td>
+      <td>O</td>
+    </tr>
   </tbody>
 </table>
 
@@ -33230,6 +33236,392 @@ success（uint32）：状态码，0 表示成功，1 表示失败（或其他非
   </tbody>
 </table>
 
+##### ACControlRangeTraitPresentValueStructure Type {#ref_ACControlRangeTraitPresentValueStructure}
+
+该结构体定义 ACControlRange Trait 的 Present Value，包含各运行模式下的完整空调控制能力范围列表。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Models</td>
+      <td>list[<a href="#ref_ACControlRangeModelStructure">ACControlRangeModelStructure</a>]</td>
+      <td>M</td>
+      <td>各运行模式下的控制范围配置列表；列表长度由设备支持的模式数量决定。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ACControlRangeModelStructure Type {#ref_ACControlRangeModelStructure}
+
+该结构体描述单个空调运行模式下的控制范围。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Mode</td>
+      <td><a href="#ref_ACControlRangeModeEnum8">ACControlRangeModeEnum8</a></td>
+      <td>M</td>
+      <td>空调模式，标识当前配置项所属的模式。</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Speeds</td>
+      <td>list[<a href="#ref_ACControlRangeSpeedEnum8">ACControlRangeSpeedEnum8</a>]</td>
+      <td>M</td>
+      <td>该模式支持的所有风速档位；空数组 <code>[]</code> 表示该模式不支持调节风速。</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Temps</td>
+      <td>list[float]</td>
+      <td>M</td>
+      <td>该模式支持的离散温度设定值列表，最小值为 16，最大值为 30，步长为 1；以数组列出实际支持的值，而非连续区间。</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Directs</td>
+      <td>list[<a href="#ref_ACControlRangeDirectEnum8">ACControlRangeDirectEnum8</a>]</td>
+      <td>M</td>
+      <td>该模式支持的摆风方向列表。</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Type</td>
+      <td><a href="#ref_ACControlRangeTypeEnum8">ACControlRangeTypeEnum8</a></td>
+      <td>M</td>
+      <td>扫风能力类型，标识该模式支持扫风（5）或固定风向（21）。</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Light</td>
+      <td>list[<a href="#ref_ACControlRangeLightEnum8">ACControlRangeLightEnum8</a>]</td>
+      <td>M</td>
+      <td>支持的灯光开关状态列表，通常为 <code>[0, 1]</code>。</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>DisL</td>
+      <td><a href="#ref_ACControlRangeDisableLightEnum8">ACControlRangeDisableLightEnum8</a></td>
+      <td>M</td>
+      <td>灯光禁用状态；为 1 时，App 界面应隐藏灯光控制开关，并忽略 <code>Light</code> 字段。</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>DisD</td>
+      <td><a href="#ref_ACControlRangeDisableSwingEnum8">ACControlRangeDisableSwingEnum8</a></td>
+      <td>M</td>
+      <td>扫风禁用状态；为 1 时，App 界面应隐藏扫风按钮，即使 <code>Type=5</code> 也不得开启扫风。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ACControlRangeModeEnum8 Type {#ref_ACControlRangeModeEnum8}
+
+该枚举定义 ACControlRange 中的空调模式。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Cool</td>
+      <td>制冷</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Heat</td>
+      <td>制热</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Auto</td>
+      <td>自动</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Fan</td>
+      <td>送风</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Dry</td>
+      <td>除湿</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Sleep</td>
+      <td>睡眠</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>FreshAir</td>
+      <td>新风</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>FloorHeat</td>
+      <td>地暖</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>HeatandFloorHeat</td>
+      <td>强热</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>FloorHeatandFreshAir</td>
+      <td>地暖新风</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>EmergencyHeat</td>
+      <td>速热</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>Precooling</td>
+      <td>预冷</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>Off</td>
+      <td>关闭</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>Manual</td>
+      <td>手动</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ACControlRangeSpeedEnum8 Type {#ref_ACControlRangeSpeedEnum8}
+
+该枚举定义 ACControlRange 中的风速档位。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Off</td>
+      <td>关闭</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>LowSpeed</td>
+      <td>低速</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>MediumSpeed</td>
+      <td>中速</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>HighSpeed</td>
+      <td>高速</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Auto</td>
+      <td>自动</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Smart</td>
+      <td>智能</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ACControlRangeDirectEnum8 Type {#ref_ACControlRangeDirectEnum8}
+
+该枚举定义 ACControlRange 中的风向档位。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Off</td>
+      <td>关闭</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>RockLeftRight</td>
+      <td>左右</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>RockUpDown</td>
+      <td>上下</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>RockRound</td>
+      <td>循环</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Swing</td>
+      <td>扫风</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>FixedDirection</td>
+      <td>固定</td>
+    </tr>
+    <tr>
+      <td>21</td>
+      <td>Fixed</td>
+      <td>固定风向</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ACControlRangeTypeEnum8 Type {#ref_ACControlRangeTypeEnum8}
+
+该枚举定义 ACControlRange 中的扫风类型。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>5</td>
+      <td>Swing</td>
+      <td>扫风</td>
+    </tr>
+    <tr>
+      <td>21</td>
+      <td>Fixed</td>
+      <td>固定风向</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ACControlRangeLightEnum8 Type {#ref_ACControlRangeLightEnum8}
+
+该枚举定义 ACControlRange 中的灯光状态。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Off</td>
+      <td>关灯光</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>On</td>
+      <td>开灯光</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ACControlRangeDisableLightEnum8 Type {#ref_ACControlRangeDisableLightEnum8}
+
+该枚举定义 ACControlRange 中的灯光禁用状态。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>False</td>
+      <td>使用灯光</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>True</td>
+      <td>禁用灯光</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ACControlRangeDisableSwingEnum8 Type {#ref_ACControlRangeDisableSwingEnum8}
+
+该枚举定义 ACControlRange 中的扫风禁用状态。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>False</td>
+      <td>支持扫风</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>True</td>
+      <td>禁用扫风</td>
+    </tr>
+  </tbody>
+</table>
+
 ##### SetHvac Command Structure Type {#ref_SetHvacCommandStructure}
 
 SetHvac Command 的参数结构体。
@@ -33559,6 +33951,11 @@ SetActivePreset Command 的参数结构体。
     <tr>
       <td>0x5190</td>
       <td><a href="#ref_OpenWindowTemperatureControlPauseDuration">OpenWindowTemperatureControlPauseDuration</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x528B</td>
+      <td><a href="#ref_ACControlRange">ACControlRange</a></td>
       <td>O</td>
     </tr>
   </tbody>
@@ -36192,6 +36589,52 @@ SetTemperature 允许用户指定和调整设备或系统的目标温度。单�
       <td></td>
       <td>30</td>
       <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### ACControlRange Trait（空调控制范围） {#ref_ACControlRange}
+
+用于约束空调控制相关的数据量范围，包括模式、风速、温控、风向和灯光等。设备根据当前匹配的红外码库上报默认的完整控制范围；用户可基于该范围进一步裁剪并下发给设备。匹配到新的红外码库后，设备重新上报更新后的控制范围。该 Trait 为结构体类型，可读、可上报。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x528B</td>
+      <td>ACControlRange</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_ACControlRangeTraitPresentValueStructure">ACControlRangeTraitPresentValueStructure</a></td>
+      <td></td>
+      <td></td>
+      <td>RV</td>
       <td>O</td>
     </tr>
   </tbody>
