@@ -1516,6 +1516,20 @@ Device Type 用于描述 Endpoint 的设备类型，一个 Device 可以由一�
     <tr>
       <td>0x0001</td>
       <td>Public（公共节点）</td>
+      <td><a href="#ref_Aqara_Spec_AmbientSensingConfiguration">AmbientSensingConfiguration</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0001</td>
+      <td>Public（公共节点）</td>
+      <td><a href="#ref_Aqara_Spec_RadarSensingUnion">RadarSensingUnion</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0001</td>
+      <td>Public（公共节点）</td>
       <td><a href="#ref_Aqara_Spec_WindowCovering">WindowCovering</a></td>
       <td>O</td>
       <td></td>
@@ -8477,7 +8491,7 @@ AIOT 模型值，例如 lumi.gateway.cn01
 
 #### FirmwareRevision Trait（固件版本） {#ref_FirmwareRevision}
 
-包含在此节点上运行的软件的当前版本号。
+包含在此节点上运行的软件的当前数值版本号，取值范围为 0 至 4294967295。字符串形式的固件版本号由 [FirmwareRevisionString](#ref_FirmwareRevisionString) 提供。
 
 <table>
   <thead>
@@ -8512,8 +8526,8 @@ AIOT 模型值，例如 lumi.gateway.cn01
     <tr>
       <td>0x0001</td>
       <td>Present Value</td>
-      <td>characterString</td>
-      <td></td>
+      <td>uint32</td>
+      <td>0..4294967295</td>
       <td>0</td>
       <td>RV</td>
       <td>O</td>
@@ -8521,7 +8535,7 @@ AIOT 模型值，例如 lumi.gateway.cn01
     <tr>
       <td>0x0002</td>
       <td>Maximum Value</td>
-      <td>characterString</td>
+      <td>uint32</td>
       <td></td>
       <td>4294967295</td>
       <td>R</td>
@@ -8530,7 +8544,7 @@ AIOT 模型值，例如 lumi.gateway.cn01
     <tr>
       <td>0x0003</td>
       <td>Minimum Value</td>
-      <td>characterString</td>
+      <td>uint32</td>
       <td></td>
       <td>0</td>
       <td>R</td>
@@ -38156,6 +38170,12 @@ WindSetting 定义了风的类型.
       <td>O</td>
     </tr>
     <tr>
+      <td>0x528F</td>
+      <td><a href="#ref_SupportedMediaTypes">SupportedMediaTypes</a></td>
+      <td>支持的媒体类型</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x5150</td>
       <td><a href="#ref_Playlists">Playlists</a></td>
       <td>播放列表</td>
@@ -38395,6 +38415,14 @@ WindSetting 定义了风的类型.
       <td>0</td>
       <td>当前媒体的收藏状态。</td>
     </tr>
+    <tr>
+      <td>6</td>
+      <td>MediaType</td>
+      <td><a href="#ref_SupportedMediaTypeEnum8">SupportedMediaTypeEnum8</a></td>
+      <td>O</td>
+      <td>-</td>
+      <td>当前媒体类型。</td>
+    </tr>
   </tbody>
 </table>
 
@@ -38422,6 +38450,47 @@ WindSetting 定义了风的类型.
       <td>0x01</td>
       <td>Favorite</td>
       <td>已喜欢或已收藏</td>
+    </tr>
+  </tbody>
+</table>
+
+##### SupportedMediaTypeEnum8 Type {#ref_SupportedMediaTypeEnum8}
+
+该枚举定义 SupportedMediaTypes Trait 中设备支持播放的媒体类型。枚举值由高 3 位和低 5 位组合：高 3 位表示媒体存储位置（来源），低 5 位表示媒体内容类型。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>OnlineMusic</td>
+      <td>在线音乐（来源：在线；内容类型：音乐）</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>OnlineVideo</td>
+      <td>在线视频（来源：在线；内容类型：视频）</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>OnlineRadio</td>
+      <td>在线电台（来源：在线；内容类型：电台）</td>
+    </tr>
+    <tr>
+      <td>32</td>
+      <td>LocalMusic</td>
+      <td>本地音乐（来源：本地；内容类型：音乐）</td>
+    </tr>
+    <tr>
+      <td>33</td>
+      <td>LocalVideo</td>
+      <td>本地视频（来源：本地；内容类型：视频）</td>
     </tr>
   </tbody>
 </table>
@@ -38875,36 +38944,10 @@ MediaPlaybackCommand Command 的参数结构体。
     </tr>
     <tr>
       <td>4</td>
-      <td>Source</td>
-      <td><a href="#ref_MediaPlaybackTrackSourceEnum8">MediaPlaybackTrackSourceEnum8</a></td>
+      <td>MediaTypeSource</td>
+      <td><a href="#ref_SupportedMediaTypeEnum8">SupportedMediaTypeEnum8</a></td>
       <td>O</td>
-      <td>歌曲来源。播放本地歌曲时必须传入 <code>LocalStorage</code>（<code>0</code>）；播放在线歌曲时传入 <code>Online</code>（<code>1</code>）。</td>
-    </tr>
-  </tbody>
-</table>
-
-##### MediaPlaybackTrackSourceEnum8 Type {#ref_MediaPlaybackTrackSourceEnum8}
-
-该枚举定义 MediaPlaybackCommand 和 PlayPlaylist Command 中歌曲来源的有效取值。
-
-<table>
-  <thead>
-    <tr>
-      <th>Value</th>
-      <th>Name</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0x00</td>
-      <td>LocalStorage</td>
-      <td>本地存储</td>
-    </tr>
-    <tr>
-      <td>0x01</td>
-      <td>Online</td>
-      <td>在线歌曲</td>
+      <td>媒体类型及来源：在线音乐 <code>0</code>、在线视频 <code>1</code>、在线电台 <code>2</code>、本地音乐 <code>32</code>、本地视频 <code>33</code>。</td>
     </tr>
   </tbody>
 </table>
@@ -39384,9 +39427,9 @@ Track 描述 QueryTracks 查询结果中的一首歌曲。
     <tr>
       <td>1</td>
       <td>Source</td>
-      <td><a href="#ref_MediaPlaybackTrackSourceEnum8">MediaPlaybackTrackSourceEnum8</a></td>
+      <td><a href="#ref_SupportedMediaTypeEnum8">SupportedMediaTypeEnum8</a></td>
       <td>M</td>
-      <td>歌曲来源：LocalStorage 表示本地存储，Online 表示在线歌曲。</td>
+      <td>媒体类型及来源；本字段仅允许取值 <code>0</code>（在线音乐）或 <code>32</code>（本地音乐）。</td>
     </tr>
     <tr>
       <td>2</td>
@@ -39825,10 +39868,10 @@ PlayPlaylist Command 的参数结构体。
     </tr>
     <tr>
       <td>1</td>
-      <td>Source</td>
-      <td><a href="#ref_MediaPlaybackTrackSourceEnum8">MediaPlaybackTrackSourceEnum8</a></td>
+      <td>MediaType</td>
+      <td><a href="#ref_SupportedMediaTypeEnum8">SupportedMediaTypeEnum8</a></td>
       <td>O</td>
-      <td>歌曲来源。播放本地歌曲时必须传入 <code>LocalStorage</code>（<code>0</code>）；播放在线歌曲时传入 <code>Online</code>（<code>1</code>）。</td>
+      <td>媒体类型及来源：在线音乐 <code>0</code>、在线视频 <code>1</code>、在线电台 <code>2</code>、本地音乐 <code>32</code>、本地视频 <code>33</code>。</td>
     </tr>
   </tbody>
 </table>
@@ -39917,6 +39960,11 @@ PlayFavorite Command 的参数结构体。
     <tr>
       <td>0x80BB</td>
       <td><a href="#ref_PlaybackDuration">PlaybackDuration</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x528F</td>
+      <td><a href="#ref_SupportedMediaTypes">SupportedMediaTypes</a></td>
       <td>O</td>
     </tr>
   </tbody>
@@ -40554,6 +40602,52 @@ PlayFavorite Command 的参数结构体。
       <td></td>
       <td>1.0</td>
       <td>R</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### SupportedMediaTypes Trait（支持的媒体类型） {#ref_SupportedMediaTypes}
+
+表示设备当前支持播放的媒体类型集合。设备可以同时支持多种媒体形态，因此使用列表承载；列表成员为 Enum8。该 Trait 可读、可上报。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x528F</td>
+      <td>SupportedMediaTypes</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>list[<a href="#ref_SupportedMediaTypeEnum8">SupportedMediaTypeEnum8</a>]</td>
+      <td></td>
+      <td></td>
+      <td>RV</td>
       <td>O</td>
     </tr>
   </tbody>

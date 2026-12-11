@@ -1516,6 +1516,20 @@ Special types: Root, Public. They correspond to the Root Endpoint and Public End
     <tr>
       <td>0x0001</td>
       <td>Public (Public Node)</td>
+      <td><a href="#ref_Aqara_Spec_AmbientSensingConfiguration">AmbientSensingConfiguration</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0001</td>
+      <td>Public (Public Node)</td>
+      <td><a href="#ref_Aqara_Spec_RadarSensingUnion">RadarSensingUnion</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0001</td>
+      <td>Public (Public Node)</td>
       <td><a href="#ref_Aqara_Spec_WindowCovering">WindowCovering</a></td>
       <td>O</td>
       <td></td>
@@ -8477,7 +8491,7 @@ This Trait is used for access to and reporting of "serial number" data.
 
 #### FirmwareRevision Trait {#ref_FirmwareRevision}
 
-Contains the current version number of the software running on this node.
+Contains the current numeric version number of the software running on this node, in the range 0 to 4294967295. The string-form firmware version number is provided by [FirmwareRevisionString](#ref_FirmwareRevisionString).
 
 <table>
   <thead>
@@ -8512,8 +8526,8 @@ Contains the current version number of the software running on this node.
     <tr>
       <td>0x0001</td>
       <td>Present Value</td>
-      <td>characterString</td>
-      <td></td>
+      <td>uint32</td>
+      <td>0..4294967295</td>
       <td>0</td>
       <td>RV</td>
       <td>O</td>
@@ -8521,7 +8535,7 @@ Contains the current version number of the software running on this node.
     <tr>
       <td>0x0002</td>
       <td>Maximum Value</td>
-      <td>characterString</td>
+      <td>uint32</td>
       <td></td>
       <td>4294967295</td>
       <td>R</td>
@@ -8530,7 +8544,7 @@ Contains the current version number of the software running on this node.
     <tr>
       <td>0x0003</td>
       <td>Minimum Value</td>
-      <td>characterString</td>
+      <td>uint32</td>
       <td></td>
       <td>0</td>
       <td>R</td>
@@ -38156,6 +38170,12 @@ Provides media playback control capabilities, including play, pause, track switc
       <td>O</td>
     </tr>
     <tr>
+      <td>0x528F</td>
+      <td><a href="#ref_SupportedMediaTypes">SupportedMediaTypes</a></td>
+      <td>Supported media types</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x5150</td>
       <td><a href="#ref_Playlists">Playlists</a></td>
       <td>Playlists</td>
@@ -38395,6 +38415,14 @@ This structure describes the metadata and favorite status of the currently playi
       <td>0</td>
       <td>Favorite status of the current media.</td>
     </tr>
+    <tr>
+      <td>6</td>
+      <td>MediaType</td>
+      <td><a href="#ref_SupportedMediaTypeEnum8">SupportedMediaTypeEnum8</a></td>
+      <td>O</td>
+      <td>-</td>
+      <td>Current media type.</td>
+    </tr>
   </tbody>
 </table>
 
@@ -38422,6 +38450,47 @@ This enumeration defines the valid values of the IsFavorite member in MediaInfor
       <td>0x01</td>
       <td>Favorite</td>
       <td>Liked or favorited</td>
+    </tr>
+  </tbody>
+</table>
+
+##### SupportedMediaTypeEnum8 Type {#ref_SupportedMediaTypeEnum8}
+
+This enumeration defines the media types that the device supports playing in the SupportedMediaTypes Trait. Each value is composed of the upper 3 bits and the lower 5 bits: the upper 3 bits indicate the media storage location (source), and the lower 5 bits indicate the media content type.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>OnlineMusic</td>
+      <td>Online music (source: online; content type: music)</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>OnlineVideo</td>
+      <td>Online video (source: online; content type: video)</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>OnlineRadio</td>
+      <td>Online radio (source: online; content type: radio)</td>
+    </tr>
+    <tr>
+      <td>32</td>
+      <td>LocalMusic</td>
+      <td>Local music (source: local; content type: music)</td>
+    </tr>
+    <tr>
+      <td>33</td>
+      <td>LocalVideo</td>
+      <td>Local video (source: local; content type: video)</td>
     </tr>
   </tbody>
 </table>
@@ -38875,36 +38944,10 @@ Parameter structure of the MediaPlaybackCommand Command.
     </tr>
     <tr>
       <td>4</td>
-      <td>Source</td>
-      <td><a href="#ref_MediaPlaybackTrackSourceEnum8">MediaPlaybackTrackSourceEnum8</a></td>
+      <td>MediaTypeSource</td>
+      <td><a href="#ref_SupportedMediaTypeEnum8">SupportedMediaTypeEnum8</a></td>
       <td>O</td>
-      <td>Song source. Must pass <code>LocalStorage</code> (<code>0</code>) when playing a local song; pass <code>Online</code> (<code>1</code>) when playing an online song.</td>
-    </tr>
-  </tbody>
-</table>
-
-##### MediaPlaybackTrackSourceEnum8 Type {#ref_MediaPlaybackTrackSourceEnum8}
-
-This enumeration defines the valid values of the song source in MediaPlaybackCommand and PlayPlaylist Command.
-
-<table>
-  <thead>
-    <tr>
-      <th>Value</th>
-      <th>Name</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0x00</td>
-      <td>LocalStorage</td>
-      <td>Local storage</td>
-    </tr>
-    <tr>
-      <td>0x01</td>
-      <td>Online</td>
-      <td>Online song</td>
+      <td>Media type and source: online music <code>0</code>, online video <code>1</code>, online radio <code>2</code>, local music <code>32</code>, local video <code>33</code>.</td>
     </tr>
   </tbody>
 </table>
@@ -39384,9 +39427,9 @@ Track describes one song in the query result of QueryTracks.
     <tr>
       <td>1</td>
       <td>Source</td>
-      <td><a href="#ref_MediaPlaybackTrackSourceEnum8">MediaPlaybackTrackSourceEnum8</a></td>
+      <td><a href="#ref_SupportedMediaTypeEnum8">SupportedMediaTypeEnum8</a></td>
       <td>M</td>
-      <td>Song source: LocalStorage means local storage, Online means online song.</td>
+      <td>Media type and source; this field only allows the value <code>0</code> (online music) or <code>32</code> (local music).</td>
     </tr>
     <tr>
       <td>2</td>
@@ -39825,10 +39868,10 @@ Parameter structure of the PlayPlaylist Command.
     </tr>
     <tr>
       <td>1</td>
-      <td>Source</td>
-      <td><a href="#ref_MediaPlaybackTrackSourceEnum8">MediaPlaybackTrackSourceEnum8</a></td>
+      <td>MediaType</td>
+      <td><a href="#ref_SupportedMediaTypeEnum8">SupportedMediaTypeEnum8</a></td>
       <td>O</td>
-      <td>Song source. Must pass <code>LocalStorage</code> (<code>0</code>) when playing a local song; pass <code>Online</code> (<code>1</code>) when playing an online song.</td>
+      <td>Media type and source: online music <code>0</code>, online video <code>1</code>, online radio <code>2</code>, local music <code>32</code>, local video <code>33</code>.</td>
     </tr>
   </tbody>
 </table>
@@ -39917,6 +39960,11 @@ Parameter structure of the PlayFavorite Command.
     <tr>
       <td>0x80BB</td>
       <td><a href="#ref_PlaybackDuration">PlaybackDuration</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x528F</td>
+      <td><a href="#ref_SupportedMediaTypes">SupportedMediaTypes</a></td>
       <td>O</td>
     </tr>
   </tbody>
@@ -40554,6 +40602,52 @@ Indicates the playback duration, in ms.
       <td></td>
       <td>1.0</td>
       <td>R</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### SupportedMediaTypes Trait (Supported Media Types) {#ref_SupportedMediaTypes}
+
+Represents the set of media types that the device currently supports playing. A device may support multiple media forms at the same time, so the value is carried as a list, and each member is an Enum8. This Trait is readable and reportable.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x528F</td>
+      <td>SupportedMediaTypes</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>list[<a href="#ref_SupportedMediaTypeEnum8">SupportedMediaTypeEnum8</a>]</td>
+      <td></td>
+      <td></td>
+      <td>RV</td>
       <td>O</td>
     </tr>
   </tbody>
