@@ -1,18 +1,18 @@
 ---
 title: "设计场景与自动化，验证三维效果"
-description: "介绍进入场景编辑、用 Agent 创建场景与自动化、查看列表与 Workflow，以及仿真预览和真实设备状态调试的方法。"
-keywords: ["Aqara 文档", "Aqara Builder", "场景自动化", "Workflow", "三维仿真", "设备状态"]
+description: "介绍如何进入场景编排，用 Agent 创建场景与自动化，在画布上预览效果，使用底部工具栏切换 2D 与 3D 视图，并查看真实设备状态进行调试。"
+keywords: ["Aqara 文档", "Aqara Builder", "场景编排", "场景与自动化", "Agent", "底部工具栏", "设备状态"]
 ---
 
 # 设计场景与自动化，验证三维效果
 
-本篇目标：让设备按约定方式联动，并区分模拟效果和现场真实反馈。
+本文介绍如何进入场景编排，用 Agent 创建场景与自动化，在画布上预览效果并核对设备状态，使用底部工具栏在 2D、简模 3D 与精模 3D 之间切换查看空间，以及将场景编排关联到 Studio、完成点位匹配后部署。
 
 ## 进入场景编排
 
 在空间方案中找到目标方案，点击 **更多操作**，进入 **场景编排**。
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/enter-scene-builder.png" alt="进入场景编排" style={{ width: '85%' }} />
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/enter-scene-builder.png" alt="进入场景编排" />
 
 在 **场景编排** 页面，你可以看到当前方案的场景和自动化列表。
 
@@ -21,18 +21,18 @@ keywords: ["Aqara 文档", "Aqara Builder", "场景自动化", "Workflow", "三�
 | 场景  | 执行哪些设备动作，产生什么目标状态，如打开玄关灯 |
 | 自动化 | 什么触发、满足什么条件、随后执行哪些动作，如玄关传感器检测到活动且环境较暗时，打开玄关灯 |
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/scene-builder-automation-and-scenes.png" alt="进入场景编排" style={{ width: '85%' }} />
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/scene-builder-automation-and-scenes.png" alt="进入场景编排" />
 
 ## 用 Agent 创建场景与自动化
 
 1. 在 **场景编排** 页面呼出 Agent 对话框，向 Agent 描述需求，如描述房间、触发、条件、动作及限制。例如：
   - 创建场景：“创建一个开启全屋灯的情景。”
 
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/create-a-scene-by-agent.png" alt="创建场景" style={{ width: '85%' }} />
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/create-a-scene-by-agent.png" alt="创建场景" />
 
   - 创建自动化： “创建一条自动化：当客厅有人时，开启客厅内所有灯。”
 
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/create-an-automation-by-agent.png" alt="创建自动化" style={{ width: '85%' }} />
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/create-an-automation-by-agent.png" alt="创建自动化" />
 
 2. Agent 会查找 [此空间方案中已有的设备](./placing-smart-devices-and-spatial-graph.mdx)，如果有匹配的设备，会自动生成场景与自动化；如果 Agent 对可用设备有疑问，会提示你补充信息。
 3. 生成完成后，可在 **自动化** 列表中查看刚生成的场景与自动化。
@@ -41,19 +41,19 @@ keywords: ["Aqara 文档", "Aqara Builder", "场景自动化", "Workflow", "三�
 
 1. 在 **自动化** 列表中找到希望预览的场景或自动化，点击 **播放** 按钮。
 
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/play-an-automation-or-scene.png" alt="播放场景或自动化" style={{ width: '85%' }} />
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/play-an-automation-or-scene.png" alt="播放场景或自动化" />
 
 2. 在画布上确认设备外观或状态是否已更新。
 
     如下图：客厅的 motion sensor（动静传感器）显示有人，客厅灯已点亮。
 
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/check-devices-on-the-canvas.png" alt="检查设备是否已更新" style={{ width: '85%' }} />
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/check-devices-on-the-canvas.png" alt="检查设备是否已更新" />
 
 3. 展开 **设备状态**，核对对应属性是否已更新。
 
     如下图：搜索 `motion`，找到客厅的 motion sensor，即可看到其 `OccupancySensing.Occupancy` 属性已为 `true`。
 
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/check-device-status.png" alt="检查设备状态" style={{ width: '85%' }} />
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/check-device-status.png" alt="检查设备状态" />
     
 ## 认识底部工具栏
 
@@ -63,7 +63,7 @@ keywords: ["Aqara 文档", "Aqara Builder", "场景自动化", "Workflow", "三�
 
 以下为 2D 视图的底部工具栏：
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/bottom-tool-bar.png" alt="底部工具栏" style={{ width: '85%' }} />
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/bottom-tool-bar.png" alt="2D 视图的底部工具栏" />
 
 | 控件或模式 | 用途 |
 | --- | --- |
@@ -76,7 +76,7 @@ keywords: ["Aqara 文档", "Aqara Builder", "场景自动化", "Workflow", "三�
 
 以下为简模 3D 视图的底部工具栏：
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/simple-3d-bottom-toolbar.png" alt="简模 3D 视图的底部工具栏" style={{ width: '85%' }} />
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/simple-3d-bottom-toolbar.png" alt="简模 3D 视图的底部工具栏" />
 
 | 控件或模式 | 用途 |
 | --- | --- |
@@ -94,7 +94,7 @@ keywords: ["Aqara 文档", "Aqara Builder", "场景自动化", "Workflow", "三�
 
 以下为精模 3D 视图的底部工具栏：
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/detailed-3d-bottom-toolbar.png" alt="精模 3D 视图的底部工具栏" style={{ width: '85%' }} />
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/detailed-3d-bottom-toolbar.png" alt="精模 3D 视图的底部工具栏" />
 
 | 控件或模式 | 用途 |
 | --- | --- |
@@ -105,11 +105,24 @@ keywords: ["Aqara 文档", "Aqara Builder", "场景自动化", "Workflow", "三�
 | 天气与光线 | 同上。 |
 | 地台 | 同上。 |
 
-## 查看真实设备状态与调试
+## 关联 Studio 与点位匹配
 
-1. 关联并核对现场 Studio，确认设备映射和访问权限。
-2. 进入 **Studio Live** 或当前实时入口，检查显示为 **Live mode**。
-3. 展开设备状态，查看变化是否与现场对应。
-4. 在有权限的情况下控制设备或执行联动，结合实际反馈判断是否成功。
-5. 状态不更新时，依次检查 Studio 连接、设备在线、点位映射和规则引用。
+1. 将场景编排与一个 Studio 关联，确认设备映射和访问权限。
 
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/link-studio.png " alt="关联 Studio" style={{ width: '85%'}} />
+
+2. 进入 **Studio Live** 或当前实时入口，检查显示为 **实时模式**。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/live-mode.png" alt="检查是否为实时模式" style={{ width: '85%'}} />
+
+3. 单击已连接的 Studio，点击 **点位匹配**。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/linked-studio-and-point-matching.png" alt="Studio 已连接并开始匹配点位" />
+
+4. 确认 Studio 内的设备与方案内的设备全部匹配成功后，单击 **去部署** 按钮。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/matched-point-and-deploy.png" alt="点位完全匹配并部署" />
+
+5. 在弹窗中选择 **合并（替换冲突）**，这样可以将您在 Aqara Builder 内创建的自动化和场景部署到 Studio 内。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/merge-conflicts.png" alt="合并冲突" style={{ width: '70%' }} />

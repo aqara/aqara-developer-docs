@@ -1,89 +1,120 @@
 ---
 title: "Designing Scenes and Automations and Validating 3D Effects"
-description: "Covers entering scene editing, creating scenes and automations with Agent, reviewing lists and workflows, and validating results through simulation and real device states."
-keywords: ["Aqara Docs", "Aqara Builder", "scenes and automations", "workflow", "3D simulation", "device states"]
+description: "Covers opening Scene Builder, creating scenes and automations with Agent, previewing results on the canvas, switching between 2D and 3D with the bottom toolbar, and checking real device states for debugging."
+keywords: ["Aqara Docs", "Aqara Builder", "Scene Builder", "scenes and automations", "Agent", "bottom toolbar", "device states"]
 ---
 
 # Designing Scenes and Automations and Validating 3D Effects
 
-Goal: Make devices respond as intended and distinguish simulation from real on-site feedback.
-
+This page covers how to open Scene Builder, create scenes and automations with Agent, preview the results on the canvas and check device states, use the bottom toolbar to switch among the 2D, Simple 3D, and Detailed 3D views, and link Scene Builder to a Studio so you can match points and deploy.
 
 ## Open Scene Builder
 
-Use **More actions → Scene Builder** for the target plan. Check its name and the mode at the top right. Scenes and automations use the current space plan and devices.
+In the space plan list, find the target plan, select **More actions**, and open **Scene Builder**.
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/enter-scene-builder.png" alt="Open Scene Builder" />
+
+On the **Scene Builder** page, you can see the scenes and automations for the current plan.
 
 | Type | Define |
 | --- | --- |
-| Scene | Device actions and intended target states |
-| Automation | Trigger, required conditions and subsequent actions |
+| Scene | Which device actions to run and which target state to reach, such as turning on the entry light |
+| Automation | What triggers it, which conditions must be met, and which actions follow, such as turning on the entry light when the entry sensor detects activity and the ambient light is low |
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/scene-builder-automation-and-scenes.png" alt="Scenes and automations in Scene Builder" />
 
 ## Create Scenes and Automations with Agent
 
-### Describe requirements
+1. On the **Scene Builder** page, open the Agent dialog and describe the requirement, including the room, trigger, conditions, actions, and constraints. For example:
+  - Create a scene: "Create a scene that turns on all the lights in the home."
 
-1. Open the correct plan and ensure device information is saved.
-2. Specify room, trigger, conditions, actions and constraints; for example, turn on the entry light when activity is detected and ambient light is low.
-3. Supply requested details and check device selection and capabilities.
-4. Inspect the generated name, description and content in the list; reopen to check persistence.
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/create-a-scene-by-agent.png" alt="Create a scene" />
 
-### Adapt standard scenes
+  - Create an automation: "Create an automation: when someone is in the living room, turn on all the lights in the living room."
 
-Existing implementation includes Cinema and Homecoming, selecting actions for this plan's rooms, devices and capabilities. Check returned presets and devices; inspect fallback behavior when curtains, media or dimming are unavailable. Production verification is still required.
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/create-an-automation-by-agent.png" alt="Create an automation" />
 
-## Lists, Workflow and References
+2. Agent looks up the [devices already in this space plan](./placing-smart-devices-and-spatial-graph.mdx). If matching devices are available, it generates the scene or automation. If Agent is unsure about the available devices, it asks you for more information.
+3. After generation, open the **Automations** list to review the scene or automation that was just created.
 
-### View and manage
+## Preview Scenes and Automations
 
-Inspect names, descriptions and referenced devices. Open a target to check actions. Before deleting, check usage and current reference warnings.
+1. In the **Automations** list, find the scene or automation you want to preview and select **Play**.
 
-### View Workflow
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/play-an-automation-or-scene.png" alt="Play a scene or automation" />
 
-Inspect triggers, conditions, actions and connections. Use Workflow to understand and check the relationships between triggers, conditions and actions.
+2. On the canvas, check whether the device appearance or state has updated.
 
-### Import and check device references
+    In the example below, the living-room motion sensor shows occupancy, and the living-room lights are on.
 
-Import supported existing definitions through the available control. Check format, object names and referenced devices. Fix missing/deleted/invalid references before simulation or deployment; external device identities are not automatically the current household's devices.
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/check-devices-on-the-canvas.png" alt="Check whether devices have updated" />
 
-## Simulation and 3D Preview
+3. Expand **Device States** and check whether the corresponding attributes have updated.
 
-### Run automations and inspect states
+    In the example below, search for `motion`, find the living-room motion sensor, and confirm that `OccupancySensing.Occupancy` is `true`.
 
-**Check outcomes as well as playback status.** Starting execution or seeing “running” does not establish that every action completed.
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/check-device-status.png" alt="Check device states" />
 
-1. Confirm **Simulation mode**.
-2. Expand **Automations**, choose an automation and select **Play**.
-3. Inspect execution, **Device States**, lighting, curtains and other supported effects.
-4. For time-dependent rules, use available simulation-time controls and inspect unsupported actions, missing references and diagnostics.
+## Bottom Toolbar
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/38-simulation-trigger.png" alt="Example automation playback in simulation" style={{ width: '70%' }} />
+A toolbar sits at the bottom of the canvas. Its controls and modes change how the canvas is displayed and how you interact with it.
 
-*The test loaded three example automations and started playback of the first. All final device-state changes have not been rechecked.*
+The controls depend on whether you are in the 2D view, the Simple 3D view, or the Detailed 3D view.
 
-### Simple models, detailed models and viewpoints
+The bottom toolbar in the 2D view:
 
-| Control | Purpose |
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/bottom-tool-bar.png" alt="Bottom toolbar for 2D view" />
+
+| Control or mode | Purpose |
 | --- | --- |
-| 2D / 3D | Inspect the same layout in plan and perspective |
-| Simple 3D | Quickly inspect space, points and scenes |
-| Detailed 3D | Inspect finer furniture and material detail when resources are available |
-| Top view / Overview / Free roam | Overhead, overall or immersive views |
-| Floors, clipping and environment | Inspect floors, occlusion and supported lighting environments |
+| Zoom in | Zoom in on the canvas to inspect detail. |
+| Zoom out | Zoom out to see a wider area. |
+| Center | Place the current space in the center of the canvas. |
+| Full screen | Show the canvas in full screen. |
+| 2D / 3D | Switch between the plan view (2D) and the perspective view (3D) to check the same layout. |
+| Simple 3D / Detailed 3D | <ul><li>**Simple 3D**: Quickly inspect the space, points, and scenes. Available only while already in 3D; selecting it from 2D has no effect.</li><li>**Detailed 3D**: Available from either 2D or 3D, for a closer look at furniture and materials.</li></ul> |
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/简模.png" alt="Simple-model space and scene preview" style={{ width: '70%' }} />
+The bottom toolbar in the Simple 3D view:
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/精模.png" alt="Detailed-model space and viewpoint controls" style={{ width: '70%' }} />
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/simple-3d-bottom-toolbar.png" alt="Bottom toolbar for Simple 3D view" />
 
-*User-provided product screenshots. Detailed models/effects depend on available resources and controls.*
+| Control or mode | Purpose |
+| --- | --- |
+| Zoom in | Same as above |
+| Zoom out | Same as above |
+| Center | Same as above |
+| Full screen | Same as above |
+| Free roam | Move and rotate the viewpoint freely in the 3D space to inspect furniture, appliances, and devices. |
+| Sound | Turn weather sound effects on or off. |
+| Weather and lighting | Switch weather and lighting effects. |
+| Base | Switch the base effect. |
+| 2D / 3D | Same as above. |
+| Simple 3D | Same as above. |
+| Detailed 3D | Same as above. |
 
-## Real Device States and Debugging
+The bottom toolbar in the Detailed 3D view:
 
-1. Link and verify the on-site Studio, mappings and access rights.
-2. Open **Studio Live** or the available live entry and confirm **Live mode**.
-3. Expand device states and compare changes with the site.
-4. With appropriate permission, control devices or run logic and check actual feedback.
-5. If states do not update, check Studio connection, device connectivity, mappings and rule references.
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/detailed-3d-bottom-toolbar.png" alt="Bottom toolbar for Detailed 3D view" />
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/实时灯光.png" alt="Live mode device and lighting states" style={{ width: '70%' }} />
+| Control or mode | Purpose |
+| --- | --- |
+| Free roam / Overview / Top view | Enter the 3D space in different modes. |
+| Natural light | Switch the natural-light effect. |
+| Full screen | Same as above. |
+| Sound | Same as above. |
+| Weather and lighting | Same as above. |
+| Base | Same as above. |
 
-*User-provided live-state screenshot; real household devices were not operated during this review. An unlinked test page still showed Simulation mode: check the mode before judging effects.*
+## Link a Studio and Match Points
+
+1. Link the scene design to a Studio, and confirm the device mapping and access permissions.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/link-studio.png" alt="Link a Studio" />
+
+2. Open **Studio Live** or the current live entry, and check that it shows **Live mode**.
+
+3. Select the connected Studio, then select **Match points**.
+
+4. After every device in Studio matches a device in the space plan, select **Deploy**.
+
+5. In the dialog, select **Merge (replace conflicts)** to deploy the automations and scenes you created in Aqara Builder to Studio.
