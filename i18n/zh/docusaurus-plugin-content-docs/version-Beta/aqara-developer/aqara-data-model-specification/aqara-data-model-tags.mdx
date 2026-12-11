@@ -43298,6 +43298,12 @@ Supported Value 参数提供设备支持的电池描述字符串列表；实现�
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5291</td>
+      <td><a href="#ref_NumberOfPeriodicCredentialsSupported">NumberOfPeriodicCredentialsSupported</a></td>
+      <td>支持的周期性凭据数量</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x5272</td>
       <td><a href="#ref_NumberOfPINPerAqaraUsersSupported">NumberOfPINPerAqaraUsersSupported</a></td>
       <td>每个Aqara用户支持的PIN数</td>
@@ -47631,6 +47637,11 @@ SetTravelCalibration Command 的参数结构体。
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5291</td>
+      <td><a href="#ref_NumberOfPeriodicCredentialsSupported">NumberOfPeriodicCredentialsSupported</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x5272</td>
       <td><a href="#ref_NumberOfPINPerAqaraUsersSupported">NumberOfPINPerAqaraUsersSupported</a></td>
       <td>O</td>
@@ -51680,6 +51691,79 @@ InstallationOrientation 使用 InstallationOrientationEnum Type 指定锁体安�
       <td>0x0007</td>
       <td>Default Value</td>
       <td>uint8</td>
+      <td></td>
+      <td>0</td>
+      <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### NumberOfPeriodicCredentialsSupported Trait（支持的周期性凭据数量） {#ref_NumberOfPeriodicCredentialsSupported}
+
+该 Trait 用于「支持的周期性凭据数量」相关数据的访问与上报。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5291</td>
+      <td>NumberOfPeriodicCredentialsSupported</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>uint16</td>
+      <td></td>
+      <td>0</td>
+      <td>RV</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0002</td>
+      <td>Maximum Value</td>
+      <td>uint16</td>
+      <td></td>
+      <td>65535</td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0003</td>
+      <td>Minimum Value</td>
+      <td>uint16</td>
+      <td></td>
+      <td>0</td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0007</td>
+      <td>Default Value</td>
+      <td>uint16</td>
       <td></td>
       <td>0</td>
       <td>RW</td>
