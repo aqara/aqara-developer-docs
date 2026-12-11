@@ -32630,6 +32630,12 @@ Provides heating/cooling control capabilities, including HVAC parameters such as
       <td>Open window temperature control pause duration</td>
       <td>O</td>
     </tr>
+    <tr>
+      <td>0x528B</td>
+      <td><a href="#ref_ACControlRange">ACControlRange</a></td>
+      <td>Air conditioner control range</td>
+      <td>O</td>
+    </tr>
   </tbody>
 </table>
 
@@ -33230,6 +33236,392 @@ This enumeration defines the valid values of the Present Value of the OpenWindow
   </tbody>
 </table>
 
+##### ACControlRangeTraitPresentValueStructure Type {#ref_ACControlRangeTraitPresentValueStructure}
+
+This structure defines the Present Value of the ACControlRange Trait, containing the complete list of air conditioner control capability ranges for each operating mode.
+
+<table>
+  <thead>
+    <tr>
+      <th>Struct Member No.</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Mandatory</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Models</td>
+      <td>list[<a href="#ref_ACControlRangeModelStructure">ACControlRangeModelStructure</a>]</td>
+      <td>M</td>
+      <td>Control range configuration list for each operating mode; the list length is determined by the number of modes supported by the device.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ACControlRangeModelStructure Type {#ref_ACControlRangeModelStructure}
+
+This structure describes the control range of a single air conditioner operating mode.
+
+<table>
+  <thead>
+    <tr>
+      <th>Struct Member No.</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Mandatory</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Mode</td>
+      <td><a href="#ref_ACControlRangeModeEnum8">ACControlRangeModeEnum8</a></td>
+      <td>M</td>
+      <td>Air conditioner mode, identifying the mode to which the current configuration item belongs.</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Speeds</td>
+      <td>list[<a href="#ref_ACControlRangeSpeedEnum8">ACControlRangeSpeedEnum8</a>]</td>
+      <td>M</td>
+      <td>All fan speed levels supported by this mode; an empty array <code>[]</code> indicates that this mode does not support fan speed adjustment.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Temps</td>
+      <td>list[float]</td>
+      <td>M</td>
+      <td>List of discrete temperature setpoints supported by this mode: minimum 16, maximum 30, step 1; the array lists the actually supported values rather than a continuous range.</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Directs</td>
+      <td>list[<a href="#ref_ACControlRangeDirectEnum8">ACControlRangeDirectEnum8</a>]</td>
+      <td>M</td>
+      <td>List of swing directions supported by this mode.</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Type</td>
+      <td><a href="#ref_ACControlRangeTypeEnum8">ACControlRangeTypeEnum8</a></td>
+      <td>M</td>
+      <td>Swing capability type, indicating whether this mode supports swing (5) or fixed direction (21).</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Light</td>
+      <td>list[<a href="#ref_ACControlRangeLightEnum8">ACControlRangeLightEnum8</a>]</td>
+      <td>M</td>
+      <td>List of supported light on/off states, usually <code>[0, 1]</code>.</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>DisL</td>
+      <td><a href="#ref_ACControlRangeDisableLightEnum8">ACControlRangeDisableLightEnum8</a></td>
+      <td>M</td>
+      <td>Light disabled state; when it is 1, the App UI should hide the light control switch and ignore the <code>Light</code> field.</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>DisD</td>
+      <td><a href="#ref_ACControlRangeDisableSwingEnum8">ACControlRangeDisableSwingEnum8</a></td>
+      <td>M</td>
+      <td>Swing disabled state; when it is 1, the App UI should hide the swing button, and swing must not be enabled even if <code>Type=5</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ACControlRangeModeEnum8 Type {#ref_ACControlRangeModeEnum8}
+
+This enumeration defines the air conditioner modes in ACControlRange.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Cool</td>
+      <td>Cooling</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Heat</td>
+      <td>Heating</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Auto</td>
+      <td>Auto</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Fan</td>
+      <td>Fan</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Dry</td>
+      <td>Dehumidify</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Sleep</td>
+      <td>Sleep</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>FreshAir</td>
+      <td>FreshAir</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>FloorHeat</td>
+      <td>Floor heating</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>HeatandFloorHeat</td>
+      <td>Strong heating</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>FloorHeatandFreshAir</td>
+      <td>Floor heating with fresh air</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>EmergencyHeat</td>
+      <td>Fast heating</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>Precooling</td>
+      <td>Precooling</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>Off</td>
+      <td>Off</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>Manual</td>
+      <td>Manual</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ACControlRangeSpeedEnum8 Type {#ref_ACControlRangeSpeedEnum8}
+
+This enumeration defines the fan speed levels in ACControlRange.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Off</td>
+      <td>Off</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>LowSpeed</td>
+      <td>Low</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>MediumSpeed</td>
+      <td>Medium</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>HighSpeed</td>
+      <td>High</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Auto</td>
+      <td>Auto</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Smart</td>
+      <td>Smart</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ACControlRangeDirectEnum8 Type {#ref_ACControlRangeDirectEnum8}
+
+This enumeration defines the wind direction levels in ACControlRange.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Off</td>
+      <td>Off</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>RockLeftRight</td>
+      <td>Left/Right</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>RockUpDown</td>
+      <td>Up/Down</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>RockRound</td>
+      <td>Circulate</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Swing</td>
+      <td>Swing</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>FixedDirection</td>
+      <td>Fixed</td>
+    </tr>
+    <tr>
+      <td>21</td>
+      <td>Fixed</td>
+      <td>Fixed direction</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ACControlRangeTypeEnum8 Type {#ref_ACControlRangeTypeEnum8}
+
+This enumeration defines the swing types in ACControlRange.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>5</td>
+      <td>Swing</td>
+      <td>Swing</td>
+    </tr>
+    <tr>
+      <td>21</td>
+      <td>Fixed</td>
+      <td>Fixed direction</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ACControlRangeLightEnum8 Type {#ref_ACControlRangeLightEnum8}
+
+This enumeration defines the light states in ACControlRange.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Off</td>
+      <td>Light off</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>On</td>
+      <td>Light on</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ACControlRangeDisableLightEnum8 Type {#ref_ACControlRangeDisableLightEnum8}
+
+This enumeration defines the light disabled states in ACControlRange.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>False</td>
+      <td>Light control enabled</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>True</td>
+      <td>Light control disabled</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ACControlRangeDisableSwingEnum8 Type {#ref_ACControlRangeDisableSwingEnum8}
+
+This enumeration defines the swing disabled states in ACControlRange.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>False</td>
+      <td>Swing supported</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>True</td>
+      <td>Swing disabled</td>
+    </tr>
+  </tbody>
+</table>
+
 ##### SetHvac Command Structure Type {#ref_SetHvacCommandStructure}
 
 Parameter structure of the SetHvac Command.
@@ -33559,6 +33951,11 @@ Parameter structure of the SetActivePreset Command.
     <tr>
       <td>0x5190</td>
       <td><a href="#ref_OpenWindowTemperatureControlPauseDuration">OpenWindowTemperatureControlPauseDuration</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x528B</td>
+      <td><a href="#ref_ACControlRange">ACControlRange</a></td>
       <td>O</td>
     </tr>
   </tbody>
@@ -36192,6 +36589,52 @@ The value range is constrained by the minimum (OpenWindowTemperatureControlPause
       <td></td>
       <td>30</td>
       <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### ACControlRange Trait {#ref_ACControlRange}
+
+Used to constrain the data ranges related to air conditioner control, including mode, fan speed, temperature control, wind direction, and light. The device reports the default complete control range based on the currently matched infrared code library; users can further trim this range and send it to the device. After a new infrared code library is matched, the device reports the updated control range again. This Trait is of structure type and can be read and reported.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x528B</td>
+      <td>ACControlRange</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_ACControlRangeTraitPresentValueStructure">ACControlRangeTraitPresentValueStructure</a></td>
+      <td></td>
+      <td></td>
+      <td>RV</td>
       <td>O</td>
     </tr>
   </tbody>
@@ -85516,6 +85959,12 @@ This Function also carries the standby, screensaver and dark screen configuratio
       <td>O</td>
     </tr>
     <tr>
+      <td>0x4EE4</td>
+      <td><a href="#ref_AutoBrightnessEnable">AutoBrightnessEnable</a></td>
+      <td>Auto brightness enable configuration</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x525E</td>
       <td><a href="#ref_IndoorEnvironmentTarget">IndoorEnvironmentTarget</a></td>
       <td>Linked device for indoor environment screensaver</td>
@@ -86274,6 +86723,11 @@ This Zigbee structure is used to identify the target device associated with the 
     <tr>
       <td>0x4EE3</td>
       <td><a href="#ref_StandbyBrightness">StandbyBrightness</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4EE4</td>
+      <td><a href="#ref_AutoBrightnessEnable">AutoBrightnessEnable</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -88416,6 +88870,44 @@ Sets the screen standby brightness.
       <td>uint8</td>
       <td>0-100 (%)</td>
       <td>10</td>
+      <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### AutoBrightnessEnable Trait (0x4EE4) {#ref_AutoBrightnessEnable}
+
+Enables or disables automatic screen brightness adjustment. `false` means disabled, `true` means enabled; disabled by default.
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>boolean</td>
+      <td></td>
+      <td>false</td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0007</td>
+      <td>Default Value</td>
+      <td>boolean</td>
+      <td></td>
+      <td>false</td>
       <td>RW</td>
       <td>O</td>
     </tr>
@@ -118971,6 +119463,18 @@ Provides a unified aggregation interface for ambient sensing joint data, used to
       <td>Sensitivity</td>
       <td>O</td>
     </tr>
+    <tr>
+      <td>0x5064</td>
+      <td><a href="#ref_DetectionDistanceSetting">DetectionDistanceSetting</a></td>
+      <td>Detection distance level setting</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5292</td>
+      <td><a href="#ref_EnableRadar">EnableRadar</a></td>
+      <td>Radar enable</td>
+      <td>O</td>
+    </tr>
   </tbody>
 </table>
 
@@ -119017,6 +119521,47 @@ This enumeration defines the valid values of the Present Value of the FirstNetIn
       <td>0x04</td>
       <td>FourthStep</td>
       <td>Entered step four</td>
+    </tr>
+  </tbody>
+</table>
+
+##### DetectionDistanceSettingEnum8 Type {#ref_DetectionDistanceSettingEnum8}
+
+This enumeration defines the valid values of the Present Value of the DetectionDistanceSetting Trait.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>Nearest</td>
+      <td>Nearest</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Near</td>
+      <td>Near</td>
+    </tr>
+    <tr>
+      <td>0x02</td>
+      <td>Medium</td>
+      <td>Medium</td>
+    </tr>
+    <tr>
+      <td>0x03</td>
+      <td>Far</td>
+      <td>Far</td>
+    </tr>
+    <tr>
+      <td>0x04</td>
+      <td>Farthest</td>
+      <td>Farthest</td>
     </tr>
   </tbody>
 </table>
@@ -119587,6 +120132,16 @@ This structure defines the Present Value field layout of the HumanExitCountDelta
       <td><a href="#ref_DoorbellSensitivity">DoorbellSensitivity</a></td>
       <td>O</td>
     </tr>
+    <tr>
+      <td>0x5064</td>
+      <td><a href="#ref_DetectionDistanceSetting">DetectionDistanceSetting</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5292</td>
+      <td><a href="#ref_EnableRadar">EnableRadar</a></td>
+      <td>O</td>
+    </tr>
   </tbody>
 </table>
 
@@ -119868,6 +120423,98 @@ Used for the guidance and related functions when a device first joins the networ
       <td></td>
       <td>0</td>
       <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### DetectionDistanceSetting Trait (0x5064) {#ref_DetectionDistanceSetting}
+
+Sets the radar detection distance level. Values are `0:Nearest`, `1:Near`, `2:Medium`, `3:Far`, `4:Farthest`.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5064</td>
+      <td>DetectionDistanceSetting</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_DetectionDistanceSettingEnum8">DetectionDistanceSettingEnum8</a></td>
+      <td></td>
+      <td></td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### EnableRadar Trait (0x5292) {#ref_EnableRadar}
+
+Enables or disables the radar function. `false` means disabled, `true` means enabled.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5292</td>
+      <td>EnableRadar</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>boolean</td>
+      <td></td>
+      <td></td>
+      <td>RVW</td>
       <td>O</td>
     </tr>
   </tbody>
