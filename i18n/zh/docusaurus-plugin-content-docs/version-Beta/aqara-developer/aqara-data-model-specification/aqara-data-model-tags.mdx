@@ -85959,6 +85959,12 @@ Zoom：目标光学变焦倍率。1.0 为最宽视野。
       <td>O</td>
     </tr>
     <tr>
+      <td>0x4EE4</td>
+      <td><a href="#ref_AutoBrightnessEnable">AutoBrightnessEnable</a></td>
+      <td>自动亮度使能配置</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x525E</td>
       <td><a href="#ref_IndoorEnvironmentTarget">IndoorEnvironmentTarget</a></td>
       <td>室内环境屏保关联设备</td>
@@ -86717,6 +86723,11 @@ TriggerWeatherUpdate Command 的参数结构体。
     <tr>
       <td>0x4EE3</td>
       <td><a href="#ref_StandbyBrightness">StandbyBrightness</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4EE4</td>
+      <td><a href="#ref_AutoBrightnessEnable">AutoBrightnessEnable</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -88859,6 +88870,44 @@ TriggerWeatherUpdate Command 的参数结构体。
       <td>uint8</td>
       <td>0-100 (%)</td>
       <td>10</td>
+      <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### AutoBrightnessEnable Trait (0x4EE4)（自动亮度使能配置） {#ref_AutoBrightnessEnable}
+
+启用或禁用屏幕自动亮度调节。`false` 表示关闭，`true` 表示开启；默认关闭。
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>boolean</td>
+      <td></td>
+      <td>false</td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0007</td>
+      <td>Default Value</td>
+      <td>boolean</td>
+      <td></td>
+      <td>false</td>
       <td>RW</td>
       <td>O</td>
     </tr>
@@ -119414,6 +119463,18 @@ image::../images/aqara_Ambient_configuration_cluster/detection_range_bitmask.svg
       <td>感应灵敏度</td>
       <td>O</td>
     </tr>
+    <tr>
+      <td>0x5064</td>
+      <td><a href="#ref_DetectionDistanceSetting">DetectionDistanceSetting</a></td>
+      <td>侦测距离档位设置</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5292</td>
+      <td><a href="#ref_EnableRadar">EnableRadar</a></td>
+      <td>雷达使能</td>
+      <td>O</td>
+    </tr>
   </tbody>
 </table>
 
@@ -119460,6 +119521,47 @@ image::../images/aqara_Ambient_configuration_cluster/detection_range_bitmask.svg
       <td>0x04</td>
       <td>FourthStep</td>
       <td>进入第四步</td>
+    </tr>
+  </tbody>
+</table>
+
+##### DetectionDistanceSettingEnum8 Type {#ref_DetectionDistanceSettingEnum8}
+
+该枚举定义 DetectionDistanceSetting Trait 的 Present Value 有效取值。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>Nearest</td>
+      <td>最近</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Near</td>
+      <td>近</td>
+    </tr>
+    <tr>
+      <td>0x02</td>
+      <td>Medium</td>
+      <td>中</td>
+    </tr>
+    <tr>
+      <td>0x03</td>
+      <td>Far</td>
+      <td>远</td>
+    </tr>
+    <tr>
+      <td>0x04</td>
+      <td>Farthest</td>
+      <td>最远</td>
     </tr>
   </tbody>
 </table>
@@ -120030,6 +120132,16 @@ image::../images/aqara_Ambient_configuration_cluster/detection_range_bitmask.svg
       <td><a href="#ref_DoorbellSensitivity">DoorbellSensitivity</a></td>
       <td>O</td>
     </tr>
+    <tr>
+      <td>0x5064</td>
+      <td><a href="#ref_DetectionDistanceSetting">DetectionDistanceSetting</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5292</td>
+      <td><a href="#ref_EnableRadar">EnableRadar</a></td>
+      <td>O</td>
+    </tr>
   </tbody>
 </table>
 
@@ -120311,6 +120423,98 @@ image::../images/aqara_Ambient_configuration_cluster/detection_range_bitmask.svg
       <td></td>
       <td>0</td>
       <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### DetectionDistanceSetting Trait（侦测距离档位设置） {#ref_DetectionDistanceSetting}
+
+设置雷达侦测距离档位。取值为 `0:Nearest`、`1:Near`、`2:Medium`、`3:Far`、`4:Farthest`。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5064</td>
+      <td>DetectionDistanceSetting</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_DetectionDistanceSettingEnum8">DetectionDistanceSettingEnum8</a></td>
+      <td></td>
+      <td></td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### EnableRadar Trait（雷达使能） {#ref_EnableRadar}
+
+启用或禁用雷达功能。`false` 表示关闭，`true` 表示开启。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5292</td>
+      <td>EnableRadar</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>boolean</td>
+      <td></td>
+      <td></td>
+      <td>RVW</td>
       <td>O</td>
     </tr>
   </tbody>
