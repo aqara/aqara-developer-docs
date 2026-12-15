@@ -390,7 +390,7 @@ Parameter ID 采用 16 位整数标识，有效范围为 `0x0001` ~ `0xFFFE`（1
     </tr>
     <tr>
       <td>0x0011</td>
-      <td>SupportedBitMask</td>
+      <td>Supported Bit Mask</td>
       <td>-</td>
       <td>RV</td>
       <td>Present Value 为 <code>bitmap8</code>、<code>bitmap16</code>、<code>bitmap32</code> 或 <code>bitmap64</code> 时可使用的支持位掩码，数据类型与 Present Value 相同。bit 为 <code>1</code> 表示设备支持对应位，bit 为 <code>0</code> 表示不支持；Present Value 中不受支持的 bit 必须为 <code>0</code>。</td>
@@ -410,9 +410,9 @@ Present Value 不设默认读写权限，按具体 Trait 参数表的 `Access` �
 
 ### Bitmap 支持位掩码
 
-当 Trait 的 Present Value 使用 Bitmap 数据类型时，可通过 `SupportedBitMask`（Parameter ID `0x0011`）声明设备实际支持的 bit 集合。`SupportedBitMask` 的 Bitmap 类型和位宽 SHALL 与 Present Value 相同，其 bit 含义 SHALL 与 Present Value 的对应 bit 完全一致。
+当 Trait 的 Present Value 使用 Bitmap 数据类型时，可通过 `Supported Bit Mask`（Parameter ID `0x0011`）声明设备实际支持的 bit 集合。`Supported Bit Mask` 的 Bitmap 类型和位宽 SHALL 与 Present Value 相同，其 bit 含义 SHALL 与 Present Value 的对应 bit 完全一致。
 
-客户端 SHALL 仅展示或设置 `SupportedBitMask` 中值为 `1` 的 bit。任意有效 Present Value 均须满足 `Present Value & SupportedBitMask = Present Value`；客户端不得写入不受支持的 bit，设备收到包含不受支持 bit 的写入值时 SHALL 拒绝该写入。未实现 `SupportedBitMask` 时，客户端应依据具体 Trait 的 Bitmap 位定义及其他设备能力信息确定支持范围。
+客户端 SHALL 仅展示或设置 `Supported Bit Mask` 中值为 `1` 的 bit。任意有效 Present Value 均须满足 `Present Value & Supported Bit Mask = Present Value`；客户端不得写入不受支持的 bit，设备收到包含不受支持 bit 的写入值时 SHALL 拒绝该写入。未实现 `Supported Bit Mask` 时，客户端应依据具体 Trait 的 Bitmap 位定义及其他设备能力信息确定支持范围。
 
 ### 自动化逻辑块中的 Is Null 处理
 
