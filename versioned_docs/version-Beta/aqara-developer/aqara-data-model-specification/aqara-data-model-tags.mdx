@@ -390,7 +390,7 @@ Parameter ID uses a 16-bit integer identifier, with a valid range of `0x0001` ~ 
     </tr>
     <tr>
       <td>0x0011</td>
-      <td>SupportedBitMask</td>
+      <td>Supported Bit Mask</td>
       <td>-</td>
       <td>RV</td>
       <td>Supported bit mask available when the Present Value is <code>bitmap8</code>, <code>bitmap16</code>, <code>bitmap32</code>, or <code>bitmap64</code>; the data type is the same as the Present Value. A bit set to <code>1</code> indicates that the device supports the corresponding bit, and a bit set to <code>0</code> indicates that it does not; bits not supported in the Present Value MUST be <code>0</code>.</td>
@@ -410,9 +410,9 @@ The range constraints in this table use `Minimum Value <= parameter value <= Max
 
 ### Bitmap Supported Bit Mask
 
-When the Present Value of a Trait uses a Bitmap data type, the set of bits actually supported by the device can be declared through `SupportedBitMask` (Parameter ID `0x0011`). The Bitmap type and bit width of `SupportedBitMask` SHALL be the same as those of the Present Value, and the meaning of each of its bits SHALL be exactly consistent with the corresponding bit of the Present Value.
+When the Present Value of a Trait uses a Bitmap data type, the set of bits actually supported by the device can be declared through `Supported Bit Mask` (Parameter ID `0x0011`). The Bitmap type and bit width of `Supported Bit Mask` SHALL be the same as those of the Present Value, and the meaning of each of its bits SHALL be exactly consistent with the corresponding bit of the Present Value.
 
-The client SHALL only display or set the bits whose value in `SupportedBitMask` is `1`. Any valid Present Value MUST satisfy `Present Value & SupportedBitMask = Present Value`; the client MUST NOT write unsupported bits, and the device SHALL reject a write value that contains unsupported bits. When `SupportedBitMask` is not implemented, the client should determine the supported range based on the Bitmap bit definitions of the specific Trait and other device capability information.
+The client SHALL only display or set the bits whose value in `Supported Bit Mask` is `1`. Any valid Present Value MUST satisfy `Present Value & Supported Bit Mask = Present Value`; the client MUST NOT write unsupported bits, and the device SHALL reject a write value that contains unsupported bits. When `Supported Bit Mask` is not implemented, the client should determine the supported range based on the Bitmap bit definitions of the specific Trait and other device capability information.
 
 ### Is Null Handling in Automation Logic Blocks
 
