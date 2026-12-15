@@ -108,6 +108,7 @@ Device: "<Device ID>"
 │         │    ├── AutoEdgeRecognition (Trait ID: 0x4F31)
 │         │    ├── AIEntryExitRegionRecognition (Trait ID: 0x4F32)
 │         │    ├── ProximityDistanceLevel (Trait ID: 0x4F5A)
+│         │    ├── ProximityDistanceRange (Trait ID: 0x5294)
 │         │    ├── InterferenceSourceRecognitionReportingTimeout (Trait ID: 0x4FA8)
 │         │    ├── AISpaceBackgroundLearningReportingTimeout (Trait ID: 0x4FA9)
 │         │    ├── AISpaceBackgroundLearningComplete (Trait ID: 0x4FAA)
@@ -387,6 +388,13 @@ Parameter ID 采用 16 位整数标识，有效范围为 `0x0001` ~ `0xFFFE`（1
       <td>RV</td>
       <td>Trait 的可选只读、可上报 Parameter，数据类型为 uint32，取值范围为 0 ～ 4294967295，用于标识累计计数器代际；当实现无法保证逻辑累计值连续且要求精确计算差值时必须提供。</td>
     </tr>
+    <tr>
+      <td>0x0011</td>
+      <td>SupportedBitMask</td>
+      <td>-</td>
+      <td>RV</td>
+      <td>Present Value 为 <code>bitmap8</code>、<code>bitmap16</code>、<code>bitmap32</code> 或 <code>bitmap64</code> 时可使用的支持位掩码，数据类型与 Present Value 相同。bit 为 <code>1</code> 表示设备支持对应位，bit 为 <code>0</code> 表示不支持；Present Value 中不受支持的 bit 必须为 <code>0</code>。</td>
+    </tr>
   </tbody>
 </table>
 
@@ -399,6 +407,12 @@ Present Value 不设默认读写权限，按具体 Trait 参数表的 `Access` �
 前端 SHALL 优先采用适用于目标设备及目标 Parameter 的明确差异信息；未提供适用差异信息时，采用本表的默认权限。Present Value 仍按具体 Trait 的实际定义确定权限，不从本表推导默认权限。上述权限信息用于前端的能力展示与交互控制，不替代设备端对实际访问权限的校验。
 
 表中的范围约束使用 `Minimum Value <= 参数值 <= Maximum Value` 表示，包含两个边界值；未显式提供边界参数时，遵循对应 Trait 声明的有效范围及数据类型边界。只有同时实现一对上下限参数时才进行两者的大小关系校验。对可写参数，写入后的值及参数组合仍须满足适用约束，不得通过写入使上下限关系失效。
+
+### Bitmap 支持位掩码
+
+当 Trait 的 Present Value 使用 Bitmap 数据类型时，可通过 `SupportedBitMask`（Parameter ID `0x0011`）声明设备实际支持的 bit 集合。`SupportedBitMask` 的 Bitmap 类型和位宽 SHALL 与 Present Value 相同，其 bit 含义 SHALL 与 Present Value 的对应 bit 完全一致。
+
+客户端 SHALL 仅展示或设置 `SupportedBitMask` 中值为 `1` 的 bit。任意有效 Present Value 均须满足 `Present Value & SupportedBitMask = Present Value`；客户端不得写入不受支持的 bit，设备收到包含不受支持 bit 的写入值时 SHALL 拒绝该写入。未实现 `SupportedBitMask` 时，客户端应依据具体 Trait 的 Bitmap 位定义及其他设备能力信息确定支持范围。
 
 ### 自动化逻辑块中的 Is Null 处理
 
@@ -1566,6 +1580,13 @@ Device Type 用于描述 Endpoint 的设备类型，一个 Device 可以由一�
       <td>0x0001</td>
       <td>Public（公共节点）</td>
       <td><a href="#ref_Aqara_Spec_IndicationLight">IndicationLight</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0001</td>
+      <td>Public（公共节点）</td>
+      <td><a href="#ref_Aqara_Spec_Lighting">Lighting</a></td>
       <td>O</td>
       <td></td>
     </tr>
@@ -22716,6 +22737,12 @@ P2P动态趣图状态开关
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5293</td>
+      <td><a href="#ref_MovementFault">MovementFault</a></td>
+      <td>运动故障</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4F33</td>
       <td><a href="#ref_ChildEndpointList">ChildEndpointList</a></td>
       <td>子节点列表</td>
@@ -23197,6 +23224,42 @@ P2P动态趣图状态开关
       <td>float</td>
       <td>M</td>
       <td>俯仰/旋转位置最大实际值，单位为 %。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### MovementFaultBitmap Type {#ref_MovementFaultBitmap}
+
+该位图基于 map8 定义 MovementFault Trait 的 Present Value。每个 bit 表示一种运动相关故障是否有效；保留位必须为 0。
+
+<table>
+  <thead>
+    <tr>
+      <th>Bit</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Obstacle</td>
+      <td>晾杆阻障停止</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Overload</td>
+      <td>晾杆晾晒超重</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>MotorFault</td>
+      <td>晾衣机电机故障</td>
+    </tr>
+    <tr>
+      <td>3-7</td>
+      <td>Reserved</td>
+      <td>保留供未来使用，必须为 0</td>
     </tr>
   </tbody>
 </table>
@@ -24445,6 +24508,11 @@ SetStowState Command 的参数结构体。
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5293</td>
+      <td><a href="#ref_MovementFault">MovementFault</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4F33</td>
       <td><a href="#ref_ChildEndpointList">ChildEndpointList</a></td>
       <td>O</td>
@@ -25135,6 +25203,52 @@ Present Value 为 `true` 时，设备应按 TravelCalibrationReminder 及 Travel
       <td>0x0001</td>
       <td>Present Value</td>
       <td>list</td>
+      <td></td>
+      <td></td>
+      <td>RV</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### MovementFault Trait（运动故障） {#ref_MovementFault}
+
+上报窗帘运动过程中的故障状态，Present Value 使用 MovementFaultBitmap 位图表示。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5293</td>
+      <td>MovementFault</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_MovementFaultBitmap">MovementFaultBitmap</a></td>
       <td></td>
       <td></td>
       <td>RV</td>
@@ -36612,6 +36726,10 @@ SetTemperature 允许用户指定和调整设备或系统的目标温度。单�
 
 用于约束空调控制相关的数据量范围，包括模式、风速、温控、风向和灯光等。设备根据当前匹配的红外码库上报默认的完整控制范围；用户可基于该范围进一步裁剪并下发给设备。匹配到新的红外码库后，设备重新上报更新后的控制范围。该 Trait 为结构体类型，可读、可上报。
 
+当设备物模型包含 `ACControlRange` 时，客户端应以其 Present Value 作为空调控制界面的完整能力元信息，可不再获取以下参数：`HeaterCoolerMode/Supported Value`，`CoolingTemperature`、`HeatingTemperature` 和 `SetTemperature` 的 `Minimum Value`、`Maximum Value`、`Step Value`，以及 `FanMode/Supported Value` 和 `RockSetting/Supported Value`。其中，`Models[].Mode` 表示支持的运行模式，`Models[].Temps` 表示各模式下支持的离散设定温度，`Models[].Speeds` 表示支持的风速档位，`Models[].Directs` 和 `Models[].Type` 表示风向及扫风能力，`Models[].Light` 和 `Models[].DisL` 表示灯光控制能力。客户端应据此确定控件是否展示及其可选值。
+
+当设备物模型不包含 `ACControlRange` 时，客户端应正常获取上述 Trait 的范围或 `Supported Value` 等元信息，以便正确生成控制界面。无论是否包含 `ACControlRange`，各 Trait 的 Present Value 等运行状态仍应按需正常读取；本规则仅用于避免重复获取能力元信息，不改变相关 Trait 参数的 Conformance 或设备端实现要求。
+
 <table>
   <thead>
     <tr>
@@ -43839,6 +43957,18 @@ Supported Value 参数提供设备支持的电池描述字符串列表；实现�
       <td>O</td>
     </tr>
     <tr>
+      <td>0x8138</td>
+      <td><a href="#ref_EnableDNDMode">EnableDNDMode</a></td>
+      <td>勿扰模式使能</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x8139</td>
+      <td><a href="#ref_DNDTimePeriod">DNDTimePeriod</a></td>
+      <td>勿扰时间段</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x8130</td>
       <td><a href="#ref_AlarmMask">AlarmMask</a></td>
       <td>报警掩码</td>
@@ -48161,6 +48291,16 @@ SetTravelCalibration Command 的参数结构体。
     <tr>
       <td>0x8133</td>
       <td><a href="#ref_ActuatorEnabled">ActuatorEnabled</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x8138</td>
+      <td><a href="#ref_EnableDNDMode">EnableDNDMode</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x8139</td>
+      <td><a href="#ref_DNDTimePeriod">DNDTimePeriod</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -74318,6 +74458,8 @@ WakeupDevice Command 的参数结构体。Server 下发该 Command，用于将�
 </table>
 
 #### DeviceControlFlagsBitmap32 Type {#ref_DeviceControlFlagsBitmap32}
+
+Subtype：bitmap32。
 
 该位图定义 DeviceControlFlags Trait 的 Present Value 各 bit 位有效含义。
 
@@ -115501,6 +115643,12 @@ ResetPresence 命令用于重置设备或空间的当前存在检测状态。
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5294</td>
+      <td><a href="#ref_ProximityDistanceRange">ProximityDistanceRange</a></td>
+      <td>支持的接近感应距离</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4F32</td>
       <td><a href="#ref_AIEntryExitRegionRecognition">AIEntryExitRegionRecognition</a></td>
       <td>AI进出口区域识别</td>
@@ -115947,16 +116095,6 @@ ResetPresence 命令用于重置设备或空间的当前存在检测状态。
       <td>Near</td>
       <td>近</td>
     </tr>
-    <tr>
-      <td>0x03</td>
-      <td>Farther</td>
-      <td>较远</td>
-    </tr>
-    <tr>
-      <td>0x04</td>
-      <td>Nearer</td>
-      <td>较近</td>
-    </tr>
   </tbody>
 </table>
 
@@ -116374,6 +116512,11 @@ SubscribeAutoEdgeRecognitionData Command 的参数结构体。
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5294</td>
+      <td><a href="#ref_ProximityDistanceRange">ProximityDistanceRange</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4F32</td>
       <td><a href="#ref_AIEntryExitRegionRecognition">AIEntryExitRegionRecognition</a></td>
       <td>O</td>
@@ -116677,6 +116820,8 @@ SubscribeAutoEdgeRecognitionData Command 的参数结构体。
 
 该 Trait 用于设置当前接近感应距离等级，并声明设备支持的最大接近感应等级范围。
 
+本 Trait 仅适用于 2026 年 12 月 15 日之前发布的设备；此后新增设备的接近感应距离应使用 [ProximityDistanceRange](#ref_ProximityDistanceRange) Trait。
+
 <table>
   <thead>
     <tr>
@@ -116732,6 +116877,70 @@ SubscribeAutoEdgeRecognitionData Command 的参数结构体。
       <td></td>
       <td>0</td>
       <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### ProximityDistanceRange Trait（支持的接近感应距离） {#ref_ProximityDistanceRange}
+
+该 Trait 是后续接近感应距离的最新定义，适用于 2026 年 12 月 15 日及之后新增的设备；此前发布的设备继续使用 [ProximityDistanceLevel](#ref_ProximityDistanceLevel) Trait。该 Trait 表示设备支持的接近感应距离范围及当前档位：最小值固定为 0，由网关代为上报；最大值根据设备端上报的 ProximityDistanceLevel Supported Value 中的最高支持档位确定。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5294</td>
+      <td>ProximityDistanceRange</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>uint8</td>
+      <td></td>
+      <td>0</td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0002</td>
+      <td>Maximum Value</td>
+      <td>uint8</td>
+      <td></td>
+      <td></td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0003</td>
+      <td>Minimum Value</td>
+      <td>uint8</td>
+      <td></td>
+      <td>0</td>
+      <td>R</td>
       <td>O</td>
     </tr>
   </tbody>
