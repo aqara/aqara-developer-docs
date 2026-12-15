@@ -108,6 +108,7 @@ Device: "<Device ID>"
 │         │    ├── AutoEdgeRecognition (Trait ID: 0x4F31)
 │         │    ├── AIEntryExitRegionRecognition (Trait ID: 0x4F32)
 │         │    ├── ProximityDistanceLevel (Trait ID: 0x4F5A)
+│         │    ├── ProximityDistanceRange (Trait ID: 0x5294)
 │         │    ├── InterferenceSourceRecognitionReportingTimeout (Trait ID: 0x4FA8)
 │         │    ├── AISpaceBackgroundLearningReportingTimeout (Trait ID: 0x4FA9)
 │         │    ├── AISpaceBackgroundLearningComplete (Trait ID: 0x4FAA)
@@ -387,6 +388,13 @@ Parameter ID uses a 16-bit integer identifier, with a valid range of `0x0001` ~ 
       <td>RV</td>
       <td>Optional read-only, reportable Parameter of the Trait; the data type is uint32, ranging from `0` to `4294967295`, used to identify the generation of a cumulative counter. MUST be provided when the implementation cannot guarantee continuous logical cumulative values and requires accurate difference calculation.</td>
     </tr>
+    <tr>
+      <td>0x0011</td>
+      <td>SupportedBitMask</td>
+      <td>-</td>
+      <td>RV</td>
+      <td>Supported bit mask available when the Present Value is <code>bitmap8</code>, <code>bitmap16</code>, <code>bitmap32</code>, or <code>bitmap64</code>; the data type is the same as the Present Value. A bit set to <code>1</code> indicates that the device supports the corresponding bit, and a bit set to <code>0</code> indicates that it does not; bits not supported in the Present Value MUST be <code>0</code>.</td>
+    </tr>
   </tbody>
 </table>
 
@@ -399,6 +407,12 @@ Frontends determine the read, write, and reporting capabilities of Parameters ba
 Frontends SHALL prefer explicit difference information applicable to the target device and the target Parameter; when no applicable difference information is provided, the default access in this table applies. `Present Value` access is still determined by the actual definition of the specific Trait and is not derived from the default access in this table. The above access information is used for frontend capability display and interaction control, and does not replace the device-side validation of actual access permissions.
 
 The range constraints in this table use `Minimum Value <= parameter value <= Maximum Value`, including both boundary values. When boundary parameters are not explicitly provided, the valid range and data type boundaries declared by the corresponding Trait apply. The magnitude relationship between a pair of upper and lower limit parameters is validated only when both are implemented together. For writable Parameters, the written value and parameter combinations MUST still satisfy the applicable constraints, and MUST NOT invalidate the upper/lower limit relationship by writing.
+
+### Bitmap Supported Bit Mask
+
+When the Present Value of a Trait uses a Bitmap data type, the set of bits actually supported by the device can be declared through `SupportedBitMask` (Parameter ID `0x0011`). The Bitmap type and bit width of `SupportedBitMask` SHALL be the same as those of the Present Value, and the meaning of each of its bits SHALL be exactly consistent with the corresponding bit of the Present Value.
+
+The client SHALL only display or set the bits whose value in `SupportedBitMask` is `1`. Any valid Present Value MUST satisfy `Present Value & SupportedBitMask = Present Value`; the client MUST NOT write unsupported bits, and the device SHALL reject a write value that contains unsupported bits. When `SupportedBitMask` is not implemented, the client should determine the supported range based on the Bitmap bit definitions of the specific Trait and other device capability information.
 
 ### Is Null Handling in Automation Logic Blocks
 
@@ -1566,6 +1580,13 @@ Special types: Root, Public. They correspond to the Root Endpoint and Public End
       <td>0x0001</td>
       <td>Public (Public Node)</td>
       <td><a href="#ref_Aqara_Spec_IndicationLight">IndicationLight</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0001</td>
+      <td>Public (Public Node)</td>
+      <td><a href="#ref_Aqara_Spec_Lighting">Lighting</a></td>
       <td>O</td>
       <td></td>
     </tr>
@@ -22716,6 +22737,12 @@ The client should determine the current controllability and operation stage of t
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5293</td>
+      <td><a href="#ref_MovementFault">MovementFault</a></td>
+      <td>Movement fault</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4F33</td>
       <td><a href="#ref_ChildEndpointList">ChildEndpointList</a></td>
       <td>Child endpoint list</td>
@@ -23197,6 +23224,42 @@ This structure defines the Present Value field layout of the TiltLimitRange Trai
       <td>float</td>
       <td>M</td>
       <td>Maximum actual value of the tilt/rotation position, in %.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### MovementFaultBitmap Type {#ref_MovementFaultBitmap}
+
+This bitmap is defined based on map8 and represents the Present Value of the MovementFault Trait. Each bit indicates whether a movement-related fault is active; reserved bits must be 0.
+
+<table>
+  <thead>
+    <tr>
+      <th>Bit</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Obstacle</td>
+      <td>Drying rack bar stops due to obstruction</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Overload</td>
+      <td>Drying rack bar overload</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>MotorFault</td>
+      <td>Clothes drying rack motor fault</td>
+    </tr>
+    <tr>
+      <td>3-7</td>
+      <td>Reserved</td>
+      <td>Reserved for future use; must be 0</td>
     </tr>
   </tbody>
 </table>
@@ -24445,6 +24508,11 @@ Parameter structure of the SetStowState Command.
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5293</td>
+      <td><a href="#ref_MovementFault">MovementFault</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4F33</td>
       <td><a href="#ref_ChildEndpointList">ChildEndpointList</a></td>
       <td>O</td>
@@ -25135,6 +25203,52 @@ The client can use this to determine whether the device is in a restricted runni
       <td>0x0001</td>
       <td>Present Value</td>
       <td>list</td>
+      <td></td>
+      <td></td>
+      <td>RV</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### MovementFault Trait {#ref_MovementFault}
+
+Reports the fault status during curtain movement. The Present Value is represented by the MovementFaultBitmap bitmap.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5293</td>
+      <td>MovementFault</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_MovementFaultBitmap">MovementFaultBitmap</a></td>
       <td></td>
       <td></td>
       <td>RV</td>
@@ -36612,6 +36726,10 @@ The value range is constrained by the minimum (OpenWindowTemperatureControlPause
 
 Used to constrain the data ranges related to air conditioner control, including mode, fan speed, temperature control, wind direction, and light. The device reports the default complete control range based on the currently matched infrared code library; users can further trim this range and send it to the device. After a new infrared code library is matched, the device reports the updated control range again. This Trait is of structure type and can be read and reported.
 
+When the device data model contains `ACControlRange`, the client should use its Present Value as the complete capability metadata of the air conditioner control UI, and may no longer retrieve the following parameters: `HeaterCoolerMode/Supported Value`, the `Minimum Value`, `Maximum Value`, and `Step Value` of `CoolingTemperature`, `HeatingTemperature`, and `SetTemperature`, as well as `FanMode/Supported Value` and `RockSetting/Supported Value`. Among them, `Models[].Mode` indicates the supported operation modes, `Models[].Temps` indicates the discrete set temperatures supported in each mode, `Models[].Speeds` indicates the supported fan speed levels, `Models[].Directs` and `Models[].Type` indicate the wind direction and swing capabilities, and `Models[].Light` and `Models[].DisL` indicate the light control capabilities. The client should determine whether a control is displayed and which values are selectable accordingly.
+
+When the device data model does not contain `ACControlRange`, the client should retrieve the ranges or metadata such as `Supported Value` of the above Traits as usual, so that the control UI can be generated correctly. Regardless of whether `ACControlRange` is included, runtime states such as the Present Value of each Trait should still be read as needed; this rule only avoids redundant retrieval of capability metadata, and does not change the Conformance of related Trait parameters or the device-side implementation requirements.
+
 <table>
   <thead>
     <tr>
@@ -43839,6 +43957,18 @@ Provides core smart door lock capabilities, including lock state, user/credentia
       <td>O</td>
     </tr>
     <tr>
+      <td>0x8138</td>
+      <td><a href="#ref_EnableDNDMode">EnableDNDMode</a></td>
+      <td>Do Not Disturb mode enable</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x8139</td>
+      <td><a href="#ref_DNDTimePeriod">DNDTimePeriod</a></td>
+      <td>Do Not Disturb time period</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x8130</td>
       <td><a href="#ref_AlarmMask">AlarmMask</a></td>
       <td>Alarm mask</td>
@@ -48161,6 +48291,16 @@ Parameter structure of the SetTravelCalibration Command.
     <tr>
       <td>0x8133</td>
       <td><a href="#ref_ActuatorEnabled">ActuatorEnabled</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x8138</td>
+      <td><a href="#ref_EnableDNDMode">EnableDNDMode</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x8139</td>
+      <td><a href="#ref_DNDTimePeriod">DNDTimePeriod</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -74318,6 +74458,8 @@ This enumeration defines the valid values of the InstallationOrientation member 
 </table>
 
 #### DeviceControlFlagsBitmap32 Type {#ref_DeviceControlFlagsBitmap32}
+
+Subtype: bitmap32.
 
 This bitmap defines the valid meaning of each bit of the Present Value of the DeviceControlFlags Trait.
 
@@ -115501,6 +115643,12 @@ Provides Aqara ambient sensing configuration capabilities, covering zone managem
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5294</td>
+      <td><a href="#ref_ProximityDistanceRange">ProximityDistanceRange</a></td>
+      <td>Supported proximity sensing distance</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4F32</td>
       <td><a href="#ref_AIEntryExitRegionRecognition">AIEntryExitRegionRecognition</a></td>
       <td>AI entry/exit region recognition</td>
@@ -115947,16 +116095,6 @@ This enumeration defines the valid values of the Present Value of the ProximityD
       <td>Near</td>
       <td>Near</td>
     </tr>
-    <tr>
-      <td>0x03</td>
-      <td>Farther</td>
-      <td>Farther</td>
-    </tr>
-    <tr>
-      <td>0x04</td>
-      <td>Nearer</td>
-      <td>Nearer</td>
-    </tr>
   </tbody>
 </table>
 
@@ -116374,6 +116512,11 @@ The parameter structure of the SubscribeAutoEdgeRecognitionData Command.
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5294</td>
+      <td><a href="#ref_ProximityDistanceRange">ProximityDistanceRange</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4F32</td>
       <td><a href="#ref_AIEntryExitRegionRecognition">AIEntryExitRegionRecognition</a></td>
       <td>O</td>
@@ -116677,6 +116820,8 @@ This Trait is used to configure and read detection zone information, including t
 
 This Trait is used to set the current proximity sensing distance level and declare the maximum proximity sensing level range supported by the device.
 
+This Trait applies only to devices released before December 15, 2026; devices added after that date should use the [ProximityDistanceRange](#ref_ProximityDistanceRange) Trait for proximity sensing distance.
+
 <table>
   <thead>
     <tr>
@@ -116732,6 +116877,70 @@ This Trait is used to set the current proximity sensing distance level and decla
       <td></td>
       <td>0</td>
       <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### ProximityDistanceRange Trait {#ref_ProximityDistanceRange}
+
+This Trait is the latest definition of proximity sensing distance and applies to devices added on or after December 15, 2026; devices released earlier continue to use the [ProximityDistanceLevel](#ref_ProximityDistanceLevel) Trait. This Trait describes the range of proximity sensing distance supported by the device and the current level: the minimum value is fixed at 0 and is reported by the gateway on behalf of the device, and the maximum value is determined by the highest supported level in the ProximityDistanceLevel Supported Value reported by the device.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5294</td>
+      <td>ProximityDistanceRange</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>uint8</td>
+      <td></td>
+      <td>0</td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0002</td>
+      <td>Maximum Value</td>
+      <td>uint8</td>
+      <td></td>
+      <td></td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0003</td>
+      <td>Minimum Value</td>
+      <td>uint8</td>
+      <td></td>
+      <td>0</td>
+      <td>R</td>
       <td>O</td>
     </tr>
   </tbody>
