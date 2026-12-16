@@ -204,7 +204,7 @@ Client 与 Server 之间至少需要以下连接：
 
 - **TXD / RXD**：串口数据线，Client TXD 接 Server RXD，Client RXD 接 Server TXD，交叉连接。
 - **唤醒引脚（Wake Pin）**：用于低功耗设备的双向唤醒信号（Wake Signaling 使用该引脚，参见 [Wake Signaling（唤醒信令）](#wake-signaling唤醒信令)）。Client 和 Server 各自提供一个唤醒引脚，分别用于被对方唤醒。
-- **BootLoader 进入引脚（BootLoader Entry GPIO）**：若设备声明支持 BootLoader OTA，SHALL 提供由 Client 控制的硬件进入路径，使 Server 可通过 GPIO、复位脚或 Boot 选择脚进入 BootLoader。
+* **BootLoader 进入引脚（BootLoader Entry GPIO）**：若 `OtaUpgradeMethod = BootLoaderOta`，SHALL 提供由 Client 控制的硬件进入路径，使 Server 可通过 GPIO、复位脚或 Boot 选择脚进入 BootLoader。`BootLoaderOtaByCommand` 不要求提供该硬件进入路径。
 - **电源（VCC / GND）**：Client 和 Server 均采用 DC 3.3 V 供电，共地。
 
 :::tip
@@ -1290,6 +1290,12 @@ Profile 发现完成后，Server **MAY** 通过 QUERY 拉取自身需要的 Clie
 
 Server 数据同步完成后，Client 与 Server 进入正常工作；后续 UART 通信是否执行 Wake Signaling 仍由阶段 1 确定的 `LowPowerFeature` 约束。
 
+#### BLE OTA 后的重连检查
+
+BLE OTA 后若产品需要重新连接 BLE 检查版本，Server（sub MCU）**SHALL** 负责判断、保存并处理该需求，Client（模组）**SHALL NOT** 因升级后重启而自动恢复 BLE 配网广播。Server **SHALL** 在链路建立完成、收到 `ProfileDiscoveryComplete` 并返回 `ACKNOWLEDGE(Status=0x00)` 后，按需 QUERY `PairingStatus`，并通过 [EnterPairingMode](#enterpairingmode-命令) 请求开启窗口。
+
+Matter Client 已有 Matter Fabric 时 **SHALL** 拒绝该请求并返回 `CommandRejected (0x13)`；Thread 暂时离线不改变此规则。Server **SHOULD NOT** 在已配网状态未改变时持续重试。窗口关闭沿用现有超时机制或 [EnterPairingMode](#enterpairingmode-命令)。本流程不定义新的 BLE OTA 完成通知，Server 如何识别复查版本需求由其产品逻辑负责。
+
 ### 完整启动时序图
 
 ![初始化启动流程](https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/zh/initialization_sequence.svg)
@@ -1485,9 +1491,10 @@ Foundation Profile 是所有设备类型必须实现的基础功能域，包含�
 
 | 值 | 名称 | 说明 |
 |:---:|:---|:---|
-| 0x00 | NotSupported | Server 不支持 OTA。 |
-| 0x01 | IapOta | Server 支持 IAP OTA。 |
-| 0x02 | BootLoaderOta | Server 支持 BootLoader OTA。 |
+| 0x00  | NotSupported           | Server 不支持 OTA。 |
+| 0x01  | IapOta                 | Server 支持 IAP OTA。 |
+| 0x02  | BootLoaderOta          | Server 支持基于硬件 IO 的 BootLoader OTA。 |
+| 0x03  | BootLoaderOtaByCommand | Server 支持基于命令的 BootLoader OTA。 |
 
 #### HardwareFaultMap32 类型
 
@@ -1614,16 +1621,17 @@ Server 需要识别 Client 无线协议时，SHALL 通过 QUERY 拉取该属性�
 
 | ID     | 名称                   | 类型                                                         | 约束              | 默认值   | 访问权限 | 必选性 | 简述                   |
 |:-------|:-----------------------|:-------------------------------------------------------------|:------------------|:---------|:---------|:-------|:-----------------------|
-| 0x1000 | VendorID               | uint16                                                       | 1 ~ 0xFFFF        | 0x0000   | R        | M      | 厂商 ID                |
-| 0x1001 | ProductID              | uint16                                                       | 1 ~ 0xFFFF        | 0x0000   | R        | M      | 产品 ID                |
-| 0x1002 | ServerHardwareVersion  | uint16                                                       | 1 ~ 0xFFFF        | 0x0001   | R        | M      | Server 硬件版本        |
-| 0x1003 | ServerSoftwareVersion  | uint16                                                       | 1 ~ 0xFFFF        | 0x0001   | R/RP     | M      | Server 固件版本        |
-| 0x1004 | OtaUpgradeMethod       | [OtaUpgradeMethodEnum8](#otaupgrademethodenum8-类型)         | 见枚举            | 0x00     | R        | M      | OTA 升级方式           |
-| 0x1005 | OtaStatus              | [OtaStatusEnum8](#otastatusenum8-类型)                       | 见枚举            | 0x00     | RP       | O      | OTA 状态               |
-| 0x1006 | HardwareFault          | [HardwareFaultMap32](#hardwarefaultmap32-类型)               | 见 map            | —        | R/RP     | O      | 硬件故障位图           |
-| 0x1007 | ProductProfileID       | uint16                                                       | 非保留 Profile ID | —        | R        | M      | 产品 Profile           |
-| 0x1008 | ServerUartBufferSize   | uint16                                                       | >= 1024 字节      | 1024     | R        | M      | Server UART 缓冲区大小 |
-| 0xFFFB | ServerAttributeList    | list[uint16]                                                 | 无额外约束        | —        | R        | M      | Server 属性列表        |
+| 0x1000 | VendorID              | uint16                        | 1 ~ 0xFFFF        | 0x0000 | R        | M      | 厂商 ID |
+| 0x1001 | ProductID             | uint16                        | 1 ~ 0xFFFF        | 0x0000 | R        | M      | 产品 ID |
+| 0x1002 | ServerHardwareVersion | uint16                        | 1 ~ 0xFFFF        | 0x0001 | R        | M      | Server 硬件版本 |
+| 0x1003 | ServerSoftwareVersion | uint16                        | 1 ~ 0xFFFF        | 0x0001 | R/RP     | M      | Server 固件版本 |
+| 0x1004 | OtaUpgradeMethod      | [OtaUpgradeMethodEnum8](#otaupgrademethodenum8-类型) | 见枚举            | 0x00   | R        | M      | OTA 升级方式 |
+| 0x1005 | OtaStatus             | [OtaStatusEnum8](#otastatusenum8-类型)         | 见枚举            | 0x00   | RP       | O      | OTA 状态 |
+| 0x1006 | HardwareFault         | [HardwareFaultMap32](#hardwarefaultmap32-类型)     | 见 map            | —      | R/RP     | O      | 硬件故障位图 |
+| 0x1007 | ProductProfileID      | uint16                        | 非保留 Profile ID | —      | R        | M      | 产品 Profile |
+| 0x1008 | ServerUartBufferSize  | uint16                        | >= 1024 字节      | 1024   | R        | M      | Server UART 缓冲区大小 |
+| 0x1009 | BootLoaderEntryDelay  | uint16                        | 见描述            | 0xFFFF | R/RP     | O      | 进入 BootLoader 的剩余等待时间 |
+| 0xFFFB | ServerAttributeList   | list[uint16]                  | 无额外约束        | —      | R        | M      | Server 属性列表 |
 
 #### VendorID 属性
 
@@ -1669,6 +1677,16 @@ Client SHALL 在 Profile Discovery 期间 READ 该属性。该属性仅用于能
 
 该属性类型为 `uint16`，默认值为 `1024`。Server UART 接收缓冲区和发送缓冲区 SHALL 均不小于该值；若接收和发送缓冲区大小不同，该属性 SHALL 使用较小值作为可用单帧长度能力。链路建立时，Server SHALL 在 `LinkEstablishmentResponse` 中携带与该属性一致的 `ServerUartBufferSize` 参数。该属性为链路能力常量，不存在运行期变化上报场景，Server SHALL NOT REPORT。
 
+#### BootLoaderEntryDelay 属性
+
+`BootLoaderEntryDelay` 由 Server 维护，表示进入 BootLoader 的剩余等待时间，单位毫秒。
+
+* `0xFFFF`：无效值，表示未启动或已取消。
+* `1 ~ 0xFFFE`：进入 BootLoader 的剩余等待时间。
+* `0`：倒计时结束，Server 即将进入 BootLoader。
+
+Server 收到启动命令后，以 `DelayMs` 为等待时间开始计时。读取本属性不影响计时。取消或退出 OTA 状态后，Server SHALL 将该属性恢复为 `0xFFFF`。
+
 #### OtaStatus 属性
 
 `OtaStatus` 由 Server 维护。OTA 状态变化时，Server SHOULD REPORT 该属性。
@@ -1689,26 +1707,26 @@ Client SHALL 在 Profile Discovery 期间 READ 该属性。该属性仅用于能
 
 | ID     | 名称                      | 方向            | 应答                  | 必选性      | 简述 |
 |:------:|:------------------------|:---------------|:---------------------|:----------:|:-----------------------------|
-| 0x0001 | ProfileDiscoveryComplete    | Client → Server | ACKNOWLEDGE           | M           | 通知 Server Profile Discovery 已完成。 |
-| 0x0002 | NetworkResetNotify       | Client → Server | ACKNOWLEDGE           | M           | Client 通知 Server 无线侧收到重置网络请求。 |
-| 0x0003 | FactoryResetNotify       | Client → Server | ACKNOWLEDGE           | M           | Client 通知 Server 无线侧收到恢复出厂请求。 |
-| 0x0004 | NetworkResetRequest      | Server → Client | ACKNOWLEDGE           | M           | Server 请求 Client 重置网络。 |
-| 0x0005 | FactoryResetRequest      | Server → Client | ACKNOWLEDGE           | M           | Server 请求 Client 恢复出厂。 |
-| 0x0006 | EnterPairingMode         | Server → Client | ACKNOWLEDGE           | M           | Server 请求 Client 进入配网模式。 |
-| 0x0007 | ExitPairingMode          | Server → Client | ACKNOWLEDGE           | M           | Server 请求 Client 退出配网模式。 |
-| 0x0008 | Identify                 | Client → Server | ACKNOWLEDGE           | M           | 物理识别提示。 |
-| 0x0009 | ConnectionControlRequest | Server → Client | ACKNOWLEDGE           | O           | Server 请求 Client 打开或关闭无线连接。
-| 0x000A | ProfileDiscoveryRequest        | Server → Client | ACKNOWLEDGE           | M           | Server 请求 Client 重新执行 Profile Discovery。 |
-| 0x000B | LinkEstablishmentRequest    | Client → Server | LinkEstablishmentResponse | M       | Client 发起链路建立，携带 Client UART 缓冲区大小。 |
-| 0x000C | LinkEstablishmentResponse   | Server → Client | N                     | M           | Server 返回低功耗特性与 Server UART 缓冲区大小。 |
-| 0x0020 | OtaPrepare               | Client → Server | ACKNOWLEDGE           | O           | 声明固件镜像已准备好。 |
-| 0x0021 | OtaCancel                | Client → Server | ACKNOWLEDGE           | O           | 取消升级。 |
-| 0x0022 | OtaChunkRequest          | Server → Client | OtaChunkData           | O           | 请求固件分片。 |
-| 0x0023 | OtaChunkData             | Client → Server | N                      | O           | 返回固件分片。 |
-| 0x0024 | OtaApplyRequest          | Server → Client | OtaApplyResponse       | O           | 镜像校验通过，请求切换确认。 |
-| 0x0025 | OtaApplyResponse         | Client → Server | N                      | O           | 确认 Server 可以切换镜像。 |
-| 0x0026 | OtaAbortNotify           | Server → Client | ACKNOWLEDGE           | O           | Server 主动终止升级。 |
-
+| 0x0001 | ProfileDiscoveryComplete  | Client → Server | ACKNOWLEDGE               | M      | 通知 Server Profile Discovery 已完成。 |
+| 0x0002 | NetworkResetNotify        | Client → Server | ACKNOWLEDGE               | M      | Client 通知 Server 无线侧收到重置网络请求。 |
+| 0x0003 | FactoryResetNotify        | Client → Server | ACKNOWLEDGE               | M      | Client 通知 Server 无线侧收到恢复出厂请求。 |
+| 0x0004 | NetworkResetRequest       | Server → Client | ACKNOWLEDGE               | M      | Server 请求 Client 重置网络。 |
+| 0x0005 | FactoryResetRequest       | Server → Client | ACKNOWLEDGE               | M      | Server 请求 Client 恢复出厂。 |
+| 0x0006 | EnterPairingMode          | Server → Client | ACKNOWLEDGE               | M      | Server 请求 Client 进入配网模式。 |
+| 0x0007 | ExitPairingMode           | Server → Client | ACKNOWLEDGE               | M      | Server 请求 Client 退出配网模式。 |
+| 0x0008 | Identify                  | Client → Server | ACKNOWLEDGE               | M      | 物理识别提示。 |
+| 0x0009 | ConnectionControlRequest  | Server → Client | ACKNOWLEDGE               | O      | Server 请求 Client 打开或关闭无线连接。 |
+| 0x000A | ProfileDiscoveryRequest   | Server → Client | ACKNOWLEDGE               | M      | Server 请求 Client 重新执行 Profile Discovery。 |
+| 0x000B | LinkEstablishmentRequest  | Client → Server | LinkEstablishmentResponse | M      | Client 发起链路建立，携带 Client UART 缓冲区大小。 |
+| 0x000C | LinkEstablishmentResponse | Server → Client | N                         | M      | Server 返回低功耗特性与 Server UART 缓冲区大小。 |
+| 0x0020 | OtaPrepare                | Client → Server | ACKNOWLEDGE               | O      | 声明固件镜像已准备好。 |
+| 0x0021 | OtaCancel                 | Client → Server | ACKNOWLEDGE               | O      | 取消升级。 |
+| 0x0022 | OtaChunkRequest           | Server → Client | OtaChunkData              | O      | 请求固件分片。 |
+| 0x0023 | OtaChunkData              | Client → Server | N                         | O      | 返回固件分片。 |
+| 0x0024 | OtaApplyRequest           | Server → Client | OtaApplyResponse          | O      | 镜像校验通过，请求切换确认。 |
+| 0x0025 | OtaApplyResponse          | Client → Server | N                         | O      | 确认 Server 可以切换镜像。 |
+| 0x0026 | OtaAbortNotify            | Server → Client | ACKNOWLEDGE               | O      | Server 主动终止升级。 |
+| 0x0027 | BootLoaderOtaStart        | Client → Server | N                         | O      | 设置 Server 进入 BootLoader 的延时。 |
 
 有参命令的参数定义见各命令 **参数** 表；Data Segment 编码规则见 [COMMAND（OPC = 0x9）](#commandopc--0x9)。
 
@@ -1795,6 +1813,10 @@ Client 重新发现期间，Client MAY 对 Server 主动发起的 QUERY、REPORT
 
 该命令由 Server 发送，用于请求 Client 打开配网窗口并进入配网模式。Client 接受后 SHOULD 更新 `PairingStatus` 并在状态变化时通过 NOTIFY 同步。
 
+对于 Matter Client，若设备已有 Matter Fabric，Client **SHALL** 拒绝该命令并通过 ACKNOWLEDGE 返回 `CommandRejected (0x13)`，**SHALL NOT** 因该请求开启 BLE 配网广播或配网窗口。该限制依据已配网状态判断；Thread 暂时离线不改变此规则。`PairingStatus` **SHALL** 继续反映实际的已配网状态（`Paired`）。Server **SHOULD** 尊重拒绝结果，**SHOULD NOT** 在已配网状态未改变时持续重试开启。
+
+BLE OTA 后若需要重新连接 BLE 检查版本，Server **SHALL** 负责判断、保存并处理该需求。Client **SHALL NOT** 仅因 BLE OTA 后重启而自行恢复 BLE 配网广播。Server **SHALL** 在 AECP 链路建立和 Profile 发现完成后，使用本命令请求开启窗口；窗口按现有超时机制或 `ExitPairingMode` 关闭。该场景不绕过上述 Matter 已配网限制，也不新增命令、属性或 BLE OTA 完成通知；Server 如何识别复查版本需求由其产品逻辑负责。
+
 该命令无参数。
 
 #### ExitPairingMode 命令
@@ -1836,12 +1858,13 @@ Client 重新发现期间，Client MAY 对 Server 主动发起的 QUERY、REPORT
 
 ### 固件升级（OTA）
 
-Foundation Profile 定义两种固件升级方式：
+Foundation Profile 定义三种固件升级方式：
 
 | 升级方式 | 适用场景 |
 |:---|:---|
 | IAP OTA | Server 在应用运行期间接收固件分片，校验完成后切换镜像。 |
-| BootLoader OTA | Client 通知 Server 进入 BootLoader，后续固件传输由 XMODEM 承载。 |
+| BootLoader OTA| Client 通过硬件 IO 通知 Server 进入 BootLoader，后续固件传输由 XMODEM 承载。 | 
+| BootLoader OTA By Command | Client 通过命令通知 Server 进入 BootLoader，后续固件传输由 XMODEM 承载。 |
 
 #### OTA 能力选择流程
 
@@ -1852,12 +1875,13 @@ Client 发起任何 OTA 流程前，SHALL 使用 `Profile ID = 0x0000` READ `Ota
 | `0x00` | NotSupported | Server 不支持 OTA，Client SHALL NOT 发起 OTA。 |
 | `0x01` | IapOta | Client SHALL 使用 IAP OTA 命令流程。 |
 | `0x02` | BootLoaderOta | Client SHALL 使用 BootLoader OTA 流程，并按硬件要求支持 GPIO 进入 BootLoader。 |
+| `0x03` | BootLoaderOtaByCommand | Client SHALL 使用 BootLoader OTA 流程，通过命令进入 BootLoader。|
 
 若 READ `OtaUpgradeMethod` 失败，Client SHALL NOT 发起 OTA。Client 不得在未知 Server OTA 能力的情况下直接发送 `OtaPrepare` 或触发 BootLoader 进入时序。
 
 #### OTA 版本兼容要求
 
-为确保 Client 与 Server 两端固件能力兼容，Server 固件升级时，Client 固件 SHALL 在同一次 OTA 任务中升级。Client 在确认 Server OTA 成功前，SHALL NOT 启动 Client 自身 OTA；若无法确认 Server OTA 成功，Client SHALL 终止本次 OTA。
+若 Client 版本号变更，Client SHALL 在确认 Server OTA 成功后执行自身 OTA；若无法确认 Server OTA 成功，Client SHALL 终止本次 OTA 任务。
 
 #### IAP OTA 流程
 
@@ -1884,6 +1908,8 @@ Client 仅在 `OtaUpgradeMethod = IapOta` 时 SHALL 使用本节命令。
 ##### OtaCancel 命令
 
 该命令取消当前 OTA 流程。Server 接受该命令后 SHALL 重置 OTA 状态机。
+
+对于 BootLoader OTA By Command，Server 接受该命令后 SHALL 停止进入 BootLoader 的倒计时，将 `BootLoaderEntryDelay` 恢复为 `0xFFFF`。
 
 该命令无参数。
 
@@ -1953,8 +1979,8 @@ IAP OTA 正常流程分为七个阶段：
 3. **校验阶段**：Server 接收完整镜像后校验固件正文 CRC。校验失败时，Server 通过 `OtaStatus` REPORT 上报失败状态，或发送 `OtaAbortNotify` 主动终止。
 4. **应用确认阶段**：校验通过后，Server 发送 `OtaApplyRequest`。Client 返回 `OtaApplyResponse` 后，Server SHALL 开始切换镜像并重启。
 5. **Server 版本确认阶段**：Server 切换到新镜像并重新进入应用程序后，SHALL 通过 REPORT 上报 `ServerSoftwareVersion` 的最新值。Client SHALL 检查该版本是否为目标版本，并返回 `ACKNOWLEDGE(Status=0x00)` 确认。
-6. **Client OTA 阶段**：Client 确认 Server OTA 成功后，SHALL 再执行 Client 自身 OTA。Server OTA 和 Client OTA SHALL 成对升级，确保两端固件版本兼容。
-7. **重新初始化阶段**：Client OTA 完成并重启后，SHALL 重新执行 Link Establishment 与 Profile Discovery（参见 [第四章](#第四章-初始化)），读取 `ProductProfileID`、各 Profile 的 `ServerAttributeList` 以及已发现 Server 属性的当前值。Client 完成重新发现后，SHALL 再发送 `ProfileDiscoveryComplete`。Server 返回 `ACKNOWLEDGE(Status=0x00)` 前，SHALL NOT 主动 QUERY Client 属性或 REPORT Server 属性；ACK 完成后，Server MAY 重新开始主动数据同步，确保 Server 更新后的能力与 Client 更新后的协议栈能力重新同步。
+6. **Client OTA 阶段**：Client 确认 Server OTA 成功后，MAY 执行自身 OTA，并在升级完成后重启；若不执行自身 OTA，Client SHALL 直接重启。
+7. **重新初始化阶段**：Client 重启后 SHALL 重新执行 [链路建立](#link-establishment链路建立) 与 [Profile 发现](#profile-discoveryprofile-发现)。Profile 发现完成后，Server SHALL 重新执行 Server 数据同步。
 
 ![IAP OTA 升级流程](https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/zh/iap_ota_sequence.svg)
 
@@ -2007,10 +2033,66 @@ BootLoader OTA 正常流程分为七个阶段：
 3. **XMODEM 固件传输阶段**：Client 收到 `'C'` 后，按标准 XMODEM 协议传输固件包。AECP 不承载 BootLoader OTA 的固件分片、重传或结束确认。
 4. **校验与镜像切换阶段**：Server 通过 XMODEM 接收完整固件并完成校验后，自行复位或跳转到新镜像。
 5. **Server 版本确认阶段**：Server 重新进入应用程序后，SHALL 通过 REPORT 上报 `ServerSoftwareVersion` 的最新值。Client SHALL 检查该版本是否为目标版本，并返回 `ACKNOWLEDGE(Status=0x00)` 确认。
-6. **Client OTA 阶段**：Client 确认 Server OTA 成功后，SHALL 再执行 Client 自身 OTA。Server OTA 和 Client OTA SHALL 成对升级，确保两端固件版本兼容。
-7. **重新初始化阶段**：Client OTA 完成并重启后，SHALL 重新执行 Link Establishment 与 Profile Discovery（参见 [第四章](#第四章-初始化)），读取 `ProductProfileID`、各 Profile 的 `ServerAttributeList` 以及已发现 Server 属性的当前值。Client 完成重新发现后，SHALL 再发送 `ProfileDiscoveryComplete`。Server 返回 `ACKNOWLEDGE(Status=0x00)` 前，SHALL NOT 主动 QUERY Client 属性或 REPORT Server 属性；ACK 完成后，Server MAY 重新开始主动数据同步，确保 Server 更新后的能力与 Client 更新后的协议栈能力重新同步。
+6. **Client OTA 阶段**：Client 确认 Server OTA 成功后，MAY 执行自身 OTA，并在升级完成后重启；若不执行自身 OTA，Client SHALL 直接重启。
+7. **重新初始化阶段**：Client 重启后 SHALL 重新执行 [链路建立](#link-establishment链路建立) 与 [Profile 发现](#profile-discoveryprofile-发现)。Profile 发现完成后，Server SHALL 重新执行 Server 数据同步。
 
 BootLoader OTA 进入 Server 升级过程后，Client SHALL 以 `ServerSoftwareVersion` REPORT 作为 Server OTA 成功依据。若 Client 在超时时间内未收到该 REPORT，或收到的版本不是目标版本，Client SHALL 重试 Server OTA 流程，最多重试 **3 次**。3 次重试后仍无法确认 Server OTA 成功时，Client SHALL 终止本次 OTA，且 SHALL NOT 启动 Client 自身 OTA。
+
+#### BootLoader OTA By Command
+
+BootLoader OTA By Command 用于在 AECP 下统一描述 Server 进入 BootLoader 后，通过标准 XMODEM 协议完成固件传输的流程。
+
+与 IAP OTA 不同，BootLoader OTA By Command 不通过 AECP 属性或命令传输固件分片。
+
+Client 仅在 `OtaUpgradeMethod = BootLoaderOtaByCommand` 时 SHALL 使用本节流程。
+
+##### BootLoader OTA By Command 进入方式
+
+Client 发送 `BootLoaderOtaStart`，携带进入 BootLoader 的延时参数 `DelayMs`（默认 3000 ms），再通过 READ 查询 `BootLoaderEntryDelay`。读取到有效值后，若剩余时间小于或等于 1 秒，Client 可直接开始按照 XMODEM 协议进行数据接收与传输；否则，Client 发送 `DelayMs = 0` 的启动命令，随后按照 XMODEM 协议进行数据接收与传输。Server 收到零延时启动命令或倒计时结束后进入 BootLoader。
+
+##### BootLoaderOtaStart 命令
+
+该命令通知 Server：Client 已准备好提供固件镜像。Server 接受请求后 SHALL 将参数 `DelayMs` 设置为进入 BootLoader 前的等待时间，并启动倒计时。该命令的 `Response = N`。Server 无法执行启动请求时 SHALL NOT 启动倒计时；Client 通过 READ `BootLoaderEntryDelay` 查询启动状态。
+
+###### 参数
+
+| 参数顺序 | 名称 | 类型 | 约束 | 默认值 |
+| --- | --- | --- | --- | --- |
+| 1 | DelayMs | uint32 | 0 ~ 0xFFFE | 3000 |
+
+###### 字段说明
+
+* `DelayMs`：进入 BootLoader 前的等待时间，单位毫秒，默认值为 `3000`（3 秒）。Client 根据读取到的剩余等待时间决定是否发送 `DelayMs = 0` 的启动命令，见 [BootLoader 启动确认与取消](#bootloader-启动确认与取消)。
+
+Server 接受启动请求后 SHALL 按指定延时计时，并维护 `BootLoaderEntryDelay`。重复的启动请求 SHALL 重置倒计时。`DelayMs = 0` 仅在倒计时期间有效。
+
+##### BootLoader 启动确认与取消
+
+Client SHALL 在发送携带延时参数 `DelayMs` 的 `BootLoaderOtaStart` 后 READ `BootLoaderEntryDelay`。READ_RESPONSE 的 Status 为 `Success` 且属性值满足 `0 ≤ BootLoaderEntryDelay ≤ DelayMs` 时，Client SHALL 按剩余等待时间执行以下处理：
+
+* 小于或等于 `1000 ms`：不再发送启动命令，直接按照 XMODEM 协议进行数据接收与传输。
+* 大于 `1000 ms`：发送 `BootLoaderOtaStart`，将 `DelayMs` 设置为 `0`，随后按照 XMODEM 协议进行数据接收与传输。
+
+有效值判定使用前一条延时启动命令中的 `DelayMs`。读取的超时与重传机制参见 [重发机制](#重发机制)。
+
+若重试 3 次读取仍失败，或读取到的 `BootLoaderEntryDelay` 为无效值 `0xFFFF` 或大于 `DelayMs`，Client SHALL 发送 `OtaCancel`。
+
+##### BootLoader OTA By Command 流程
+
+![BootLoader OTA By Command 升级流程](https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/zh/bootloader_ota_command_sequence.svg)
+
+
+BootLoader OTA By Command 正常流程分为七个阶段：
+
+1. **能力选择阶段**：Client 发起 BootLoader OTA By Command 前，SHALL 先 READ `OtaUpgradeMethod`，仅当 Server 返回 `BootLoaderOtaByCommand` 时进入本流程。
+2. **进入 BootLoader 阶段**：Client 发送带延时的 `BootLoaderOtaStart`，READ `BootLoaderEntryDelay` 后按剩余时间决定是否发送零延时启动命令，随后进入 XMODEM 传输流程。Server 收到零延时命令或倒计时到期后进入 BootLoader，随后开启 XMODEM 传输流程。
+3. **XMODEM 固件传输阶段**：Client 收到 `'C'` 后，按标准 XMODEM 协议传输固件包。AECP 不承载 BootLoader OTA By Command 的固件分片、重传或结束确认。
+4. **校验与镜像切换阶段**：Server 通过 XMODEM 接收完整固件并完成校验后，自行复位或跳转到新镜像。
+5. **Server 版本确认阶段**：Server 重新进入应用程序后，SHALL 通过 REPORT 上报 `ServerSoftwareVersion` 的最新值。Client SHALL 检查该版本是否为目标版本，并返回 `ACKNOWLEDGE(Status=0x00)` 确认。
+6. **Client OTA 阶段**：Client 确认 Server OTA 成功后，MAY 执行自身 OTA，并在升级完成后重启；若不执行自身 OTA，Client SHALL 直接重启。
+7. **重新初始化阶段**：Client 重启后 SHALL 重新执行 [链路建立](#link-establishment链路建立) 与 [Profile 发现](#profile-discoveryprofile-发现)。Profile 发现完成后，Server SHALL 重新执行 Server 数据同步。
+
+BootLoader OTA By Command 进入 Server 升级过程后，Client SHALL 以 `ServerSoftwareVersion` REPORT 作为 Server OTA 成功依据。若 Client 在超时时间内未收到该 REPORT，或收到的版本不是目标版本，Client SHALL 重试 Server OTA 流程，最多重试 **3 次**。3 次重试后仍无法确认 Server OTA 成功时，Client SHALL 终止本次 OTA，且 SHALL NOT 启动 Client 自身 OTA。
 
 #### OTA Header 格式
 
@@ -2572,6 +2654,8 @@ Client SHALL 在 Profile Discovery 期间 READ 该属性。该属性仅用于能
 | 0x1012 | On | Client → Server | ACKNOWLEDGE | O | 打开灯具。 |
 | 0x1013 | MoveToLevel | Client → Server | ACKNOWLEDGE | O | 设置灯具目标亮度。 |
 | 0x1014 | MoveToColorTemperature | Client → Server | ACKNOWLEDGE | O | 设置灯具目标色温。 |
+| 0x1015 | EnableQuietModeReq | Client → Server | ACKNOWLEDGE | O | 启用静音。 |
+| 0x1016 | DisableQuietModeReq | Client → Server | ACKNOWLEDGE | O | 停用静音。 |
 
 有参命令的参数按参数顺序编码；Data Segment 编码见 [COMMAND（OPC = 0x9）](#commandopc--0x9)。
 
@@ -2791,9 +2875,25 @@ Server SHALL 将计算得到的目标位置限制在有效位置范围内。运�
 
 `ColorTemperature` 的单位为开尔文。最终设置结果 SHALL 通过 `ColorTemperature` REPORT。
 
+#### EnableQuietModeReq 命令
+
+该命令请求设备启用静音，无参数。
+
+启用静音后，Server SHALL 关闭设备操作提示音。
+
+Server 成功接收并应用请求后 SHALL 返回 `ACKNOWLEDGE(Status=0x00)`。
+
+#### DisableQuietModeReq 命令
+
+该命令请求设备停用静音，无参数。
+
+停用静音后，Server SHALL 恢复设备操作提示音。
+
+Server 成功接收并应用请求后 SHALL 返回 `ACKNOWLEDGE(Status=0x00)`。
+
 ## 第九章 Toilet Profile（Profile ID = 0x1002）
 
-Toilet Profile 定义智能马桶设备的专有属性、命令及设备事件的 AECP 上报映射，适用于帧头 Profile ID = `0x1001` 的通信帧。
+Toilet Profile 定义智能马桶设备的专有属性、命令及设备事件的 AECP 上报映射，适用于帧头 Profile ID = `0x1002` 的通信帧。
 
 所有实现 Toilet Profile 的设备同时 SHALL 实现 [Foundation Profile（0x0000）](#第六章-foundation-profileprofile-id--0x0000) 中定义的全部必选属性与命令。
 
@@ -3372,7 +3472,7 @@ AECP 不定义 Event 操作码。因此，每个 `Aqara Toilet Cluster` Event SH
 | 0x03 | NozzleCleanExecutionResult | 0x103E | [OperationResultEnum8](#operationresultenum8-类型) |
 | 0x04 | FoamShieldExecutionResult | 0x103F | [OperationResultEnum8](#operationresultenum8-类型) |
 
-REPORT 帧 SHALL 使用 `Profile ID = 0x1001`。Data Segment SHALL 按照 [第 3 章 Data Segment 编码规则](#data-segment-编码规则)，由一个或多个连续排列的 Attribute Block 组成：
+REPORT 帧 SHALL 使用 `Profile ID = 0x1002`。Data Segment SHALL 按照 [第 3 章 Data Segment 编码规则](#data-segment-编码规则)，由一个或多个连续排列的 Attribute Block 组成：
 
 ....
 +--------+-----------+------+     +--------+-----------+------+

@@ -1,70 +1,93 @@
 ---
-title: "Creating App Dashboards and Application Interfaces"
-description: "Covers creating a project App dashboard, generating, revising and previewing interfaces, standalone application creation with visual editing, and deploying apps to Studio members."
-keywords: ["Aqara Docs", "Aqara Builder", "App dashboard", "application interface", "visual editing", "interface deployment"]
+hide_title: true
+hide_table_of_contents: true
+draft: true 
+title: "Creating and Using App Dashboards"
+description: "Covers creating and reviewing an App dashboard, deploying it to yourself or Studio members for use in Aqara Life, and revoking it when it was assigned to the wrong member."
+keywords: ["Aqara Docs", "Aqara Builder", "App dashboard", "dashboard deployment", "Aqara Life", "revoke deployment"]
 ---
 
-# Creating App Dashboards and Application Interfaces
+# Creating and Using App Dashboards
 
-Goal: Build an interface for customers to view and control their system, review it, then deliver it to the intended members.
+This page explains how to [create an App dashboard](#create-an-app-dashboard), [deploy it to yourself or other Studio members for use in Aqara Life](#use-an-app-dashboard), and [revoke it](#revoke-a-deployed-app-dashboard) if it was assigned to the wrong member.
 
 
-## Create a Project App Dashboard
+## Create an App Dashboard
 
-1. Open **App Dashboard** in the project.
-2. Choose **Start from Scratch** in an empty list, enter a name and create.
-3. Open the dashboard. **No Dashboard Available** may initially appear; continue generation with Agent.
-4. Search/open existing dashboards and use available card controls to rename or delete them.
+1. In the project, open **Design** > **App Dashboard** and click **Start from Scratch**.
 
-## Generate, Modify and Preview
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/app-dashboard-start-from-scratch.png" alt="Create a project App dashboard from scratch" style={{ width: '85%' }} />
 
-### Specify interface requirements
+    The first time you open App Dashboard, the UI shows **No Dashboard Available**.
 
-Tell Agent the rooms, devices, scenes, controls and style. For example, show the living room and entryway with light switches and a Homecoming button. Inspect the mobile preview after generation.
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/app-dashboard-no-available-dashboard.png" alt="The first time you open App Dashboard, the UI shows No Dashboard Available" style={{ width: '85%' }} />
 
-### Review the actual interface
+2. Talk to Agent and specify the rooms, devices, scenes, controls, and style. For example, “Show the living room and entryway, with light switches and a Homecoming scene button.” After the dashboard is generated, check the mobile preview on the right.
 
-| Check | What to inspect |
-| --- | --- |
-| Name and rooms | Match the project |
-| Controls and scenes | Required buttons, states and actions |
-| Simulated / real data | Simulated label and actual data connection |
-| Layout and wording | Legibility and usability at mobile size |
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/app-dashboard-generated-by-agent.png" alt="Continue generating content with Agent" style={{ width: '85%' }} />
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/27-dashboard-agent.png" alt="Agent-generated mobile dashboard" style={{ width: '70%' }} />
+    Check the following:
 
-*Agent's response differed from the actual preview in testing. Use the preview as the review basis.*
+    | Check | What to inspect |
+    | --- | --- |
+    | Name and rooms | Match the project |
+    | Controls and scenes | Required buttons, states and actions |
+    | Simulated / real data | Simulated label and actual data connection |
+    | Layout and wording | Legibility and usability at mobile size |
 
-### Modify through conversation and download
+3. To change the dashboard name, layout, or card content, continue the conversation with Agent.
 
-**Cannot find a download?** Check the browser download list, completed status, dashboard name and file time before opening it. Preview success and download success are separate checks.
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/app-dashboard-modify-by-agent.png" alt="Modify the dashboard with Agent" style={{ width: '85%' }} />
 
-Keep the target detail open and specify the exact region and change. Inspect the modified result. Download from the preview, then check the file opens and corresponds to the current dashboard. 
+4. Return to the App Dashboard list to search, open, rename, or delete existing App dashboards.
 
-## Standalone Application Creation and Visual Editing
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/app-dashboard-list.png" alt="Dashboard list" style={{ width: '85%' }} />
 
-The standalone application workspace and project App Dashboard have different entry points.
+## Use an App Dashboard
 
-### Applications, pages and assets
+After you create an App dashboard, deploy it to yourself and other Studio members so they can use it in [Aqara Life App](./../../aqara-life/overview.mdx).
 
-Create/open an application and select a page. Add pages and resources and configure page navigation. Preview every page, save and reopen to check.
+Before you start, confirm that the [intended members have joined the target Studio](./managing-studio-and-members.mdx#invite-and-accept).
 
-### Visual editing and data-point binding
+1. On the Studio page, open **Resources** and click **Deploy App Dashboard**.
 
-Select elements to edit layout, styling and assets. For state/control components, select the intended Studio point and configure supported display/action bindings. Verify live updates through subscriptions; control actions require on-site validation.
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/deploly-app-dashboard.png" alt="Deploy an App dashboard" style={{ width: '85%' }} />
 
-### Reuse applications and pages
+2. Select the App dashboard to deploy.
 
-Preview, obtain or reuse available application/page resources from the workspace market. Recheck bindings, images, navigation and target devices after reuse.
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/select-app-dashboard.png" alt="Select an App dashboard" style={{ width: '85%' }} />
 
- Legacy Application UI menus do not map directly to project dashboards.
+3. Select the members who should receive it. You can also select yourself.
 
-## Deploy to Studio Members
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/select-members.png" alt="Select members" style={{ width: '85%' }} />
 
-1. Confirm the intended members have joined the target Studio.
-2. Use the available dashboard or Studio resource deployment entry, such as **Deploy App dashboard**.
-3. Select Studio and members, check the interface and recipients, then submit.
-4. Inspect assignment results and ask recipients to open the interface.
-5. For incorrect assignment, change or cancel it in Studio resource member-interface management; see [Managing Studio, Project Members and Deployed Resources](managing-studio-and-members.mdx).
+4. After deployment succeeds, the App dashboard appears under **Resources** > **Deployed Resources**.
 
-Interface deployment targets members. Space-plan deployment requires matching planned devices to physical ones. Check results for each resource type separately.
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/deployed-assets.png" alt="Deployment succeeded" style={{ width: '85%' }} />
+
+    Members who receive the dashboard can use it after they open Aqara Life App.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/deployed-app-dashboard-applied-to-aqara-life.jpg" alt="Aqara Life App shows the new dashboard" style={{ width: '30%' }} />
+
+    Open **My Dashboards** from the sidebar to see both the original Aqara Life dashboard and the one just deployed.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/aqara-life-my-dashboard-sidebar-entry.jpg" alt="My Dashboards lists both the original Aqara Life dashboard and the newly deployed dashboard" style={{ width: '30%' }} />
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/aqara-life-my-dashboard.jpg" alt="Open My Dashboards from the Aqara Life App sidebar" style={{ width: '30%' }} />
+
+
+## Revoke a Deployed App Dashboard
+
+If you assigned an App dashboard to the wrong member, revoke that assignment from member management for the Studio's deployed resources:
+
+1. Under **Deployed Resources**, open member management for that App dashboard.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/deployed-dashboard-shared-member-managemnen-entry.png" alt="Open member management for an assigned resource" style={{ width: '85%' }} />
+
+2. **Reset to the default dashboard** for the member who received it by mistake.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/reset-shared-member-app-dashboard-to-default.png" alt="Reset a member's dashboard to the default dashboard" style={{ width: '85%' }} />
+
+3. Save the configuration to revoke the incorrect assignment.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/save-app-dashboard-shared-members.png" alt="Save the configuration" style={{ width: '85%' }} />

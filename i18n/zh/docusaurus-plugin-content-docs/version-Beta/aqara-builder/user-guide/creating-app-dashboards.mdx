@@ -1,70 +1,90 @@
 ---
-title: "创建 App 看板与应用界面"
-description: "介绍创建项目 App 看板、生成与修改界面并预览、独立应用创作与可视化编辑，以及把应用部署给 Studio 成员的流程。"
-keywords: ["Aqara 文档", "Aqara Builder", "App 看板", "应用界面", "可视化编辑", "界面部署"]
+title: "创建与使用 App 看板"
+description: "介绍创建并检查 App 看板、部署给自己或 Studio 成员后在 Aqara Life 中使用，以及在分配错误时撤回的流程。"
+keywords: ["Aqara 文档", "Aqara Builder", "App 看板", "看板部署", "Aqara Life", "撤回部署"]
 ---
 
-# 创建 App 看板与应用界面
+# 创建与使用 App 看板
 
-本篇目标：为客户制作可查看和操作的界面，核对预览后交给相应成员使用。
+本篇介绍如何 [创建 App 看板](#创建-app-看板)，将其 [部署给自己或 Studio 成员后在 Aqara Life 中使用](#使用-app-看板)，以及在分配错误时 [撤回](#撤回已部署的-app-看板)。
 
 
-## 创建项目 App 看板
+## 创建 App 看板
 
-1. 在项目打开 **App Dashboard**。
-2. 空列表选择 **Start from Scratch**，填写名称并创建。
-3. 打开目标看板；首次可能显示 **No Dashboard Available**，继续用 Agent 生成内容。
-4. 已有看板可在列表搜索、打开，并按卡片操作管理名称或删除。
+1. 在项目打开 **设计** > **App 看板**，单击 **从零开始**。
 
-## 生成、修改与预览
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/app-dashboard-start-from-scratch.png" alt="从零开始创建项目 App 看板" style={{ width: '85%' }} />
 
-### 说明界面要求
+    首次进入 App 看板，您会看到 UI 界面显示 **暂无可用看板**。
 
-向 Agent 写明房间、设备、场景、控件和风格，例如“显示客厅和玄关，提供灯光开关与回家场景按钮”。等待生成后检查右侧手机预览。
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/app-dashboard-no-available-dashboard.png" alt="首次进入 App 看板，您会看到 UI 界面显示 **暂无可用看板**" style={{ width: '85%' }} />
 
-### 逐项核对实际界面
+2. 通过与 Agent 对话，向 Agent 写明房间、设备、场景、控件和风格，例如“显示客厅和玄关，提供灯光开关与回家场景按钮”。等待生成看板后检查右侧手机预览。
 
-| 检查项 | 要检查什么 |
-| --- | --- |
-| 名称与房间 | 是否符合当前项目 |
-| 控件与场景 | 是否包含所需按钮、状态和操作 |
-| 模拟 / 真实数据 | 是否标记 Simulated；是否连接真实数据 |
-| 布局与文案 | 手机尺寸下是否可读、可操作 |
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/app-dashboard-generated-by-agent.png" alt="继续用 Agent 生成内容" style={{ width: '85%' }} />
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/27-dashboard-agent.png" alt="Agent 生成手机看板的结果" style={{ width: '70%' }} />
+    您需要检查以下事项：
 
-*实测 Agent 回复与实际预览曾有内容偏差，应以预览为准。*
+    | 检查项 | 要检查什么 |
+    | --- | --- |
+    | 名称与房间 | 是否符合当前项目 |
+    | 控件与场景 | 是否包含所需按钮、状态和操作 |
+    | 模拟 / 真实数据 | 是否标记 Simulated；是否连接真实数据 |
+    | 布局与文案 | 手机尺寸下是否可读、可操作 |
 
-### 对话修改与下载
+3. 如果您希望修改看板的命名、布局或卡片内容，可继续与 Agent 对话。
 
-**下载后找不到文件：**先看浏览器的下载列表，确认文件确实完成；核对看板名和文件时间，再打开检查内容。界面预览成功与产物下载成功分别确认。
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/app-dashboard-modify-by-agent.png" alt="通过 Agent 修改看板" style={{ width: '85%' }} />
 
-保持目标看板详情打开，说明具体区域和改动，检查修改后的实际内容。
+4. 你可返回 App 看板列表中搜索、打开、重命名和删除已有 App 看板。
 
-## 独立应用创作与可视化编辑
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/app-dashboard-list.png" alt="看板列表" style={{ width: '85%' }} />
 
-独立应用编辑工作台与项目 App Dashboard 是不同入口。使用已开放的独立工作台时，按以下流程处理：
+## 使用 App 看板
 
-### 应用、多页面与素材
+创建 App 看板后，可以把它部署给自己和其他 Studio 成员，以便在 [Aqara Life App](./../../aqara-life/overview.mdx) 中使用。
 
-创建或打开应用，选择页面；添加页面和需要的资源，配置页面间跳转。预览时逐页检查，保存后重新打开核对。
+在开始之前，请确认 [目标成员已加入目标 Studio](./managing-studio-and-members.mdx#邀请与接受)。
 
-### 可视化编辑与数据点绑定
+1. 在 Studio 页面打开 **资源**，单击 **部署 App 看板**。
 
-在页面编辑器选中元素，修改布局、样式和素材。对需要展示状态或控制设备的组件，选择目标 Studio 数据点，设置可用的显示与动作绑定；通过实时订阅检查状态更新，控制动作需现场验证。
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/deploly-app-dashboard.png" alt="部署 App 看板" style={{ width: '85%' }} />
 
-### 应用与页面复用
+2. 选择要部署的 App 看板。
 
-通过当前工作台开放的市场入口预览、获取或复用应用 / 页面资源。复用后重新检查数据绑定、图片资源、跳转和目标设备。
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/select-app-dashboard.png" alt="选择 App 看板" style={{ width: '85%' }} />
 
-旧版 Application UI 的菜单位置不直接套用到项目看板。
+3. 选择接收成员，也可以选择自己。
 
-## 部署给 Studio 成员
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/select-members.png" alt="选择成员" style={{ width: '85%' }} />
 
-1. 确认目标成员已加入目标 Studio。
-2. 在看板或 Studio 资源页使用 **Deploy App dashboard** 等当前部署入口。
-3. 选择 Studio 和成员，核对界面与接收对象后提交。
-4. 查看分配结果，并让目标成员实际打开确认。
-5. 分配错误时，在 Studio 已部署资源的成员界面管理中更换或取消分配，见[管理 Studio、项目成员与已部署资源](managing-studio-and-members.mdx)。
+4. 部署成功后，在 **资源** > **已部署资源** 中可以看到该 App 看板。
 
-界面部署面向成员；空间方案部署需要方案设备与现场设备匹配。两类资源分别核对部署结果。
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/deployed-assets.png" alt="部署成功" style={{ width: '85%' }} />
+
+    接收该看板的成员打开 Aqara Life App 后，即可使用新看板。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/deployed-app-dashboard-applied-to-aqara-life.jpg" alt="Aqara Life App 已显示新建的看板" style={{ width: '30%' }} />
+
+    在侧边栏进入 **我的看板**，可以看到 Aqara Life 原有看板和刚部署的看板同时存在。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/aqara-life-my-dashboard-sidebar-entry.jpg" alt="我的看板中同时有 Aqara Life 原有看板和刚部署的看板" style={{ width: '30%' }} />
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/aqara-life-my-dashboard.jpg" alt="在 Aqara Life App 侧边栏进入我的看板" style={{ width: '30%' }} />
+
+
+## 撤回已部署的 App 看板
+
+如果你将 App 看板分配给错误的成员，可在 Studio 已部署资源的成员界撤回该分配，步骤如下：
+
+1. 在 **已部署资源** 中，打开该 App 看板的成员管理。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/deployed-dashboard-shared-member-managemnen-entry.png" alt="进入已分配资源的成员管理页面" style={{ width: '85%' }} />
+
+2. 将该错误成员的看板 **重置为默认看板**。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/reset-shared-member-app-dashboard-to-default.png" alt="将一个成员的看板恢复为默认看板" style={{ width: '85%' }} />
+
+3. 保存配置，即可将错误分配撤回。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/save-app-dashboard-shared-members.png" alt="保存配置" style={{ width: '85%' }} />
