@@ -205,7 +205,7 @@ At least the following connections are required between Client and Server:
 
 - **TXD / RXD**: Serial data lines. Client TXD connects to Server RXD, and Client RXD connects to Server TXD, using a cross connection.
 - **wake pin (Wake Pin)**: Bidirectional wake-up signal for low-power devices (Wake Signaling uses this pin; see [Wake Signaling](#wake-signaling)). The Client and the Server each provide one wake pin so that each side can be woken by the other side.
-- **BootLoader Entry GPIO**: If the device declares support for BootLoader OTA, it SHALL provide a hardware entry path controlled by the Client so that the Server can enter BootLoader through a GPIO, reset pin, or Boot selection pin.
+* **BootLoader Entry GPIO**: If `OtaUpgradeMethod = BootLoaderOta`, the device SHALL provide a hardware entry path controlled by Client through a GPIO, reset pin, or Boot selection pin. `BootLoaderOtaByCommand` does not require this hardware entry path.
 - **Power (VCC / GND)**: Both Client and Server use DC 3.3 V power and share a common ground.
 
 :::tip
@@ -1285,6 +1285,12 @@ If Client has not completed Profile discovery, Client MAY return `ProfileDiscove
 
 After Server data synchronization completes, Client and Server enter Normal Operation; whether subsequent UART communication uses Wake Signaling remains governed by `LowPowerFeature` determined in Stage 1.
 
+#### Reconnection Check after BLE OTA
+
+If the product needs a BLE reconnection after BLE OTA to check the version, Server (sub MCU) **SHALL** determine, retain, and handle that requirement. Client (module) **SHALL NOT** automatically restore BLE commissioning advertising because it rebooted after the update. After Link Establishment completes and Server has received `ProfileDiscoveryComplete` and returned `ACKNOWLEDGE(Status=0x00)`, Server **SHALL** QUERY `PairingStatus` as needed and request a window through [EnterPairingMode](#enterpairingmode-command).
+
+A Matter Client that already has a Matter Fabric **SHALL** reject the request with `CommandRejected (0x13)`; a temporary Thread disconnection does not change this rule. Server **SHOULD NOT** repeatedly retry while the commissioned state remains unchanged. Window closure uses the existing timeout mechanism or [EnterPairingMode](#enterpairingmode-command). This flow defines no new BLE OTA completion notification; how Server identifies the need for a version recheck is defined by its product logic.
+
 ### Complete Startup Sequence Diagram
 
 ![Initialization Startup Flow](https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/en/initialization_sequence.svg)
@@ -1480,9 +1486,10 @@ The column meanings of all attribute, command, and parameter tables in this chap
 
 | Value | Name | Description |
 | --- | --- | --- |
-| 0x00 | NotSupported | Server does not support OTA. |
-| 0x01 | IapOta | Server supports IAP OTA. |
-| 0x02 | BootLoaderOta | Server supports BootLoader OTA. |
+| 0x00  | NotSupported           | Server does not support OTA. |
+| 0x01  | IapOta                 | Server supports IAP OTA. |
+| 0x02  | BootLoaderOta          | Server supports hardware I/O-based BootLoader OTA. |
+| 0x03  | BootLoaderOtaByCommand | Server supports command-based BootLoader OTA. |
 
 #### HardwareFaultMap32
 
@@ -1608,16 +1615,17 @@ When Server needs to identify the Client wireless protocol, it SHALL retrieve th
 
 | ID     | Name                  | Type                                                         | Constraint                | Default | Access | Conformance | Description             |
 |--------|-----------------------|--------------------------------------------------------------|---------------------------|---------|--------|-------------|-------------------------|
-| 0x1000 | VendorID              | uint16                                                       | 1 ~ 0xFFFF                | 0x0000  | R      | M           | vendor ID               |
-| 0x1001 | ProductID             | uint16                                                       | 1 ~ 0xFFFF                | 0x0000  | R      | M           | product ID              |
-| 0x1002 | ServerHardwareVersion | uint16                                                       | 1 ~ 0xFFFF                | 0x0001  | R      | M           | Server hardware version |
-| 0x1003 | ServerSoftwareVersion | uint16                                                       | 1 ~ 0xFFFF                | 0x0001  | R/RP   | M           | Server firmware version |
-| 0x1004 | OtaUpgradeMethod      | [OtaUpgradeMethodEnum8](#otaupgrademethodenum8)              | See enum                  | 0x00    | R      | M           | OTA upgrade method      |
-| 0x1005 | OtaStatus             | [OtaStatusEnum8](#otastatusenum8)                            | See enum                  | 0x00    | RP     | O           | OTA status              |
-| 0x1006 | HardwareFault         | [HardwareFaultMap32](#hardwarefaultmap32)                    | See map                   | -       | R/RP   | O           | hardware fault bitmap   |
-| 0x1007 | ProductProfileID      | uint16                                                       | Non-reserved Profile ID   | -       | R      | M           | product Profile         |
-| 0x1008 | ServerUartBufferSize  | uint16                                                       | >= 1024 bytes             | 1024    | R      | M           | Server UART buffer size |
-| 0xFFFB | ServerAttributeList   | list[uint16]                                                 | No additional constraints | -       | R      | M           | Server attribute list   |
+| 0x1000 | VendorID              | uint16                        | 1 ~ 0xFFFF                | 0x0000  | R      | M           | vendor ID |
+| 0x1001 | ProductID             | uint16                        | 1 ~ 0xFFFF                | 0x0000  | R      | M           | product ID |
+| 0x1002 | ServerHardwareVersion | uint16                        | 1 ~ 0xFFFF                | 0x0001  | R      | M           | Server hardware version |
+| 0x1003 | ServerSoftwareVersion | uint16                        | 1 ~ 0xFFFF                | 0x0001  | R/RP   | M           | Server firmware version |
+| 0x1004 | OtaUpgradeMethod      | [OtaUpgradeMethodEnum8](#otaupgrademethodenum8) | See enum                  | 0x00    | R      | M           | OTA upgrade method |
+| 0x1005 | OtaStatus             | [OtaStatusEnum8](#otastatusenum8)        | See enum                  | 0x00    | RP     | O           | OTA status |
+| 0x1006 | HardwareFault         | [HardwareFaultMap32](#hardwarefaultmap32)    | See map                   | -       | R/RP   | O           | hardware fault bitmap |
+| 0x1007 | ProductProfileID      | uint16                        | Non-reserved Profile ID   | -       | R      | M           | product Profile |
+| 0x1008 | ServerUartBufferSize  | uint16                        | >= 1024 bytes             | 1024    | R      | M           | Server UART buffer size |
+| 0x1009 | BootLoaderEntryDelay  | uint16                        | See description           | 0xFFFF  | R/RP   | O           | Remaining time before BootLoader entry |
+| 0xFFFB | ServerAttributeList   | list[uint16]                  | No additional constraints | -       | R      | M           | Server attribute list |
 
 #### VendorID
 
@@ -1663,6 +1671,16 @@ Client SHALL READ this attribute during Profile Discovery. This attribute is use
 
 The attribute type is `uint16`, and the default value is `1024`. The Server UART receive buffer and transmit buffer SHALL both be no smaller than this value. If the receive and transmit buffer sizes differ, this attribute SHALL use the smaller value as the available single-frame length capability. During link establishment, Server SHALL carry a `ServerUartBufferSize` parameter in `LinkEstablishmentResponse` that is consistent with this attribute. This attribute is a link-capability constant. There is no runtime change-reporting scenario, and the Server SHALL NOT REPORT it.
 
+#### BootLoaderEntryDelay Attribute
+
+`BootLoaderEntryDelay` is maintained by Server and indicates the remaining time before BootLoader entry, in milliseconds.
+
+* `0xFFFF`: Invalid value, indicating that entry has not started or has been cancelled.
+* `1 ~ 0xFFFE`: Remaining waiting time before BootLoader entry.
+* `0`: The countdown has expired and Server is about to enter BootLoader.
+
+After receiving a start command, Server starts a timer with a waiting time of `DelayMs`. Reading this attribute does not affect the timer. After cancellation or exit from the OTA state, Server SHALL restore this attribute to `0xFFFF`.
+
 #### OtaStatus
 
 `OtaStatus` is maintained by Server. When OTA status changes, Server SHOULD REPORT this attribute.
@@ -1683,25 +1701,26 @@ The following commands belong to Foundation Profile and apply to all device type
 
 | ID | Name | Direction | Response | Conformance | Description |
 | --- | --- | --- | --- | --- | --- |
-| 0x0001 | ProfileDiscoveryComplete | Client → Server | ACKNOWLEDGE           | M           | Notifies Server that Profile Discovery has completed. |
-| 0x0002 | NetworkResetNotify | Client → Server | ACKNOWLEDGE | M | Client notifies Server that the wireless side received a network reset request. |
-| 0x0003 | FactoryResetNotify | Client → Server | ACKNOWLEDGE | M | Client notifies Server that the wireless side received a factory reset request. |
-| 0x0004 | NetworkResetRequest | Server → Client | ACKNOWLEDGE | M | Server requests Client to reset the network. |
-| 0x0005 | FactoryResetRequest | Server → Client | ACKNOWLEDGE | M | Server requests Client to perform factory reset. |
-| 0x0006 | EnterPairingMode | Server → Client | ACKNOWLEDGE | M | Server requests Client to enter pairing mode. |
-| 0x0007 | ExitPairingMode | Server → Client | ACKNOWLEDGE | M | Server requests Client to exit pairing mode. |
-| 0x0008 | Identify | Client → Server | ACKNOWLEDGE | M | Physical identification indication. |
-| 0x0009 | ConnectionControlRequest | Server → Client | ACKNOWLEDGE           | O           | Server requests Client to enable or disable the wireless connection. |
-| 0x000A | ProfileDiscoveryRequest        | Server → Client | ACKNOWLEDGE           | M           | Server requests Client to restart Profile Discovery. |
-| 0x000B | LinkEstablishmentRequest    | Client → Server | LinkEstablishmentResponse | M       | Client initiates link establishment and declares Client UART buffer size. |
-| 0x000C | LinkEstablishmentResponse   | Server → Client | N                     | M           | Server returns low-power feature and Server UART buffer size. |
-| 0x0020 | OtaPrepare | Client → Server | ACKNOWLEDGE | O | Declares that the firmware image is ready. |
-| 0x0021 | OtaCancel | Client → Server | ACKNOWLEDGE | O | Cancels the upgrade. |
-| 0x0022 | OtaChunkRequest | Server → Client | OtaChunkData | O | Requests a firmware chunk. |
-| 0x0023 | OtaChunkData | Client → Server | N | O | Returns a firmware chunk. |
-| 0x0024 | OtaApplyRequest | Server → Client | OtaApplyResponse | O | Image verification passed; requests switch confirmation. |
-| 0x0025 | OtaApplyResponse | Client → Server | N | O | Confirms that Server may switch the image. |
-| 0x0026 | OtaAbortNotify | Server → Client | ACKNOWLEDGE | O | Server actively aborts the upgrade. |
+| 0x0001 | ProfileDiscoveryComplete  | Client → Server | ACKNOWLEDGE               | M           | Notifies Server that Profile Discovery has completed. |
+| 0x0002 | NetworkResetNotify        | Client → Server | ACKNOWLEDGE               | M           | Client notifies Server that the wireless side received a network reset request. |
+| 0x0003 | FactoryResetNotify        | Client → Server | ACKNOWLEDGE               | M           | Client notifies Server that the wireless side received a factory reset request. |
+| 0x0004 | NetworkResetRequest       | Server → Client | ACKNOWLEDGE               | M           | Server requests Client to reset the network. |
+| 0x0005 | FactoryResetRequest       | Server → Client | ACKNOWLEDGE               | M           | Server requests Client to perform factory reset. |
+| 0x0006 | EnterPairingMode          | Server → Client | ACKNOWLEDGE               | M           | Server requests Client to enter pairing mode. |
+| 0x0007 | ExitPairingMode           | Server → Client | ACKNOWLEDGE               | M           | Server requests Client to exit pairing mode. |
+| 0x0008 | Identify                  | Client → Server | ACKNOWLEDGE               | M           | Physical identification indication. |
+| 0x0009 | ConnectionControlRequest  | Server → Client | ACKNOWLEDGE               | O           | Server requests Client to enable or disable the wireless connection. |
+| 0x000A | ProfileDiscoveryRequest   | Server → Client | ACKNOWLEDGE               | M           | Server requests Client to restart Profile Discovery. |
+| 0x000B | LinkEstablishmentRequest  | Client → Server | LinkEstablishmentResponse | M           | Client initiates link establishment and declares Client UART buffer size. |
+| 0x000C | LinkEstablishmentResponse | Server → Client | N                         | M           | Server returns low-power feature and Server UART buffer size. |
+| 0x0020 | OtaPrepare                | Client → Server | ACKNOWLEDGE               | O           | Declares that the firmware image is ready. |
+| 0x0021 | OtaCancel                 | Client → Server | ACKNOWLEDGE               | O           | Cancels the upgrade. |
+| 0x0022 | OtaChunkRequest           | Server → Client | OtaChunkData              | O           | Requests a firmware chunk. |
+| 0x0023 | OtaChunkData              | Client → Server | N                         | O           | Returns a firmware chunk. |
+| 0x0024 | OtaApplyRequest           | Server → Client | OtaApplyResponse          | O           | Image verification passed; requests switch confirmation. |
+| 0x0025 | OtaApplyResponse          | Client → Server | N                         | O           | Confirms that Server may switch the image. |
+| 0x0026 | OtaAbortNotify            | Server → Client | ACKNOWLEDGE               | O           | Server actively aborts the upgrade. |
+| 0x0027 | BootLoaderOtaStart        | Client → Server | N                         | O           | Sets the delay before Server enters BootLoader. |
 
 Parameterized commands define parameters in the **Parameters** table of each command. Data Segment encoding rules are defined in [COMMAND (OPC = 0x9)](#command-opc--0x9).
 
@@ -1785,6 +1804,10 @@ This command has no parameters.
 
 This command is sent by Server to request Client to open the pairing window and enter pairing mode. After accepting the request, Client SHOULD update `PairingStatus` and synchronize it by NOTIFY when the state changes.
 
+For a Matter Client, if the device already has a Matter Fabric, Client **SHALL** reject this command with `CommandRejected (0x13)` in ACKNOWLEDGE and **SHALL NOT** open BLE commissioning advertising or a pairing window in response to the request. This restriction is based on the commissioned state; a temporary Thread disconnection does not change it. `PairingStatus` **SHALL** continue to reflect the actual commissioned state (`Paired`). Server **SHOULD** respect the rejection and **SHOULD NOT** repeatedly retry opening the window while the commissioned state remains unchanged.
+
+If a BLE reconnection is needed after BLE OTA to check the version, Server **SHALL** determine, retain, and handle that requirement. Client **SHALL NOT** restore BLE commissioning advertising solely because it rebooted after BLE OTA. Server **SHALL** use this command to request a window after AECP Link Establishment and Profile discovery have completed; the window closes through the existing timeout mechanism or `ExitPairingMode`. This scenario does not bypass the Matter commissioned-state restriction above and introduces no new commands, attributes, or BLE OTA completion notifications; how Server identifies the need for a version recheck is defined by its product logic.
+
 This command has no parameters.
 
 #### ExitPairingMode
@@ -1824,12 +1847,13 @@ This command requests Server to perform a physical identification action, such a
 
 ### Firmware Upgrade (OTA)
 
-Foundation Profile defines two firmware upgrade methods:
+Foundation Profile defines three firmware upgrade methods:
 
 | Upgrade Method | Use Case |
 | --- | --- |
 | IAP OTA | Server receives firmware chunks while the application is running and switches image after verification succeeds. |
-| BootLoader OTA | Client notifies Server to enter BootLoader; subsequent firmware transfer is carried by XMODEM. |
+| BootLoader OTA| Client notifies Server to enter BootLoader through hardware I/O; subsequent firmware transfer is carried by XMODEM. |
+| BootLoader OTA By Command | Client notifies Server to enter BootLoader through a command; subsequent firmware transfer is carried by XMODEM. |
 
 #### OTA Capability Selection Flow
 
@@ -1840,12 +1864,13 @@ Before initiating any OTA flow, Client SHALL use `Profile ID = 0x0000` to READ `
 | `0x00` | NotSupported | Server does not support OTA, and Client SHALL NOT initiate OTA. |
 | `0x01` | IapOta | Client SHALL use the IAP OTA command flow. |
 | `0x02` | BootLoaderOta | Client SHALL use the BootLoader OTA flow and support GPIO entry into BootLoader according to hardware requirements. |
+| `0x03` | BootLoaderOtaByCommand | Client SHALL use the BootLoader OTA flow with command entry. |
 
 If READ `OtaUpgradeMethod` fails, Client SHALL NOT initiate OTA. Client must not directly send `OtaPrepare` or trigger BootLoader entry timing when Server OTA capability is unknown.
 
 #### OTA Version Compatibility Requirements
 
-To ensure firmware capability compatibility between Client and Server, when Server firmware is upgraded, Client firmware SHALL be upgraded in the same OTA task. Client SHALL NOT start its own OTA before confirming that Server OTA succeeded. If Server OTA success cannot be confirmed, Client SHALL terminate the current OTA.
+If the Client version changes, Client SHALL perform its own OTA after confirming Server OTA success. If Server OTA success cannot be confirmed, Client SHALL terminate the current OTA task.
 
 #### IAP OTA Flow
 
@@ -1872,6 +1897,8 @@ This command notifies Server that Client is ready to provide the firmware image.
 ##### OtaCancel
 
 This command cancels the current OTA flow. After accepting this command, Server SHALL reset the OTA state machine.
+
+For BootLoader OTA By Command, after accepting this command, Server SHALL stop the BootLoader entry countdown and restore `BootLoaderEntryDelay` to `0xFFFF`.
 
 This command has no parameters.
 
@@ -1942,8 +1969,8 @@ The normal IAP OTA flow consists of seven stages:
 3. **Verification stage**: After receiving the complete image, Server verifies the firmware body CRC. If verification fails, Server reports the failure state by `OtaStatus` REPORT or actively aborts by sending `OtaAbortNotify`.
 4. **Apply confirmation stage**: After verification succeeds, Server sends `OtaApplyRequest`. After Client returns `OtaApplyResponse`, Server SHALL start switching the image and reboot.
 5. **Server version confirmation stage**: After Server switches to the new image and re-enters the application, it SHALL report the latest value of `ServerSoftwareVersion` by REPORT. Client SHALL check whether the version is the target version and return `ACKNOWLEDGE(Status=0x00)` for confirmation.
-6. **Client OTA stage**: After Client confirms that Server OTA succeeded, it SHALL perform its own OTA. Server OTA and Client OTA SHALL be upgraded as a pair to ensure firmware version compatibility between both sides.
-7. **Re-initialization stage**: After Client OTA completes and Client reboots, Client SHALL perform Link Establishment and Profile Discovery again (see [Chapter 4](#chapter-4-initialization)), reading `ProductProfileID`, each Profile's `ServerAttributeList`, and the current values of discovered Server attributes. After Client completes rediscovery, it SHALL send `ProfileDiscoveryComplete` again. Before Server returns `ACKNOWLEDGE(Status=0x00)`, it SHALL NOT proactively QUERY Client attributes or REPORT Server attributes. After ACK completes, Server MAY restart proactive data synchronization to ensure that Server's updated capabilities and Client's updated protocol stack capabilities are synchronized again.
+6. **Client OTA stage**: After confirming Server OTA success, Client MAY perform its own OTA and reboot after completion. If Client does not perform its own OTA, it SHALL reboot directly.
+7. **Re-initialization stage**: After reboot, Client SHALL repeat [Link Establishment](#link-establishment) and [Profile Discovery](#profile-discovery). After Profile discovery completes, Server SHALL repeat Server data synchronization.
 
 ![IAP OTA upgrade flow](https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/en/iap_ota_sequence.svg)
 
@@ -1996,10 +2023,65 @@ The normal BootLoader OTA flow consists of seven stages:
 3. **XMODEM firmware transfer stage**: After receiving `'C'`, Client transfers firmware packets according to the standard XMODEM protocol. AECP does not carry BootLoader OTA firmware chunks, retransmissions, or end acknowledgements.
 4. **Verification and image switch stage**: After Server receives the complete firmware through XMODEM and completes verification, it resets itself or jumps to the new image.
 5. **Server version confirmation stage**: After Server re-enters the application, it SHALL report the latest value of `ServerSoftwareVersion` by REPORT. Client SHALL check whether the version is the target version and return `ACKNOWLEDGE(Status=0x00)` for confirmation.
-6. **Client OTA stage**: After Client confirms that Server OTA succeeded, it SHALL perform its own OTA. Server OTA and Client OTA SHALL be upgraded as a pair to ensure firmware version compatibility between both sides.
-7. **Re-initialization stage**: After Client OTA completes and Client reboots, Client SHALL perform Link Establishment and Profile Discovery again (see [Chapter 4](#chapter-4-initialization)), reading `ProductProfileID`, each Profile's `ServerAttributeList`, and the current values of discovered Server attributes. After Client completes rediscovery, it SHALL send `ProfileDiscoveryComplete` again. Before Server returns `ACKNOWLEDGE(Status=0x00)`, it SHALL NOT proactively QUERY Client attributes or REPORT Server attributes. After ACK completes, Server MAY restart proactive data synchronization to ensure that Server's updated capabilities and Client's updated protocol stack capabilities are synchronized again.
+6. **Client OTA stage**: After confirming Server OTA success, Client MAY perform its own OTA and reboot after completion. If Client does not perform its own OTA, it SHALL reboot directly.
+7. **Re-initialization stage**: After reboot, Client SHALL repeat [Link Establishment](#link-establishment) and [Profile Discovery](#profile-discovery). After Profile discovery completes, Server SHALL repeat Server data synchronization.
 
 After BootLoader OTA enters the Server upgrade process, Client SHALL use the `ServerSoftwareVersion` REPORT as the basis for determining Server OTA success. If Client does not receive the REPORT within the timeout period, or if the received version is not the target version, Client SHALL retry the Server OTA flow, up to **3 times**. If Server OTA success still cannot be confirmed after 3 retries, Client SHALL terminate the current OTA and SHALL NOT start its own OTA.
+
+#### BootLoader OTA By Command
+
+BootLoader OTA By Command is used to uniformly describe, under AECP, the flow in which Server enters BootLoader and then completes firmware transfer through the standard XMODEM protocol.
+
+Unlike IAP OTA, BootLoader OTA By Command does not transfer firmware chunks through AECP attributes or commands.
+
+Client SHALL use the flow in this section only when `OtaUpgradeMethod = BootLoaderOtaByCommand`.
+
+##### BootLoader OTA By Command Entry Method
+
+Client sends `BootLoaderOtaStart` carrying the BootLoader entry delay parameter `DelayMs` (default: 3000 ms), then READs `BootLoaderEntryDelay`. After a valid read, if the remaining time is less than or equal to 1 second, Client may directly start receiving and transmitting data according to XMODEM. Otherwise, Client sends a start command with `DelayMs = 0`, then receives and transmits data according to XMODEM. Server enters BootLoader upon the zero-delay start command or countdown expiry.
+
+##### BootLoaderOtaStart Command
+
+This command notifies Server that Client is ready to provide the firmware image. After accepting the request, Server SHALL set the waiting time before BootLoader entry to the `DelayMs` parameter and start the countdown. This command declares `Response = N`. If Server cannot execute the start request, it SHALL NOT start the countdown. Client queries the start status by READ of `BootLoaderEntryDelay`.
+
+###### Parameters
+
+| Parameter Order | Name | Type | Constraint | Default |
+| --- | --- | --- | --- | --- |
+| 1 | DelayMs | uint32 | 0 ~ 0xFFFE | 3000 |
+
+###### Field Descriptions
+
+* `DelayMs`: Waiting time before BootLoader entry, in milliseconds, with a default value of `3000` (3 seconds). Client determines whether to send a start command with `DelayMs = 0` from the remaining waiting time; see [BootLoader Start Confirmation and Cancellation](#bootLoader-start-confirmation-and-cancellation).
+
+After accepting the start request, Server SHALL start a timer for the specified delay and maintain `BootLoaderEntryDelay`. Repeated start requests SHALL reset the countdown. `DelayMs = 0` is valid only while the countdown is running.
+
+##### BootLoader Start Confirmation and Cancellation
+
+After sending `BootLoaderOtaStart` with the delay parameter `DelayMs`, Client SHALL READ `BootLoaderEntryDelay`. If READ_RESPONSE Status is `Success` and the value satisfies `0 ≤ BootLoaderEntryDelay ≤ DelayMs`, Client SHALL process the remaining waiting time as follows:
+
+* Less than or equal to `1000 ms`: Without sending another start command, receive and transmit data according to XMODEM.
+* Greater than `1000 ms`: Send `BootLoaderOtaStart` with `DelayMs` set to `0`, then receive and transmit data according to XMODEM.
+
+The validity check uses `DelayMs` from the preceding delayed start command. For read timeout and retransmission, see [Retry Mechanism](#retry-mechanism).
+
+If reading still fails after 3 retries, or the returned `BootLoaderEntryDelay` is the invalid value `0xFFFF` or exceeds `DelayMs`, Client SHALL send `OtaCancel`.
+
+##### BootLoader OTA By Command Flow
+
+![BootLoader OTA By Command Flow](https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/en/bootloader_ota_command_sequence.svg)
+
+The normal BootLoader OTA By Command flow consists of seven stages:
+
+1. **Capability selection stage**: Before initiating BootLoader OTA By Command, Client SHALL first READ `OtaUpgradeMethod` and enter this flow only when Server returns `BootLoaderOtaByCommand`.
+2. **BootLoader entry stage**: Client sends a delayed `BootLoaderOtaStart`, READs `BootLoaderEntryDelay`, and determines whether to send a zero-delay start command from the remaining time, then enters the XMODEM transfer flow. Server enters BootLoader upon the zero-delay command or countdown expiry, then starts the XMODEM transfer flow.
+3. **XMODEM firmware transfer stage**: After receiving `'C'`, Client transfers firmware packets according to the standard XMODEM protocol. AECP does not carry BootLoader OTA By Command firmware chunks, retransmissions, or end acknowledgements.
+4. **Verification and image switch stage**: After Server receives the complete firmware through XMODEM and completes verification, it resets itself or jumps to the new image.
+5. **Server version confirmation stage**: After Server re-enters the application, it SHALL report the latest value of `ServerSoftwareVersion` by REPORT. Client SHALL check whether the version is the target version and return `ACKNOWLEDGE(Status=0x00)` for confirmation.
+6. **Client OTA stage**: After confirming Server OTA success, Client MAY perform its own OTA and reboot after completion. If Client does not perform its own OTA, it SHALL reboot directly.
+7. **Re-initialization stage**: After reboot, Client SHALL repeat [Link Establishment](#link-establishment) and [Profile Discovery](#profile-discovery). After Profile discovery completes, Server SHALL repeat Server data synchronization.
+
+After BootLoader OTA By Command enters the Server upgrade process, Client SHALL use the `ServerSoftwareVersion` REPORT as the basis for determining Server OTA success. If Client does not receive the REPORT within the timeout period, or if the received version is not the target version, Client SHALL retry the Server OTA flow, up to **3 times**. If Server OTA success still cannot be confirmed after 3 retries, Client SHALL terminate the current OTA and SHALL NOT start its own OTA.
 
 #### OTA Header Format
 
@@ -2558,6 +2640,8 @@ The Client SHALL READ this Attribute during Profile Discovery. This Attribute is
 | 0x1012 | On | Client → Server | ACKNOWLEDGE | O | Turn on the light. |
 | 0x1013 | MoveToLevel | Client → Server | ACKNOWLEDGE | O | Set the target light level. |
 | 0x1014 | MoveToColorTemperature | Client → Server | ACKNOWLEDGE | O | Set the target light color temperature. |
+| 0x1015 | EnableQuietModeReq | Client → Server | ACKNOWLEDGE | O | Enable quiet mode. |
+| 0x1016 | DisableQuietModeReq | Client → Server | ACKNOWLEDGE | O | Disable quiet mode. |
 
 The parameters of a Command with parameters are encoded in parameter order. Data Segment encoding is defined in [COMMAND (OPC = 0x9)](#command-opc--0x9).
 
@@ -2775,6 +2859,22 @@ This Command requests that the target light color temperature be set.
 | 1 | ColorTemperature | uint16 | ColorTempMin to ColorTempMax, K | - |
 
 `ColorTemperature` is expressed in kelvins. The final setting SHALL be reported through `ColorTemperature`.
+
+#### EnableQuietModeReq Command
+
+This Command requests that the device enable quiet mode. It has no parameters.
+
+When quiet mode is enabled, the Server SHALL suppress operation prompt sounds.
+
+After successfully accepting and applying the request, the Server SHALL return `ACKNOWLEDGE(Status=0x00)`.
+
+#### DisableQuietModeReq Command
+
+This Command requests that the device disable quiet mode. It has no parameters.
+
+When quiet mode is disabled, the Server SHALL restore operation prompt sounds.
+
+After successfully accepting and applying the request, the Server SHALL return `ACKNOWLEDGE(Status=0x00)`.
 
 ## Chapter 9 Toilet Profile (Profile ID = 0x1002)
 
@@ -3357,7 +3457,7 @@ AECP defines no Event opcode. Each `Aqara Toilet Cluster` Event SHALL therefore 
 | 0x03 | NozzleCleanExecutionResult | 0x103E | [OperationResultEnum8](#operationresultenum8-type) |
 | 0x04 | FoamShieldExecutionResult | 0x103F | [OperationResultEnum8](#operationresultenum8-type) |
 
-The REPORT frame SHALL use `Profile ID = 0x1001`. Its Data Segment SHALL contain one or more contiguous Attribute Blocks in the format defined by [Chapter 3 Data Segment Encoding Rules](#data-segment-encoding-rules):
+The REPORT frame SHALL use `Profile ID = 0x1002`. Its Data Segment SHALL contain one or more contiguous Attribute Blocks in the format defined by [Chapter 3 Data Segment Encoding Rules](#data-segment-encoding-rules):
 
 ....
 +--------+-----------+------+     +--------+-----------+------+
