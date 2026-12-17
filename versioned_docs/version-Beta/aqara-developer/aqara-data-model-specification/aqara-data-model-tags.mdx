@@ -143472,12 +143472,41 @@ Manages canvas layouts and image resources, supporting image download, storage, 
       <td>Remaining image storage capacity</td>
       <td>O</td>
     </tr>
+    <tr>
+      <td>0x5296</td>
+      <td><a href="#ref_VideoPlaybackSpeed">VideoPlaybackSpeed</a></td>
+      <td>Video playback speed</td>
+      <td>O</td>
+    </tr>
   </tbody>
 </table>
 
 ### Command
 
-This Function does not contain any Commands.
+<table>
+  <thead>
+    <tr>
+      <th>Command ID</th>
+      <th>Code</th>
+      <th>Name</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x9DCA</td>
+      <td><a href="#ref_DisplaySceneWithBrightnessAndPlaybackSpeed">DisplaySceneWithBrightnessAndPlaybackSpeed</a></td>
+      <td>Execute scene and set global brightness and playback speed</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DCB</td>
+      <td><a href="#ref_VideoPlaybackControl">VideoPlaybackControl</a></td>
+      <td>Pause or resume playback</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
 
 ### Data Types
 
@@ -143607,6 +143636,137 @@ This enumeration defines the valid values of the Present Value for the ImageTran
   </tbody>
 </table>
 
+##### VideoPlaybackSpeedEnum8 Type {#ref_VideoPlaybackSpeedEnum8}
+
+This enumeration defines the valid values of the Present Value for the VideoPlaybackSpeed Trait.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>Speed0_5</td>
+      <td>0.5x</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Speed1</td>
+      <td>1x</td>
+    </tr>
+    <tr>
+      <td>0x02</td>
+      <td>Speed1_5</td>
+      <td>1.5x</td>
+    </tr>
+    <tr>
+      <td>0x03</td>
+      <td>Speed2</td>
+      <td>2x</td>
+    </tr>
+    <tr>
+      <td>0x04</td>
+      <td>Speed0_1</td>
+      <td>0.1x</td>
+    </tr>
+  </tbody>
+</table>
+
+##### VideoPlaybackActionEnum8 Type {#ref_VideoPlaybackActionEnum8}
+
+This enumeration defines the playback action of the VideoPlaybackControl Command.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>Pause</td>
+      <td>Pause playback</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Resume</td>
+      <td>Resume playback</td>
+    </tr>
+  </tbody>
+</table>
+
+##### VideoPlaybackControl Command Structure Type {#ref_VideoPlaybackControlCommandStructure}
+
+Parameter structure of the VideoPlaybackControl Command.
+
+<table>
+  <thead>
+    <tr>
+      <th>Structure Member Index</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Required</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Action</td>
+      <td><a href="#ref_VideoPlaybackActionEnum8">VideoPlaybackActionEnum8</a></td>
+      <td>M</td>
+      <td>Playback action. <code>Pause</code> pauses the current video, <code>Resume</code> resumes the current video.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### DisplaySceneWithBrightnessAndPlaybackSpeed Command Structure Type {#ref_DisplaySceneWithBrightnessAndPlaybackSpeedCommandStructure}
+
+Parameter structure of the DisplaySceneWithBrightnessAndPlaybackSpeed Command.
+
+<table>
+  <thead>
+    <tr>
+      <th>Structure Member Index</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Required</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>SceneID</td>
+      <td>uint32</td>
+      <td>M</td>
+      <td>ID of the image or video scene to be executed; the type is the same as the image ID of this Function.</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Brightness</td>
+      <td>uint8</td>
+      <td>M</td>
+      <td>Global screen brightness, ranging from 1-100, in %. 1 is the lowest brightness and 100 is the highest brightness; 0 is not allowed and the default value is 100. Brightness applies globally and is not a property stored separately for this scene.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>PlaybackSpeed</td>
+      <td><a href="#ref_VideoPlaybackSpeedEnum8">VideoPlaybackSpeedEnum8</a></td>
+      <td>M</td>
+      <td>Video playback speed. The levels are 0.1x, 0.5x, 1x, 1.5x and 2x, with 1x as the default. It applies only to video scenes; for image scenes the default setting is 1x.</td>
+    </tr>
+  </tbody>
+</table>
+
 ### Trait Definitions
 
 <table>
@@ -143666,6 +143826,11 @@ This enumeration defines the valid values of the Present Value for the ImageTran
     <tr>
       <td>0x50F1</td>
       <td><a href="#ref_FreeStorageCapacity">FreeStorageCapacity</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5296</td>
+      <td><a href="#ref_VideoPlaybackSpeed">VideoPlaybackSpeed</a></td>
       <td>O</td>
     </tr>
   </tbody>
@@ -144251,9 +144416,111 @@ Reports the available remaining storage capacity of the device's album, in KB.
   </tbody>
 </table>
 
+#### VideoPlaybackSpeed Trait (Video Playback Speed) {#ref_VideoPlaybackSpeed}
+
+Video playback speed. The levels are 0.1x, 0.5x, 1x, 1.5x and 2x. The default is 1x.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5296</td>
+      <td>VideoPlaybackSpeed</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_VideoPlaybackSpeedEnum8">VideoPlaybackSpeedEnum8</a></td>
+      <td></td>
+      <td>1</td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0006</td>
+      <td>Supported Value</td>
+      <td>list[<a href="#ref_VideoPlaybackSpeedEnum8">VideoPlaybackSpeedEnum8</a>]</td>
+      <td></td>
+      <td></td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0007</td>
+      <td>Default Value</td>
+      <td><a href="#ref_VideoPlaybackSpeedEnum8">VideoPlaybackSpeedEnum8</a></td>
+      <td></td>
+      <td>1</td>
+      <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
 ### Command Definitions
 
-This Function does not contain any Commands.
+<table>
+  <thead>
+    <tr>
+      <th>Command ID</th>
+      <th>Name</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x9DCA</td>
+      <td><a href="#ref_DisplaySceneWithBrightnessAndPlaybackSpeed">DisplaySceneWithBrightnessAndPlaybackSpeed</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9DCB</td>
+      <td><a href="#ref_VideoPlaybackControl">VideoPlaybackControl</a></td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### DisplaySceneWithBrightnessAndPlaybackSpeed Command {#ref_DisplaySceneWithBrightnessAndPlaybackSpeed}
+
+This Command carries the ID of the scene to be executed and sets the global brightness and the video playback speed at the same time. The device executes the image or video scene corresponding to `SceneID`, sets the global brightness to `Brightness`, and sets the video playback speed to `PlaybackSpeed`. Brightness is not an independent property of an individual scene. `PlaybackSpeed` applies only to video scenes; image scenes may ignore this parameter. This Command does not pause or resume playback.
+
+On success, the device SHALL update the Present Value of [DisplayImage](#ref_DisplayImage) to this `SceneID` and SHALL Report [DisplayImage](#ref_DisplayImage); for video scenes, the device SHALL update the Present Value of [VideoPlaybackSpeed](#ref_VideoPlaybackSpeed) to this `PlaybackSpeed` and SHALL Report [VideoPlaybackSpeed](#ref_VideoPlaybackSpeed). On failure, it SHALL NOT update or report the above Traits.
+
+##### Parameters
+
+[DisplaySceneWithBrightnessAndPlaybackSpeed Command Structure](#ref_DisplaySceneWithBrightnessAndPlaybackSpeedCommandStructure)
+
+#### VideoPlaybackControl Command {#ref_VideoPlaybackControl}
+
+Pauses or resumes the current video. When `Action` is `Pause`, playback is paused; when `Action` is `Resume`, playback is resumed. This Command does not change the playback speed.
+
+##### Parameters
+
+[VideoPlaybackControl Command Structure](#ref_VideoPlaybackControlCommandStructure)
 
 ## VoiceAssistant (Voice Assistant) {#ref_Aqara_Spec_VoiceAssistant}
 
