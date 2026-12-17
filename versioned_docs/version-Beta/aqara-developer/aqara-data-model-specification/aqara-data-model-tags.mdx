@@ -2067,6 +2067,13 @@ Special types: Root, Public. They correspond to the Root Endpoint and Public End
     <tr>
       <td>0x000C</td>
       <td>Switch (Switch)</td>
+      <td><a href="#ref_Aqara_Spec_ZigbeeSubscribe">ZigbeeSubscribe</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x000C</td>
+      <td>Switch (Switch)</td>
       <td><a href="#ref_Aqara_Spec_EndpointLabel">EndpointLabel</a></td>
       <td>O</td>
       <td></td>
@@ -3203,6 +3210,13 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td>0x0024</td>
       <td>Button (Wireless Switch)</td>
       <td><a href="#ref_Aqara_Spec_SwitchConfiguration">SwitchConfiguration</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0024</td>
+      <td>Button (Wireless Switch)</td>
+      <td><a href="#ref_Aqara_Spec_ZigbeeSubscribe">ZigbeeSubscribe</a></td>
       <td>O</td>
       <td></td>
     </tr>
@@ -43137,7 +43151,7 @@ Indicates the remaining battery charge percentage. When the current battery leve
       <td>Present Value</td>
       <td>float</td>
       <td></td>
-      <td>50</td>
+      <td>100</td>
       <td>RV</td>
       <td>O</td>
     </tr>
@@ -43173,7 +43187,7 @@ Indicates the remaining battery charge percentage. When the current battery leve
       <td>Default Value</td>
       <td>float</td>
       <td></td>
-      <td>50</td>
+      <td>100</td>
       <td>RW</td>
       <td>O</td>
     </tr>
@@ -93007,7 +93021,7 @@ Indicates the remaining battery power percentage.
       <td>Present Value</td>
       <td>float</td>
       <td>O</td>
-      <td>50</td>
+      <td>100</td>
       <td>RV</td>
       <td>M</td>
     </tr>
@@ -93043,7 +93057,7 @@ Indicates the remaining battery power percentage.
       <td>Default Value</td>
       <td>float</td>
       <td>O</td>
-      <td>50</td>
+      <td>100</td>
       <td>RW</td>
       <td>O</td>
     </tr>
@@ -152780,6 +152794,12 @@ Defines the camera power consumption strategy and work modes, adapting to differ
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5295</td>
+      <td><a href="#ref_SensorModeBatteryThreshold">SensorModeBatteryThreshold</a></td>
+      <td>Sensor mode battery threshold</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4FD3</td>
       <td><a href="#ref_RangeTestMode">RangeTestMode</a></td>
       <td>Enter ranging test mode</td>
@@ -152830,6 +152850,40 @@ This enumeration defines the valid values of the Present Value for the CamWorkMo
   </tbody>
 </table>
 
+##### SensorModeBatteryThresholdTraitPresentValueStructure Type {#ref_SensorModeBatteryThresholdTraitPresentValueStructure}
+
+This structure defines the field layout of the Present Value for the [SensorModeBatteryThreshold](#ref_SensorModeBatteryThreshold) Trait. Both thresholds are expressed as battery percentage.
+
+<table>
+  <thead>
+    <tr>
+      <th>Structure Member Index</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Required</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>EntryThreshold</td>
+      <td>float</td>
+      <td>M</td>
+      <td>Entry threshold. The value range is 0% to 100% with a step of 1%, and the default value is 6%. The device enters sensor mode when the battery level drops below this value.</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>ExitThreshold</td>
+      <td>float</td>
+      <td>M</td>
+      <td>Exit threshold. The value range is 0% to 100% with a step of 1%, and the default value is 10%. The device exits sensor mode when the battery level rises above this value.</td>
+    </tr>
+  </tbody>
+</table>
+
+The two members must satisfy `EntryThreshold < ExitThreshold`. According to the Aqara business interaction encoding specification, JSON uses the decimal string of the member index as the key, and CBOR uses the unsigned integer of the member index as the key.
+
 ### Trait Definitions
 
 <table>
@@ -152864,6 +152918,11 @@ This enumeration defines the valid values of the Present Value for the CamWorkMo
     <tr>
       <td>0x5288</td>
       <td><a href="#ref_AOVLowBatteryPowerSavingEnable">AOVLowBatteryPowerSavingEnable</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5295</td>
+      <td><a href="#ref_SensorModeBatteryThreshold">SensorModeBatteryThreshold</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -153182,6 +153241,57 @@ The value `0` means disabled and `1` means enabled. The default value is `1`.
       <td></td>
       <td>1</td>
       <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### SensorModeBatteryThreshold Trait (Sensor Mode Battery Threshold) {#ref_SensorModeBatteryThreshold}
+
+Sets the thresholds for the device to enter and exit sensor mode due to low battery. The device decides whether to switch modes based on the current mode and the remaining battery level:
+
+* When the device is not in sensor mode, it enters sensor mode and stops stream pulling only when the battery level drops below `EntryThreshold`.
+* When the device is already in sensor mode, it exits sensor mode and resumes stream pulling only when the battery level rises above `ExitThreshold`.
+
+When the battery level is between the two thresholds (including both endpoints), the device keeps the current mode to avoid frequent switching. For example, with the default configuration, the device enters sensor mode when the battery level drops to 5%; when the level rises back to 10%, stream pulling remains disabled, and pulling resumes only when the level reaches 11%.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5295</td>
+      <td>SensorModeBatteryThreshold</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_SensorModeBatteryThresholdTraitPresentValueStructure">SensorModeBatteryThresholdTraitPresentValueStructure</a></td>
+      <td><code>0 &amp;lt;= EntryThreshold &amp;lt; ExitThreshold &amp;lt;= 100</code></td>
+      <td><code>&#123;&amp;quot;0&amp;quot;:6,&amp;quot;1&amp;quot;:10&#125;</code></td>
+      <td>RVW</td>
       <td>O</td>
     </tr>
   </tbody>
