@@ -1287,9 +1287,9 @@ After Server data synchronization completes, Client and Server enter Normal Oper
 
 #### Reconnection Check after BLE OTA
 
-If the product needs a BLE reconnection after BLE OTA to check the version, Server (sub MCU) **SHALL** determine, retain, and handle that requirement. Client (module) **SHALL NOT** automatically restore BLE commissioning advertising because it rebooted after the update. After Link Establishment completes and Server has received `ProfileDiscoveryComplete` and returned `ACKNOWLEDGE(Status=0x00)`, Server **SHALL** QUERY `PairingStatus` as needed and request a window through [EnterPairingMode](#enterpairingmode-command).
+If the product needs a BLE reconnection after BLE OTA to check the version, Server (sub MCU) **SHALL** determine, retain, and handle that requirement. Client (module) **SHALL NOT** automatically restore BLE commissioning advertising because it rebooted after the update. After Link Establishment completes and Server has received `ProfileDiscoveryComplete` and returned `ACKNOWLEDGE(Status=0x00)`, Server **SHALL** QUERY `PairingStatus` as needed and request a window through [EnterPairingMode](#enterpairingmode).
 
-A Matter Client that already has a Matter Fabric **SHALL** reject the request with `CommandRejected (0x13)`; a temporary Thread disconnection does not change this rule. Server **SHOULD NOT** repeatedly retry while the commissioned state remains unchanged. Window closure uses the existing timeout mechanism or [EnterPairingMode](#enterpairingmode-command). This flow defines no new BLE OTA completion notification; how Server identifies the need for a version recheck is defined by its product logic.
+A Matter Client that already has a Matter Fabric **SHALL** reject the request with `CommandRejected (0x13)`; a temporary Thread disconnection does not change this rule. Server **SHOULD NOT** repeatedly retry while the commissioned state remains unchanged. Window closure uses the existing timeout mechanism or [EnterPairingMode](#enterpairingmode). This flow defines no new BLE OTA completion notification; how Server identifies the need for a version recheck is defined by its product logic.
 
 ### Complete Startup Sequence Diagram
 
@@ -2052,7 +2052,7 @@ This command notifies Server that Client is ready to provide the firmware image.
 
 ###### Field Descriptions
 
-* `DelayMs`: Waiting time before BootLoader entry, in milliseconds, with a default value of `3000` (3 seconds). Client determines whether to send a start command with `DelayMs = 0` from the remaining waiting time; see [BootLoader Start Confirmation and Cancellation](#bootLoader-start-confirmation-and-cancellation).
+* `DelayMs`: Waiting time before BootLoader entry, in milliseconds, with a default value of `3000` (3 seconds). Client determines whether to send a start command with `DelayMs = 0` from the remaining waiting time; see [BootLoader Start Confirmation and Cancellation](#bootloader-start-confirmation-and-cancellation).
 
 After accepting the start request, Server SHALL start a timer for the specified delay and maintain `BootLoaderEntryDelay`. Repeated start requests SHALL reset the countdown. `DelayMs = 0` is valid only while the countdown is running.
 
