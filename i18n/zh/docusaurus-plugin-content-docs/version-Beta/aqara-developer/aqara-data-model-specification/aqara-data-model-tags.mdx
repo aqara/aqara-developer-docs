@@ -2067,6 +2067,13 @@ Device Type 用于描述 Endpoint 的设备类型，一个 Device 可以由一�
     <tr>
       <td>0x000C</td>
       <td>Switch（开关）</td>
+      <td><a href="#ref_Aqara_Spec_ZigbeeSubscribe">ZigbeeSubscribe</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x000C</td>
+      <td>Switch（开关）</td>
       <td><a href="#ref_Aqara_Spec_EndpointLabel">EndpointLabel</a></td>
       <td>O</td>
       <td></td>
@@ -3203,6 +3210,13 @@ AirConditioner 与 SingleSetpointAC 都实现 `Output` 和 `HeaterCooler`，区�
       <td>0x0024</td>
       <td>Button（无线开关）</td>
       <td><a href="#ref_Aqara_Spec_SwitchConfiguration">SwitchConfiguration</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0024</td>
+      <td>Button（无线开关）</td>
+      <td><a href="#ref_Aqara_Spec_ZigbeeSubscribe">ZigbeeSubscribe</a></td>
       <td>O</td>
       <td></td>
     </tr>
@@ -43137,7 +43151,7 @@ Supported Value 参数提供设备支持的电池描述字符串列表；实现�
       <td>Present Value</td>
       <td>float</td>
       <td></td>
-      <td>50</td>
+      <td>100</td>
       <td>RV</td>
       <td>O</td>
     </tr>
@@ -43173,7 +43187,7 @@ Supported Value 参数提供设备支持的电池描述字符串列表；实现�
       <td>Default Value</td>
       <td>float</td>
       <td></td>
-      <td>50</td>
+      <td>100</td>
       <td>RW</td>
       <td>O</td>
     </tr>
@@ -93007,7 +93021,7 @@ EvseFaultState 表示电动汽车供电设备（EVSE）的当前故障状态。
       <td>Present Value</td>
       <td>float</td>
       <td>O</td>
-      <td>50</td>
+      <td>100</td>
       <td>RV</td>
       <td>M</td>
     </tr>
@@ -93043,7 +93057,7 @@ EvseFaultState 表示电动汽车供电设备（EVSE）的当前故障状态。
       <td>Default Value</td>
       <td>float</td>
       <td>O</td>
-      <td>50</td>
+      <td>100</td>
       <td>RW</td>
       <td>O</td>
     </tr>
@@ -152780,6 +152794,12 @@ WhiteLightToggle Command 的参数结构体。
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5295</td>
+      <td><a href="#ref_SensorModeBatteryThreshold">SensorModeBatteryThreshold</a></td>
+      <td>传感器模式电量阈值</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4FD3</td>
       <td><a href="#ref_RangeTestMode">RangeTestMode</a></td>
       <td>进入测距测试模式</td>
@@ -152830,6 +152850,40 @@ WhiteLightToggle Command 的参数结构体。
   </tbody>
 </table>
 
+##### SensorModeBatteryThresholdTraitPresentValueStructure Type {#ref_SensorModeBatteryThresholdTraitPresentValueStructure}
+
+该结构体定义 [SensorModeBatteryThreshold](#ref_SensorModeBatteryThreshold) 的 Present Value。两个阈值均以电量百分比表示。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>EntryThreshold</td>
+      <td>float</td>
+      <td>M</td>
+      <td>进入阈值，取值范围为 0% ～ 100%，步进为 1%，默认值为 6%。电量低于此值时进入传感器模式。</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>ExitThreshold</td>
+      <td>float</td>
+      <td>M</td>
+      <td>退出阈值，取值范围为 0% ～ 100%，步进为 1%，默认值为 10%。电量高于此值时退出传感器模式。</td>
+    </tr>
+  </tbody>
+</table>
+
+两个成员必须满足 `EntryThreshold < ExitThreshold`。按 Aqara 业务交互编码规范，JSON 使用成员序号的十进制字符串作为键，CBOR 使用成员序号的无符号整数作为键。
+
 ### Trait 定义
 
 <table>
@@ -152864,6 +152918,11 @@ WhiteLightToggle Command 的参数结构体。
     <tr>
       <td>0x5288</td>
       <td><a href="#ref_AOVLowBatteryPowerSavingEnable">AOVLowBatteryPowerSavingEnable</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5295</td>
+      <td><a href="#ref_SensorModeBatteryThreshold">SensorModeBatteryThreshold</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -153182,6 +153241,57 @@ WhiteLightToggle Command 的参数结构体。
       <td></td>
       <td>1</td>
       <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### SensorModeBatteryThreshold Trait（传感器模式电量阈值） {#ref_SensorModeBatteryThreshold}
+
+该 Trait 用于设置设备因低电量进入和退出传感器模式的阈值。设备根据当前模式和剩余电量决定是否切换：
+
+* 未处于传感器模式时，电量低于 `EntryThreshold` 才进入传感器模式并禁止拉流。
+* 已处于传感器模式时，电量高于 `ExitThreshold` 才退出传感器模式并恢复拉流。
+
+电量处于两个阈值之间（含两个端点）时，设备保持当前模式，避免频繁切换。例如，按默认配置，电量降至 5% 时设备进入传感器模式；回升至 10% 时仍禁止拉流，升至 11% 时才恢复拉流。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5295</td>
+      <td>SensorModeBatteryThreshold</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_SensorModeBatteryThresholdTraitPresentValueStructure">SensorModeBatteryThresholdTraitPresentValueStructure</a></td>
+      <td><code>0 &amp;lt;= EntryThreshold &amp;lt; ExitThreshold &amp;lt;= 100</code></td>
+      <td><code>&#123;&amp;quot;0&amp;quot;:6,&amp;quot;1&amp;quot;:10&#125;</code></td>
+      <td>RVW</td>
       <td>O</td>
     </tr>
   </tbody>
