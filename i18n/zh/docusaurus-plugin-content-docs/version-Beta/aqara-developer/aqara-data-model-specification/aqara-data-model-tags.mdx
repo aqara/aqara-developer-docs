@@ -10943,6 +10943,8 @@ Identify Command 的参数结构体。
 
 写入时开启或关闭设备，即控制设备的开关状态。读取表示当前开关状态。取值：false = 关闭，true = 开启。
 
+该 Trait 仅表示本地继电器控制。对于墙壁开关，SwitchConfiguration/ButtonMode 为 DualMode 或 StandardMode 时，物理按键可通过本 Trait 控制本地继电器；WirelessMode 下物理按键不控制本地继电器，DeviceAssociationMode 下按键使用 `DeviceAssociationTarget` 控制关联设备，QuickDoubleControlMode 下按键使用 `QuickDoubleControlDevice` 切换关联继电器，MarsTechMode 下按 MARS 规则控制负载。
+
 <table>
   <thead>
     <tr>
@@ -11326,6 +11328,14 @@ Identify Command 的参数结构体。
 </table>
 
 ### Command 定义
+
+在墙壁开关中，以下本地继电器 Command 仅在 SwitchConfiguration/ButtonMode 为 DualMode 或 StandardMode 时由物理按键使用：
+
+* `Off`：关闭本地继电器。
+* `On`：打开本地继电器。
+* `Toggle`：切换本地继电器。
+
+WirelessMode、DeviceAssociationMode 和 SceneAssociationMode 下不使用本地继电器 On/Off/Toggle 控制链路；QuickDoubleControlMode 和 MarsTechMode 分别使用关联继电器配置或 MARS 控制资源。
 
 <table>
   <thead>
@@ -16711,6 +16721,12 @@ ColorRGB表示RGB颜色空间中的24位颜色值，按 `0xRRGGBB` 打包，不�
 #### ButtonEvent Trait（按钮事件） {#ref_ButtonEvent}
 
 该 Trait 用于「按钮事件」相关数据的访问与上报。
+
+该 Trait 的无线开关事件仅在 SwitchConfiguration 的按键模式为 DualMode 或 WirelessMode 时用于触发无线开关自动化：
+
+* DualMode 下，物理按键同时控制本地继电器并上报无线开关事件。
+* WirelessMode 下，物理按键仅上报无线开关事件，不控制本地继电器。
+* StandardMode 下，物理按键仅控制本地继电器；单击、双击、长按等无线开关事件不生效，不触发无线开关自动化。
 
 <table>
   <thead>
@@ -72060,6 +72076,12 @@ OpenMatterCommissioningWindow Command 的参数结构体。
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5297</td>
+      <td><a href="#ref_SceneAssociationTarget">SceneAssociationTarget</a></td>
+      <td>场景关联目标</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x5110</td>
       <td><a href="#ref_EnableAntiFlicker">EnableAntiFlicker</a></td>
       <td>开启防闪烁</td>
@@ -72164,6 +72186,215 @@ OpenMatterCommissioningWindow Command 的参数结构体。
       <td>0x07</td>
       <td>MarsTechMode</td>
       <td>火星技术。按下物理按键时，按火星技术方式控制负载设备。</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 按键模式涉及的 Aqara Spec Trait/Command
+
+以下表格集中描述每种按键模式涉及的 Aqara Spec 资源。切换模式时，设备应停止使用不适用于新模式的本地控制和事件资源，不应保留旧模式的行为。
+
+<table>
+  <thead>
+    <tr>
+      <th>按键模式</th>
+      <th>Aqara Spec 配置 Trait</th>
+      <th>本地继电器/输出行为</th>
+      <th>按键事件与关联行为</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>Unspecified</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>SwitchConfiguration/ButtonMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>不生效本模式定义的继电器控制行为</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>不生效本模式定义的按键事件或关联行为</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>DualMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>SwitchConfiguration/ButtonMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>使用本地 <code>Output/OnOff</code> 状态及 <code>On</code>、<code>Off</code>、<code>Toggle</code> Command 控制继电器</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>同时使用 <code>Button/ButtonEvent</code> 上报无线开关事件，触发无线开关自动化</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>StandardMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>SwitchConfiguration/ButtonMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>使用本地 <code>Output/OnOff</code> 状态及 <code>On</code>、<code>Off</code>、<code>Toggle</code> Command 控制继电器</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>不使用 <code>Button/ButtonEvent</code> 上报无线开关事件；该模式下单击、双击、长按等事件不触发无线开关自动化</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>WirelessMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>SwitchConfiguration/ButtonMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>不控制本地继电器</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>使用 <code>Button/ButtonEvent</code> 上报无线开关事件，触发无线开关自动化</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>DeviceAssociationMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>SwitchConfiguration/ButtonMode</code>、<code>SwitchConfiguration/DeviceAssociationTarget</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>不控制本地继电器</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>按键仅控制 <code>DeviceAssociationTarget</code> 指定的关联设备，不使用本地继电器控制资源</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>SceneAssociationMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>SwitchConfiguration/ButtonMode</code>、<code>SwitchConfiguration/SceneAssociationTarget</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>不控制本地继电器</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>使用 <code>SceneAssociationTarget</code> 指定场景 ID 和订阅记录 ID；按键触发关联场景</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>QuickDoubleControlMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>SwitchConfiguration/ButtonMode</code>、<code>SwitchConfiguration/QuickDoubleControlDevice</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>不直接使用本地继电器作为控制目标；按键切换关联开关的继电器</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>使用 <code>QuickDoubleControlDevice</code> 指定关联设备和数据点</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>MarsTechMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>SwitchConfiguration/ButtonMode</code>、<code>MARSConfiguration/LoadType</code>、<code>MARSConfiguration/MarsSmartLoadList</code>、<code>MARSConfiguration/PulseDuration</code>、<code>MARSConfiguration/EnableMarsForceOff</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>按火星技术方式控制负载，不应使用普通继电器控制行为作为该模式的替代描述</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>按 MARS 负载控制规则执行，不使用本地继电器控制链路</td>
+      <td></td>
+      <td></td>
+      <td></td>
     </tr>
   </tbody>
 </table>
@@ -72289,6 +72520,38 @@ OpenMatterCommissioningWindow Command 的参数结构体。
   </tbody>
 </table>
 
+##### SceneAssociationTargetTraitPresentValueStructure Type {#ref_SceneAssociationTargetTraitPresentValueStructure}
+
+该结构体定义 SceneAssociationTarget Trait 的 Present Value 字段布局。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>SceneId</td>
+      <td>characterString</td>
+      <td>M</td>
+      <td>关联场景的场景 ID，最长 32 字节。</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>SubscribeRecordId</td>
+      <td>uint32</td>
+      <td>M</td>
+      <td>场景在订阅系统中对应的订阅记录 ID。</td>
+    </tr>
+  </tbody>
+</table>
+
 ### Trait 定义
 
 <table>
@@ -72333,6 +72596,11 @@ OpenMatterCommissioningWindow Command 的参数结构体。
     <tr>
       <td>0x5172</td>
       <td><a href="#ref_QuickDoubleControlDevice">QuickDoubleControlDevice</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5297</td>
+      <td><a href="#ref_SceneAssociationTarget">SceneAssociationTarget</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -72503,6 +72771,7 @@ OpenMatterCommissioningWindow Command 的参数结构体。
 #### ButtonMode Trait（开关模式） {#ref_ButtonMode}
 
 该 Trait 用于「按键模式」相关数据的访问与上报。
+当前模式决定本地继电器、按键事件、设备关联和场景关联资源是否生效；具体资源清单见[SwitchConfiguration](#ref_Aqara_Spec_SwitchConfiguration)中的"按键模式涉及的 Aqara Spec Trait/Command"。
 
 <table>
   <thead>
@@ -72612,7 +72881,7 @@ OpenMatterCommissioningWindow Command 的参数结构体。
 
 #### DeviceAssociationTarget Trait（设备关联目标） {#ref_DeviceAssociationTarget}
 
-该 Trait 用于配置当 ButtonMode 为 DeviceAssociationMode 时由物理按键控制的关联目标设备。按下物理按键时，应控制本 Trait 列表中的关联设备。
+该 Trait 仅在 ButtonMode 为 DeviceAssociationMode 时有效，用于配置由物理按键控制的关联目标设备。按下物理按键时，应控制本 Trait 列表中的关联设备。切换到其他模式后，该 Trait 不用于本地继电器、无线事件或场景关联控制。
 
 客户端应通过写入目标设备条目列表来配置本 Trait。
 
@@ -72660,7 +72929,7 @@ OpenMatterCommissioningWindow Command 的参数结构体。
 
 #### QuickDoubleControlDevice Trait（快捷双控目标设备） {#ref_QuickDoubleControlDevice}
 
-该 Trait 表示当本开关的 ButtonMode 设置为 QuickDoubleControl 时所使用的相关目标开关设备及其数据点。当 ButtonMode 设置为 QuickDoubleControl 时，本 Trait 有效。在此模式下，按下物理按钮应切换本 Trait 所标识设备的关联开关继电器。
+该 Trait 仅在本开关的 ButtonMode 设置为 QuickDoubleControlMode 时有效，用于表示相关目标开关设备及其数据点。在此模式下，按下物理按钮应切换本 Trait 所标识设备的关联开关继电器。切换到其他模式后，本 Trait 不用于控制本地继电器或触发该模式之外的关联动作。
 
 客户端应通过写入目标设备条目来配置本 Trait。
 
@@ -72699,6 +72968,52 @@ OpenMatterCommissioningWindow Command 的参数结构体。
       <td>Present Value</td>
       <td><a href="#ref_QuickDoubleControlDeviceTraitPresentValueStructure">QuickDoubleControlDeviceTraitPresentValueStructure</a></td>
       <td></td>
+      <td></td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### SceneAssociationTarget Trait（场景关联目标） {#ref_SceneAssociationTarget}
+
+该 Trait 仅在 ButtonMode 为 SceneAssociationMode 时有效，用于配置物理按键关联的场景。Present Value 包含场景 ID 和订阅记录 ID。切换到其他模式后，该 Trait 不用于控制本地继电器、无线事件、设备关联或快捷双控。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5297</td>
+      <td>SceneAssociationTarget</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_SceneAssociationTargetTraitPresentValueStructure">SceneAssociationTargetTraitPresentValueStructure</a></td>
+      <td>允许 null</td>
       <td></td>
       <td>RVW</td>
       <td>O</td>
@@ -123860,7 +124175,34 @@ WiFi 子设备绑定成功上报。设备向云端上报 WiFi 子设备（如 Wi
 
 云触发的本地场景执行命令。云触发已经存储并在设备上本地运行的自动化场景（而不是云虚拟化场景）。收到后，设备直接执行本地场景逻辑进行低延迟响应。
 
-该 Command 无参数。
+该 Command 必须携带 SceneId 参数，用于指定待执行的本地场景。
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>SceneId</td>
+      <td>characterString</td>
+      <td>最大 32 字节</td>
+      <td></td>
+      <td></td>
+      <td>M</td>
+    </tr>
+  </tbody>
+</table>
 
 #### APIDownloadLocalScene Command（场景本地化同步） {#ref_APIDownloadLocalScene}
 
