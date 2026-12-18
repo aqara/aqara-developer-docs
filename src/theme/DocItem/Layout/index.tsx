@@ -13,7 +13,6 @@ import DocBreadcrumbs from '@theme/DocBreadcrumbs';
 import ContentVisibility from '@theme/ContentVisibility';
 import type {Props} from '@theme/DocItem/Layout';
 import DocLLMActions from '@site/src/components/DocLLMActions';
-import DocLastUpdated from '@site/src/components/DocLastUpdated';
 
 import styles from './styles.module.css';
 
@@ -53,7 +52,6 @@ export default function DocItemLayout({children}: Props): ReactNode {
             <DocVersionBadge />
             {docTOC.mobile}
             <DocLLMActions />
-            <DocLastUpdated />
             <DocItemContent>{children}</DocItemContent>
             <DocItemFooter />
           </article>

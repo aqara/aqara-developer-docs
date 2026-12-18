@@ -12,7 +12,6 @@ import DocVersionBadge from '@theme/DocVersionBadge';
 import DocVersionBanner from '@theme/DocVersionBanner';
 import clsx from 'clsx';
 import DocLLMActions from '@site/src/components/DocLLMActions';
-import DocLastUpdated from '@site/src/components/DocLastUpdated';
 
 import styles from './styles.module.css';
 
@@ -58,7 +57,6 @@ export default function ApiItemLayout({children}: Props): JSX.Element {
             <DocVersionBadge />
             {docTOC.mobile}
             <DocLLMActions />
-            <DocLastUpdated />
             <DocItemContent>{children}</DocItemContent>
             <div className="row">
               <div className={clsx('col', api || schema ? 'col--7' : 'col--12')}>

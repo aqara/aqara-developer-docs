@@ -81,7 +81,6 @@ const config: Config = {
   // Add local search plugin
   plugins: [
     require.resolve('./plugins/llms-generator'),
-    require.resolve('./plugins/doc-last-updated'),
     require.resolve('./plugins/aiot-dev-proxy.cjs'),
     [
       'docusaurus-plugin-openapi-docs',
