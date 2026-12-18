@@ -1850,6 +1850,27 @@ Special types: Root, Public. They correspond to the Root Endpoint and Public End
     <tr>
       <td>0x0003</td>
       <td>Hub (Gateway)</td>
+      <td><a href="#ref_Aqara_Spec_BasicInformation">BasicInformation</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0003</td>
+      <td>Hub (Gateway)</td>
+      <td><a href="#ref_Aqara_Spec_Descriptor">Descriptor</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0003</td>
+      <td>Hub (Gateway)</td>
+      <td><a href="#ref_Aqara_Spec_EndpointLabel">EndpointLabel</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0003</td>
+      <td>Hub (Gateway)</td>
       <td><a href="#ref_Aqara_Spec_Speaker">Speaker</a></td>
       <td>O</td>
       <td></td>
@@ -2540,6 +2561,13 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
     <tr>
       <td>0x0011</td>
       <td>Speaker (Speaker)</td>
+      <td><a href="#ref_Aqara_Spec_MediaInput">MediaInput</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0011</td>
+      <td>Speaker (Speaker)</td>
       <td><a href="#ref_Aqara_Spec_MediaPlayback">MediaPlayback</a></td>
       <td>O</td>
       <td></td>
@@ -2840,6 +2868,13 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td>0x0016</td>
       <td>DoorLock (Door Lock)</td>
       <td><a href="#ref_Aqara_Spec_Camera">Camera</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0016</td>
+      <td>DoorLock (Door Lock)</td>
+      <td><a href="#ref_Aqara_Spec_IndicationLight">IndicationLight</a></td>
       <td>O</td>
       <td></td>
     </tr>
@@ -3525,6 +3560,13 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td><a href="#ref_Aqara_Spec_Doorbell">Doorbell</a></td>
       <td>M</td>
       <td>A doorbell that is not a video doorbell</td>
+    </tr>
+    <tr>
+      <td>0x0072</td>
+      <td>Doorbell (Doorbell)</td>
+      <td><a href="#ref_Aqara_Spec_IndicationLight">IndicationLight</a></td>
+      <td>O</td>
+      <td></td>
     </tr>
   </tbody>
 </table>
@@ -6663,7 +6705,7 @@ This Function does not contain Commands.
 
 ### Introduction
 
-Provides basic device information, including vendor, product model, firmware version, serial number, online status and other basic attributes.
+Provides basic device information, including vendor, product model, firmware version, serial number, online status, device base type, and other basic attributes.
 
 ### Function Identification
 
@@ -6886,6 +6928,12 @@ Provides basic device information, including vendor, product model, firmware ver
       <td>0x515E</td>
       <td><a href="#ref_ThermostatBaseFWVersion">ThermostatBaseFWVersion</a></td>
       <td>Thermostat base firmware version</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5299</td>
+      <td><a href="#ref_DeviceBaseType">DeviceBaseType</a></td>
+      <td>Device base type</td>
       <td>O</td>
     </tr>
   </tbody>
@@ -7156,6 +7204,11 @@ This enumeration defines the valid values of the Present Value of the HubConnect
     <tr>
       <td>0x515E</td>
       <td><a href="#ref_ThermostatBaseFWVersion">ThermostatBaseFWVersion</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5299</td>
+      <td><a href="#ref_DeviceBaseType">DeviceBaseType</a></td>
       <td>O</td>
     </tr>
   </tbody>
@@ -8780,6 +8833,83 @@ Indicates the firmware version of the thermostat base. The version number consis
       <td>Present Value</td>
       <td>characterString</td>
       <td></td>
+      <td></td>
+      <td>RV</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### DeviceBaseType Trait {#ref_DeviceBaseType}
+
+Describes the base form and specific model that the device is connected to or uses. Present Value is a 32-bit unsigned integer encoded in 4 bytes: the first byte (bit 31-24, high byte) indicates the base category, where `0x00` means unknown or no type, `0x01` means switch type, `0x02` means desktop type, and `0x10` means Ethernet port type; the second byte (bit 23-16) is a reserved field with a default value of `0x00`; the third and fourth bytes (bit 15-0) are extension fields that are extended according to the base type to distinguish specific models or subtypes. The device reports this value proactively on startup, base replacement, or base status changes. This Trait is a read-only, reportable attribute.
+
+<table>
+  <thead>
+    <tr>
+      <th>Present Value</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>0x00000000</code> (0)</td>
+      <td>No type</td>
+    </tr>
+    <tr>
+      <td><code>0x0100F110</code> (16838928)</td>
+      <td>Switch base</td>
+    </tr>
+    <tr>
+      <td><code>0x10000001</code> (268435457)</td>
+      <td>Ethernet port base</td>
+    </tr>
+    <tr>
+      <td><code>0x0200F032</code> (33615922)</td>
+      <td>Desktop base</td>
+    </tr>
+    <tr>
+      <td><code>0x0200F033</code> (33615923)</td>
+      <td>Desktop base (battery version)</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5299</td>
+      <td>DeviceBaseType</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>uint32</td>
+      <td>Encoded in 4 bytes; see the description for the byte layout</td>
       <td></td>
       <td>RV</td>
       <td>O</td>
@@ -43175,7 +43305,7 @@ Indicates the remaining battery charge percentage. When the current battery leve
       <td>Present Value</td>
       <td>float</td>
       <td></td>
-      <td>100</td>
+      <td></td>
       <td>RV</td>
       <td>O</td>
     </tr>
@@ -43211,7 +43341,7 @@ Indicates the remaining battery charge percentage. When the current battery leve
       <td>Default Value</td>
       <td>float</td>
       <td></td>
-      <td>100</td>
+      <td></td>
       <td>RW</td>
       <td>O</td>
     </tr>
@@ -93344,7 +93474,7 @@ Indicates the remaining battery power percentage.
       <td>Present Value</td>
       <td>float</td>
       <td>O</td>
-      <td>100</td>
+      <td></td>
       <td>RV</td>
       <td>M</td>
     </tr>
@@ -93380,7 +93510,7 @@ Indicates the remaining battery power percentage.
       <td>Default Value</td>
       <td>float</td>
       <td>O</td>
-      <td>100</td>
+      <td></td>
       <td>RW</td>
       <td>O</td>
     </tr>
@@ -143804,7 +143934,7 @@ This Command is used to perform the "Format Storage Card" operation.
 
 ### Introduction
 
-Manages canvas layouts and image resources, supporting image download, storage, deletion, status reporting, and ID list maintenance, as well as playback speed setting and setting of global brightness and playback speed when executing scenes.
+Manages canvas layouts and image resources, supporting image download, storage, deletion, status reporting, and ID list maintenance, as well as playback speed setting, setting of global brightness and playback speed when executing scenes, and pausing and resuming video playback.
 
 ### Function Identifier
 
@@ -143918,6 +144048,18 @@ Manages canvas layouts and image resources, supporting image download, storage, 
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td>0x80C4</td>
+      <td><a href="#ref_Pause">Pause</a></td>
+      <td>Pause video playback</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9C48</td>
+      <td><a href="#ref_Resume">Resume</a></td>
+      <td>Resume video playback</td>
+      <td>O</td>
+    </tr>
     <tr>
       <td>0x9DCA</td>
       <td><a href="#ref_DisplaySceneWithBrightnessAndPlaybackSpeed">DisplaySceneWithBrightnessAndPlaybackSpeed</a></td>
@@ -144859,6 +145001,16 @@ Video playback speed. The levels are 0.1x, 0.5x, 1x, 1.5x and 2x. The default is
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td>0x80C4</td>
+      <td><a href="#ref_Pause">Pause</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9C48</td>
+      <td><a href="#ref_Resume">Resume</a></td>
+      <td>O</td>
+    </tr>
     <tr>
       <td>0x9DCA</td>
       <td><a href="#ref_DisplaySceneWithBrightnessAndPlaybackSpeed">DisplaySceneWithBrightnessAndPlaybackSpeed</a></td>
