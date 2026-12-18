@@ -1850,6 +1850,27 @@ Device Type 用于描述 Endpoint 的设备类型，一个 Device 可以由一�
     <tr>
       <td>0x0003</td>
       <td>Hub（网关）</td>
+      <td><a href="#ref_Aqara_Spec_BasicInformation">BasicInformation</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0003</td>
+      <td>Hub（网关）</td>
+      <td><a href="#ref_Aqara_Spec_Descriptor">Descriptor</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0003</td>
+      <td>Hub（网关）</td>
+      <td><a href="#ref_Aqara_Spec_EndpointLabel">EndpointLabel</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0003</td>
+      <td>Hub（网关）</td>
       <td><a href="#ref_Aqara_Spec_Speaker">Speaker</a></td>
       <td>O</td>
       <td></td>
@@ -2540,6 +2561,13 @@ AirConditioner 与 SingleSetpointAC 都实现 `Output` 和 `HeaterCooler`，区�
     <tr>
       <td>0x0011</td>
       <td>Speaker（音箱）</td>
+      <td><a href="#ref_Aqara_Spec_MediaInput">MediaInput</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0011</td>
+      <td>Speaker（音箱）</td>
       <td><a href="#ref_Aqara_Spec_MediaPlayback">MediaPlayback</a></td>
       <td>O</td>
       <td></td>
@@ -2840,6 +2868,13 @@ AirConditioner 与 SingleSetpointAC 都实现 `Output` 和 `HeaterCooler`，区�
       <td>0x0016</td>
       <td>DoorLock（门锁）</td>
       <td><a href="#ref_Aqara_Spec_Camera">Camera</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0016</td>
+      <td>DoorLock（门锁）</td>
+      <td><a href="#ref_Aqara_Spec_IndicationLight">IndicationLight</a></td>
       <td>O</td>
       <td></td>
     </tr>
@@ -3525,6 +3560,13 @@ AirConditioner 与 SingleSetpointAC 都实现 `Output` 和 `HeaterCooler`，区�
       <td><a href="#ref_Aqara_Spec_Doorbell">Doorbell</a></td>
       <td>M</td>
       <td>非可视门铃类的门铃</td>
+    </tr>
+    <tr>
+      <td>0x0072</td>
+      <td>Doorbell（门铃）</td>
+      <td><a href="#ref_Aqara_Spec_IndicationLight">IndicationLight</a></td>
+      <td>O</td>
+      <td></td>
     </tr>
   </tbody>
 </table>
@@ -6663,7 +6705,7 @@ BooleanState描述如何在设备的上下文中使用布尔值（可能在智�
 
 ### 简介
 
-提供设备基本信息，包括厂商、产品型号、固件版本、序列号、在线状态等基础属性。
+提供设备基本信息，包括厂商、产品型号、固件版本、序列号、在线状态以及设备底座类型等基础属性。
 
 ### Function 标识
 
@@ -6886,6 +6928,12 @@ BooleanState描述如何在设备的上下文中使用布尔值（可能在智�
       <td>0x515E</td>
       <td><a href="#ref_ThermostatBaseFWVersion">ThermostatBaseFWVersion</a></td>
       <td>温控器底座固件版本</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5299</td>
+      <td><a href="#ref_DeviceBaseType">DeviceBaseType</a></td>
+      <td>设备底座类型</td>
       <td>O</td>
     </tr>
   </tbody>
@@ -7156,6 +7204,11 @@ BooleanState描述如何在设备的上下文中使用布尔值（可能在智�
     <tr>
       <td>0x515E</td>
       <td><a href="#ref_ThermostatBaseFWVersion">ThermostatBaseFWVersion</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5299</td>
+      <td><a href="#ref_DeviceBaseType">DeviceBaseType</a></td>
       <td>O</td>
     </tr>
   </tbody>
@@ -8780,6 +8833,83 @@ AIOT 模型值，例如 lumi.gateway.cn01
       <td>Present Value</td>
       <td>characterString</td>
       <td></td>
+      <td></td>
+      <td>RV</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### DeviceBaseType Trait（设备底座类型） {#ref_DeviceBaseType}
+
+描述设备所连接或使用的底座形式与具体型号。Present Value 为 32 位无符号整数，按 4 个字节编码：第 1 字节（bit 31-24，高字节）表示底座大类，`0x00` 表示未知或无类型，`0x01` 表示开关类，`0x02` 表示桌面类，`0x10` 表示网口类；第 2 字节（bit 23-16）为预留字段，默认值为 `0x00`；第 3、4 字节（bit 15-0）为扩展字段，根据底座类型扩展，用于区分具体型号或子类型。设备在启动、底座更换或底座状态变化时主动上报。本 Trait 为只读、可上报属性。
+
+<table>
+  <thead>
+    <tr>
+      <th>Present Value</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>0x00000000</code>（0）</td>
+      <td>无类型</td>
+    </tr>
+    <tr>
+      <td><code>0x0100F110</code>（16838928）</td>
+      <td>开关底座</td>
+    </tr>
+    <tr>
+      <td><code>0x10000001</code>（268435457）</td>
+      <td>网口底座</td>
+    </tr>
+    <tr>
+      <td><code>0x0200F032</code>（33615922）</td>
+      <td>桌面底座</td>
+    </tr>
+    <tr>
+      <td><code>0x0200F033</code>（33615923）</td>
+      <td>桌面底座（电池版）</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5299</td>
+      <td>DeviceBaseType</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>uint32</td>
+      <td>按 4 字节编码，字节布局见说明</td>
       <td></td>
       <td>RV</td>
       <td>O</td>
@@ -43175,7 +43305,7 @@ Supported Value 参数提供设备支持的电池描述字符串列表；实现�
       <td>Present Value</td>
       <td>float</td>
       <td></td>
-      <td>100</td>
+      <td></td>
       <td>RV</td>
       <td>O</td>
     </tr>
@@ -43211,7 +43341,7 @@ Supported Value 参数提供设备支持的电池描述字符串列表；实现�
       <td>Default Value</td>
       <td>float</td>
       <td></td>
-      <td>100</td>
+      <td></td>
       <td>RW</td>
       <td>O</td>
     </tr>
@@ -93344,7 +93474,7 @@ EvseFaultState 表示电动汽车供电设备（EVSE）的当前故障状态。
       <td>Present Value</td>
       <td>float</td>
       <td>O</td>
-      <td>100</td>
+      <td></td>
       <td>RV</td>
       <td>M</td>
     </tr>
@@ -93380,7 +93510,7 @@ EvseFaultState 表示电动汽车供电设备（EVSE）的当前故障状态。
       <td>Default Value</td>
       <td>float</td>
       <td>O</td>
-      <td>100</td>
+      <td></td>
       <td>RW</td>
       <td>O</td>
     </tr>
@@ -143804,7 +143934,7 @@ NAS 视频存储的当前状态。
 
 ### 简介
 
-管理画布布局与图像资源，支持图像下载、存储、删除、状态上报及 ID 列表维护，并支持播放倍速设置，以及在执行场景时设置全局亮度与播放倍速。
+管理画布布局与图像资源，支持图像下载、存储、删除、状态上报及 ID 列表维护，并支持播放倍速设置、执行场景时设置全局亮度与播放倍速，以及暂停和恢复视频播放。
 
 ### Function 标识
 
@@ -143918,6 +144048,18 @@ NAS 视频存储的当前状态。
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td>0x80C4</td>
+      <td><a href="#ref_Pause">Pause</a></td>
+      <td>暂停视频播放</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9C48</td>
+      <td><a href="#ref_Resume">Resume</a></td>
+      <td>恢复视频播放</td>
+      <td>O</td>
+    </tr>
     <tr>
       <td>0x9DCA</td>
       <td><a href="#ref_DisplaySceneWithBrightnessAndPlaybackSpeed">DisplaySceneWithBrightnessAndPlaybackSpeed</a></td>
@@ -144859,6 +145001,16 @@ DisplaySceneWithBrightnessAndPlaybackSpeed Command 的参数结构体。
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td>0x80C4</td>
+      <td><a href="#ref_Pause">Pause</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x9C48</td>
+      <td><a href="#ref_Resume">Resume</a></td>
+      <td>O</td>
+    </tr>
     <tr>
       <td>0x9DCA</td>
       <td><a href="#ref_DisplaySceneWithBrightnessAndPlaybackSpeed">DisplaySceneWithBrightnessAndPlaybackSpeed</a></td>
