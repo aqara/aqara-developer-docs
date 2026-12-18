@@ -109,6 +109,7 @@ Device: "<Device ID>"
 │         │    ├── AIEntryExitRegionRecognition (Trait ID: 0x4F32)
 │         │    ├── ProximityDistanceLevel (Trait ID: 0x4F5A)
 │         │    ├── ProximityDistanceRange (Trait ID: 0x5294)
+│         │    ├── DetectionDistanceRange (Trait ID: 0x5298)
 │         │    ├── InterferenceSourceRecognitionReportingTimeout (Trait ID: 0x4FA8)
 │         │    ├── AISpaceBackgroundLearningReportingTimeout (Trait ID: 0x4FA9)
 │         │    ├── AISpaceBackgroundLearningComplete (Trait ID: 0x4FAA)
@@ -40084,6 +40085,13 @@ Track describes one song in the query result of QueryTracks.
       <td>boolean</td>
       <td>O</td>
       <td>Whether the song is playing. Used only for the current queue; omit it when duplicate entries make it impossible to determine uniquely.</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>IsPlayable</td>
+      <td>boolean</td>
+      <td>O</td>
+      <td>Whether the song is currently playable. 1 means true (playable) and 0 means <code>false</code> (not playable). If this field is not provided, the playable state is unknown.</td>
     </tr>
   </tbody>
 </table>
@@ -115978,6 +115986,12 @@ Provides Aqara ambient sensing configuration capabilities, covering zone managem
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5298</td>
+      <td><a href="#ref_DetectionDistanceRange">DetectionDistanceRange</a></td>
+      <td>Detection distance range</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4F32</td>
       <td><a href="#ref_AIEntryExitRegionRecognition">AIEntryExitRegionRecognition</a></td>
       <td>AI entry/exit region recognition</td>
@@ -116846,6 +116860,11 @@ The parameter structure of the SubscribeAutoEdgeRecognitionData Command.
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5298</td>
+      <td><a href="#ref_DetectionDistanceRange">DetectionDistanceRange</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4F32</td>
       <td><a href="#ref_AIEntryExitRegionRecognition">AIEntryExitRegionRecognition</a></td>
       <td>O</td>
@@ -117226,6 +117245,70 @@ This Trait is the latest definition of proximity sensing distance and applies to
     <tr>
       <td>0x5294</td>
       <td>ProximityDistanceRange</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>uint8</td>
+      <td></td>
+      <td>0</td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0002</td>
+      <td>Maximum Value</td>
+      <td>uint8</td>
+      <td></td>
+      <td></td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0003</td>
+      <td>Minimum Value</td>
+      <td>uint8</td>
+      <td></td>
+      <td>0</td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### DetectionDistanceRange Trait {#ref_DetectionDistanceRange}
+
+This Trait uses a numeric range to represent detection distance levels instead of converting device levels into enumeration values. When device levels start from 1, both Present Value and Maximum Value map to the device value minus 1, and Minimum Value is 0. Future definitions of similar distance levels should follow Range-type Traits and this mapping approach instead of enumeration mapping.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5298</td>
+      <td>DetectionDistanceRange</td>
     </tr>
   </tbody>
 </table>
@@ -143721,7 +143804,7 @@ This Command is used to perform the "Format Storage Card" operation.
 
 ### Introduction
 
-Manages canvas layouts and image resources, supporting image download, storage, deletion, status reporting, and ID list maintenance.
+Manages canvas layouts and image resources, supporting image download, storage, deletion, status reporting, and ID list maintenance, as well as playback speed setting and setting of global brightness and playback speed when executing scenes.
 
 ### Function Identifier
 
@@ -143839,12 +143922,6 @@ Manages canvas layouts and image resources, supporting image download, storage, 
       <td>0x9DCA</td>
       <td><a href="#ref_DisplaySceneWithBrightnessAndPlaybackSpeed">DisplaySceneWithBrightnessAndPlaybackSpeed</a></td>
       <td>Execute scene and set global brightness and playback speed</td>
-      <td>O</td>
-    </tr>
-    <tr>
-      <td>0x9DCB</td>
-      <td><a href="#ref_VideoPlaybackControl">VideoPlaybackControl</a></td>
-      <td>Pause or resume playback</td>
       <td>O</td>
     </tr>
   </tbody>
@@ -143980,7 +144057,7 @@ This enumeration defines the valid values of the Present Value for the ImageTran
 
 ##### VideoPlaybackSpeedEnum8 Type {#ref_VideoPlaybackSpeedEnum8}
 
-This enumeration defines the valid values of the Present Value for the VideoPlaybackSpeed Trait.
+This enumeration defines the valid values of the Present Value for the VideoPlaybackSpeed Trait. The enumeration value equals the playback speed multiplied by 10.
 
 <table>
   <thead>
@@ -143992,80 +144069,29 @@ This enumeration defines the valid values of the Present Value for the VideoPlay
   </thead>
   <tbody>
     <tr>
-      <td>0x00</td>
+      <td>0x01</td>
+      <td>Speed0_1</td>
+      <td>0.1x</td>
+    </tr>
+    <tr>
+      <td>0x05</td>
       <td>Speed0_5</td>
       <td>0.5x</td>
     </tr>
     <tr>
-      <td>0x01</td>
+      <td>0x0A</td>
       <td>Speed1</td>
       <td>1x</td>
     </tr>
     <tr>
-      <td>0x02</td>
+      <td>0x0F</td>
       <td>Speed1_5</td>
       <td>1.5x</td>
     </tr>
     <tr>
-      <td>0x03</td>
+      <td>0x14</td>
       <td>Speed2</td>
       <td>2x</td>
-    </tr>
-    <tr>
-      <td>0x04</td>
-      <td>Speed0_1</td>
-      <td>0.1x</td>
-    </tr>
-  </tbody>
-</table>
-
-##### VideoPlaybackActionEnum8 Type {#ref_VideoPlaybackActionEnum8}
-
-This enumeration defines the playback action of the VideoPlaybackControl Command.
-
-<table>
-  <thead>
-    <tr>
-      <th>Value</th>
-      <th>Name</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0x00</td>
-      <td>Pause</td>
-      <td>Pause playback</td>
-    </tr>
-    <tr>
-      <td>0x01</td>
-      <td>Resume</td>
-      <td>Resume playback</td>
-    </tr>
-  </tbody>
-</table>
-
-##### VideoPlaybackControl Command Structure Type {#ref_VideoPlaybackControlCommandStructure}
-
-Parameter structure of the VideoPlaybackControl Command.
-
-<table>
-  <thead>
-    <tr>
-      <th>Structure Member Index</th>
-      <th>Field Name</th>
-      <th>Type</th>
-      <th>Required</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0</td>
-      <td>Action</td>
-      <td><a href="#ref_VideoPlaybackActionEnum8">VideoPlaybackActionEnum8</a></td>
-      <td>M</td>
-      <td>Playback action. <code>Pause</code> pauses the current video, <code>Resume</code> resumes the current video.</td>
     </tr>
   </tbody>
 </table>
@@ -144095,7 +144121,7 @@ Parameter structure of the DisplaySceneWithBrightnessAndPlaybackSpeed Command.
     <tr>
       <td>1</td>
       <td>Brightness</td>
-      <td>uint8</td>
+      <td>float</td>
       <td>M</td>
       <td>Global screen brightness, ranging from 1-100, in %. 1 is the lowest brightness and 100 is the highest brightness; 0 is not allowed and the default value is 100. Brightness applies globally and is not a property stored separately for this scene.</td>
     </tr>
@@ -144797,7 +144823,7 @@ Video playback speed. The levels are 0.1x, 0.5x, 1x, 1.5x and 2x. The default is
       <td>Present Value</td>
       <td><a href="#ref_VideoPlaybackSpeedEnum8">VideoPlaybackSpeedEnum8</a></td>
       <td></td>
-      <td>1</td>
+      <td>10</td>
       <td>RVW</td>
       <td>O</td>
     </tr>
@@ -144815,7 +144841,7 @@ Video playback speed. The levels are 0.1x, 0.5x, 1x, 1.5x and 2x. The default is
       <td>Default Value</td>
       <td><a href="#ref_VideoPlaybackSpeedEnum8">VideoPlaybackSpeedEnum8</a></td>
       <td></td>
-      <td>1</td>
+      <td>10</td>
       <td>RW</td>
       <td>O</td>
     </tr>
@@ -144838,31 +144864,18 @@ Video playback speed. The levels are 0.1x, 0.5x, 1x, 1.5x and 2x. The default is
       <td><a href="#ref_DisplaySceneWithBrightnessAndPlaybackSpeed">DisplaySceneWithBrightnessAndPlaybackSpeed</a></td>
       <td>O</td>
     </tr>
-    <tr>
-      <td>0x9DCB</td>
-      <td><a href="#ref_VideoPlaybackControl">VideoPlaybackControl</a></td>
-      <td>O</td>
-    </tr>
   </tbody>
 </table>
 
 #### DisplaySceneWithBrightnessAndPlaybackSpeed Command {#ref_DisplaySceneWithBrightnessAndPlaybackSpeed}
 
-This Command carries the ID of the scene to be executed and sets the global brightness and the video playback speed at the same time. The device executes the image or video scene corresponding to `SceneID`, sets the global brightness to `Brightness`, and sets the video playback speed to `PlaybackSpeed`. Brightness is not an independent property of an individual scene. `PlaybackSpeed` applies only to video scenes; image scenes may ignore this parameter. This Command does not pause or resume playback.
+This Command carries the ID of the scene to be executed and sets the global brightness and the video playback speed at the same time. The device executes the image or video scene corresponding to `SceneID`, sets the global brightness to `Brightness`, and sets the video playback speed to `PlaybackSpeed`. Brightness is not an independent property of an individual scene. `PlaybackSpeed` applies only to video scenes; the default for image scenes is 1x.
 
 On success, the device SHALL update the Present Value of [DisplayImage](#ref_DisplayImage) to this `SceneID` and SHALL Report [DisplayImage](#ref_DisplayImage); for video scenes, the device SHALL update the Present Value of [VideoPlaybackSpeed](#ref_VideoPlaybackSpeed) to this `PlaybackSpeed` and SHALL Report [VideoPlaybackSpeed](#ref_VideoPlaybackSpeed). On failure, it SHALL NOT update or report the above Traits.
 
 ##### Parameters
 
 [DisplaySceneWithBrightnessAndPlaybackSpeed Command Structure](#ref_DisplaySceneWithBrightnessAndPlaybackSpeedCommandStructure)
-
-#### VideoPlaybackControl Command {#ref_VideoPlaybackControl}
-
-Pauses or resumes the current video. When `Action` is `Pause`, playback is paused; when `Action` is `Resume`, playback is resumed. This Command does not change the playback speed.
-
-##### Parameters
-
-[VideoPlaybackControl Command Structure](#ref_VideoPlaybackControlCommandStructure)
 
 ## VoiceAssistant (Voice Assistant) {#ref_Aqara_Spec_VoiceAssistant}
 

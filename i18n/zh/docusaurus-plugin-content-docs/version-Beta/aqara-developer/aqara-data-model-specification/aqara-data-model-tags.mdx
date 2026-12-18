@@ -109,6 +109,7 @@ Device: "<Device ID>"
 │         │    ├── AIEntryExitRegionRecognition (Trait ID: 0x4F32)
 │         │    ├── ProximityDistanceLevel (Trait ID: 0x4F5A)
 │         │    ├── ProximityDistanceRange (Trait ID: 0x5294)
+│         │    ├── DetectionDistanceRange (Trait ID: 0x5298)
 │         │    ├── InterferenceSourceRecognitionReportingTimeout (Trait ID: 0x4FA8)
 │         │    ├── AISpaceBackgroundLearningReportingTimeout (Trait ID: 0x4FA9)
 │         │    ├── AISpaceBackgroundLearningComplete (Trait ID: 0x4FAA)
@@ -115985,6 +115986,12 @@ ResetPresence 命令用于重置设备或空间的当前存在检测状态。
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5298</td>
+      <td><a href="#ref_DetectionDistanceRange">DetectionDistanceRange</a></td>
+      <td>检测距离范围</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4F32</td>
       <td><a href="#ref_AIEntryExitRegionRecognition">AIEntryExitRegionRecognition</a></td>
       <td>AI进出口区域识别</td>
@@ -116853,6 +116860,11 @@ SubscribeAutoEdgeRecognitionData Command 的参数结构体。
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5298</td>
+      <td><a href="#ref_DetectionDistanceRange">DetectionDistanceRange</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4F32</td>
       <td><a href="#ref_AIEntryExitRegionRecognition">AIEntryExitRegionRecognition</a></td>
       <td>O</td>
@@ -117233,6 +117245,70 @@ SubscribeAutoEdgeRecognitionData Command 的参数结构体。
     <tr>
       <td>0x5294</td>
       <td>ProximityDistanceRange</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>uint8</td>
+      <td></td>
+      <td>0</td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0002</td>
+      <td>Maximum Value</td>
+      <td>uint8</td>
+      <td></td>
+      <td></td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0003</td>
+      <td>Minimum Value</td>
+      <td>uint8</td>
+      <td></td>
+      <td>0</td>
+      <td>R</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### DetectionDistanceRange Trait（检测距离范围） {#ref_DetectionDistanceRange}
+
+该 Trait 使用数值范围表示检测距离档位，不再将设备档位转换为枚举值。设备档位从 1 开始时，Present Value 和 Maximum Value 均映射为设备值减 1，Minimum Value 为 0。后续类似的距离档位定义应沿用 Range 类 Trait 和此映射方式，不再使用枚举映射。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5298</td>
+      <td>DetectionDistanceRange</td>
     </tr>
   </tbody>
 </table>
