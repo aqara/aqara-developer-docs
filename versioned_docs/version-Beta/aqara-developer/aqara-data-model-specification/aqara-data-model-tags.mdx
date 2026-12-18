@@ -10943,6 +10943,8 @@ This enumeration defines the valid values of the Present Value of the OutputNode
 
 When written, turns the device on or off, i.e. controls the device switch state. Reading indicates the current switch state. Values: false = Off, true = On.
 
+This Trait only represents local relay control. For wall switches, when SwitchConfiguration/ButtonMode is DualMode or StandardMode, the physical buttons can control the local relay through this Trait; in WirelessMode the physical buttons do not control the local relay; in DeviceAssociationMode the buttons use `DeviceAssociationTarget` to control the associated devices; in QuickDoubleControlMode the buttons use `QuickDoubleControlDevice` to toggle the associated relay; in MarsTechMode the load is controlled according to MARS rules.
+
 <table>
   <thead>
     <tr>
@@ -11326,6 +11328,14 @@ When enabled, the socket adjusts the power supply policy according to the chargi
 </table>
 
 ### Command Definitions
+
+In wall switches, the following local relay Commands are used by the physical buttons only when SwitchConfiguration/ButtonMode is DualMode or StandardMode:
+
+* `Off`: Turn off the local relay.
+* `On`: Turn on the local relay.
+* `Toggle`: Toggle the local relay.
+
+In WirelessMode, DeviceAssociationMode and SceneAssociationMode the local relay On/Off/Toggle control chain is not used; QuickDoubleControlMode and MarsTechMode use the associated relay configuration or MARS control resources respectively.
 
 <table>
   <thead>
@@ -16711,6 +16721,12 @@ This enumeration defines the valid values of the Present Value of the SpeedModeS
 #### ButtonEvent Trait {#ref_ButtonEvent}
 
 This Trait is used for access to and reporting of "button event" data.
+
+The wireless switch events of this Trait are used to trigger wireless switch automation only when the button mode of SwitchConfiguration is DualMode or WirelessMode:
+
+* In DualMode, the physical buttons control the local relay and report wireless switch events at the same time.
+* In WirelessMode, the physical buttons only report wireless switch events and do not control the local relay.
+* In StandardMode, the physical buttons only control the local relay; wireless switch events such as single click, double click and long press do not take effect and do not trigger wireless switch automation.
 
 <table>
   <thead>
@@ -72060,6 +72076,12 @@ Provides wall switch configuration capability, including wiring mode, button mod
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5297</td>
+      <td><a href="#ref_SceneAssociationTarget">SceneAssociationTarget</a></td>
+      <td>Scene association target</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x5110</td>
       <td><a href="#ref_EnableAntiFlicker">EnableAntiFlicker</a></td>
       <td>Anti-flicker enable</td>
@@ -72164,6 +72186,215 @@ This enumeration defines the valid values of the Present Value of the ButtonMode
       <td>0x07</td>
       <td>MarsTechMode</td>
       <td>Mars Technology. When the physical button is pressed, the load device is controlled in the Mars Technology manner.</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Aqara Spec Traits/Commands Involved in Each Button Mode
+
+The following table summarizes the Aqara Spec resources involved in each button mode. When switching modes, the device should stop using the local control and event resources that are not applicable to the new mode, and should not retain the behavior of the old mode.
+
+<table>
+  <thead>
+    <tr>
+      <th>Button Mode</th>
+      <th>Aqara Spec Configuration Trait</th>
+      <th>Local Relay/Output Behavior</th>
+      <th>Button Events and Association Behavior</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>Unspecified</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>SwitchConfiguration/ButtonMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>The relay control behavior defined by this mode does not take effect</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>The button events or association behavior defined by this mode do not take effect</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>DualMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>SwitchConfiguration/ButtonMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Control the relay using the local <code>Output/OnOff</code> state and the <code>On</code>, <code>Off</code> and <code>Toggle</code> Commands</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Report wireless switch events through <code>Button/ButtonEvent</code> at the same time to trigger wireless switch automation</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>StandardMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>SwitchConfiguration/ButtonMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Control the relay using the local <code>Output/OnOff</code> state and the <code>On</code>, <code>Off</code> and <code>Toggle</code> Commands</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Do not report wireless switch events through <code>Button/ButtonEvent</code>; in this mode events such as single click, double click and long press do not trigger wireless switch automation</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>WirelessMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>SwitchConfiguration/ButtonMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Do not control the local relay</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Report wireless switch events through <code>Button/ButtonEvent</code> to trigger wireless switch automation</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>DeviceAssociationMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>SwitchConfiguration/ButtonMode</code>,<code>SwitchConfiguration/DeviceAssociationTarget</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Do not control the local relay</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>The buttons only control the associated devices specified by <code>DeviceAssociationTarget</code> and do not use the local relay control resources</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>SceneAssociationMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>SwitchConfiguration/ButtonMode</code>,<code>SwitchConfiguration/SceneAssociationTarget</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Do not control the local relay</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Use <code>SceneAssociationTarget</code> to specify the scene ID and subscription record ID; pressing the button triggers the associated scene</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>QuickDoubleControlMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>SwitchConfiguration/ButtonMode</code>,<code>SwitchConfiguration/QuickDoubleControlDevice</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Do not use the local relay directly as the control target; the buttons toggle the relay of the associated switch</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Use <code>QuickDoubleControlDevice</code> to specify the associated device and data points</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>MarsTechMode</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>SwitchConfiguration/ButtonMode</code>,<code>MARSConfiguration/LoadType</code>,<code>MARSConfiguration/MarsSmartLoadList</code>,<code>MARSConfiguration/PulseDuration</code>,<code>MARSConfiguration/EnableMarsForceOff</code></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Control the load in the Mars Technology manner; the ordinary relay control behavior should not be used as an alternative description of this mode</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Execute according to the MARS load control rules; the local relay control chain is not used</td>
+      <td></td>
+      <td></td>
+      <td></td>
     </tr>
   </tbody>
 </table>
@@ -72289,6 +72520,38 @@ This structure defines the field layout of the associated target device, used by
   </tbody>
 </table>
 
+##### SceneAssociationTargetTraitPresentValueStructure Type {#ref_SceneAssociationTargetTraitPresentValueStructure}
+
+This structure defines the Present Value field layout of the SceneAssociationTarget Trait.
+
+<table>
+  <thead>
+    <tr>
+      <th>Structure Member Index</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Required</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>SceneId</td>
+      <td>characterString</td>
+      <td>M</td>
+      <td>Scene ID of the associated scene, up to 32 bytes.</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>SubscribeRecordId</td>
+      <td>uint32</td>
+      <td>M</td>
+      <td>Subscription record ID corresponding to the scene in the subscription system.</td>
+    </tr>
+  </tbody>
+</table>
+
 ### Trait Definitions
 
 <table>
@@ -72333,6 +72596,11 @@ This structure defines the field layout of the associated target device, used by
     <tr>
       <td>0x5172</td>
       <td><a href="#ref_QuickDoubleControlDevice">QuickDoubleControlDevice</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5297</td>
+      <td><a href="#ref_SceneAssociationTarget">SceneAssociationTarget</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -72503,6 +72771,7 @@ This Trait is used for access to and reporting of "wiring mode" data.
 #### ButtonMode Trait {#ref_ButtonMode}
 
 This Trait is used for access to and reporting of "button mode" data.
+This mode determines whether the local relay, button events, device association and scene association resources take effect; for the specific resource list, see "Aqara Spec Traits/Commands Involved in Each Button Mode" in [SwitchConfiguration](#ref_Aqara_Spec_SwitchConfiguration).
 
 <table>
   <thead>
@@ -72612,7 +72881,7 @@ Configures whether the physical button of the socket also controls the power sup
 
 #### DeviceAssociationTarget Trait {#ref_DeviceAssociationTarget}
 
-This Trait is used to configure the associated target devices controlled by the physical button when ButtonMode is DeviceAssociationMode. When the physical button is pressed, the associated devices in this Trait's list should be controlled.
+This Trait is valid only when ButtonMode is DeviceAssociationMode and is used to configure the associated target devices controlled by the physical buttons. When a physical button is pressed, the associated devices in this Trait's list should be controlled. After switching to another mode, this Trait is not used for local relay, wireless event or scene association control.
 
 The client should configure this Trait by writing the list of target device entries.
 
@@ -72660,7 +72929,7 @@ The client should configure this Trait by writing the list of target device entr
 
 #### QuickDoubleControlDevice Trait {#ref_QuickDoubleControlDevice}
 
-This Trait represents the associated target switch device and its data points used when this switch's ButtonMode is set to QuickDoubleControl. This Trait is valid when ButtonMode is set to QuickDoubleControl. In this mode, pressing the physical button should toggle the relay of the associated switch identified by this Trait.
+This Trait is valid only when this switch's ButtonMode is set to QuickDoubleControlMode and is used to represent the associated target switch device and its data points. In this mode, pressing the physical button should toggle the relay of the associated switch identified by this Trait. After switching to another mode, this Trait is not used to control the local relay or to trigger association actions other than those of this mode.
 
 The client should configure this Trait by writing the target device entry.
 
@@ -72699,6 +72968,52 @@ The client should configure this Trait by writing the target device entry.
       <td>Present Value</td>
       <td><a href="#ref_QuickDoubleControlDeviceTraitPresentValueStructure">QuickDoubleControlDeviceTraitPresentValueStructure</a></td>
       <td></td>
+      <td></td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### SceneAssociationTarget Trait {#ref_SceneAssociationTarget}
+
+This Trait is valid only when ButtonMode is SceneAssociationMode and is used to configure the scene associated with the physical buttons. The Present Value contains the scene ID and the subscription record ID. After switching to another mode, this Trait is not used to control the local relay, wireless events, device association or quick double control.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5297</td>
+      <td>SceneAssociationTarget</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_SceneAssociationTargetTraitPresentValueStructure">SceneAssociationTargetTraitPresentValueStructure</a></td>
+      <td>null allowed</td>
       <td></td>
       <td>RVW</td>
       <td>O</td>
@@ -123860,7 +124175,34 @@ This Command has no parameters.
 
 Cloud-triggered local scene execution Command. The cloud triggers an automation scene that has been stored and runs locally on the device (instead of a cloud-virtualized scene). Upon receipt, the device directly executes the local scene logic for low-latency response.
 
-This Command has no parameters.
+This Command must carry the SceneId parameter to specify the local scene to be executed.
+
+#### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>SceneId</td>
+      <td>characterString</td>
+      <td>Maximum 32 bytes</td>
+      <td></td>
+      <td></td>
+      <td>M</td>
+    </tr>
+  </tbody>
+</table>
 
 #### APIDownloadLocalScene Command {#ref_APIDownloadLocalScene}
 
