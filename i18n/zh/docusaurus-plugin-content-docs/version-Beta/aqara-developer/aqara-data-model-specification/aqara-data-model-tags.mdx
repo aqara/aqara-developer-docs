@@ -40085,6 +40085,13 @@ Track 描述 QueryTracks 查询结果中的一首歌曲。
       <td>O</td>
       <td>是否正在播放。仅用于当前队列；重复条目无法唯一判断时省略。</td>
     </tr>
+    <tr>
+      <td>9</td>
+      <td>IsPlayable</td>
+      <td>boolean</td>
+      <td>O</td>
+      <td>该歌曲当前是否可播放。1 为 true 表示可播放，0 为 <code>false</code> 表示不可播放。未提供此字段时，表示可播放状态未知。</td>
+    </tr>
   </tbody>
 </table>
 
@@ -143721,7 +143728,7 @@ NAS 视频存储的当前状态。
 
 ### 简介
 
-管理画布布局与图像资源，支持图像下载、存储、删除、状态上报及 ID 列表维护，并支持视频暂停与继续播放、播放倍速设置，以及在执行场景时设置全局亮度与播放倍速。
+管理画布布局与图像资源，支持图像下载、存储、删除、状态上报及 ID 列表维护，并支持播放倍速设置，以及在执行场景时设置全局亮度与播放倍速。
 
 ### Function 标识
 
@@ -143839,12 +143846,6 @@ NAS 视频存储的当前状态。
       <td>0x9DCA</td>
       <td><a href="#ref_DisplaySceneWithBrightnessAndPlaybackSpeed">DisplaySceneWithBrightnessAndPlaybackSpeed</a></td>
       <td>执行场景并设置全局亮度与播放倍速</td>
-      <td>O</td>
-    </tr>
-    <tr>
-      <td>0x9DCB</td>
-      <td><a href="#ref_VideoPlaybackControl">VideoPlaybackControl</a></td>
-      <td>暂停或继续播放</td>
       <td>O</td>
     </tr>
   </tbody>
@@ -143980,7 +143981,7 @@ NAS 视频存储的当前状态。
 
 ##### VideoPlaybackSpeedEnum8 Type {#ref_VideoPlaybackSpeedEnum8}
 
-该枚举定义 VideoPlaybackSpeed Trait 的 Present Value 有效取值。
+该枚举定义 VideoPlaybackSpeed Trait 的 Present Value 有效取值。枚举值等于倍速乘以 10。
 
 <table>
   <thead>
@@ -143992,80 +143993,29 @@ NAS 视频存储的当前状态。
   </thead>
   <tbody>
     <tr>
-      <td>0x00</td>
+      <td>0x01</td>
+      <td>Speed0_1</td>
+      <td>0.1 倍</td>
+    </tr>
+    <tr>
+      <td>0x05</td>
       <td>Speed0_5</td>
       <td>0.5 倍</td>
     </tr>
     <tr>
-      <td>0x01</td>
+      <td>0x0A</td>
       <td>Speed1</td>
       <td>1 倍</td>
     </tr>
     <tr>
-      <td>0x02</td>
+      <td>0x0F</td>
       <td>Speed1_5</td>
       <td>1.5 倍</td>
     </tr>
     <tr>
-      <td>0x03</td>
+      <td>0x14</td>
       <td>Speed2</td>
       <td>2 倍</td>
-    </tr>
-    <tr>
-      <td>0x04</td>
-      <td>Speed0_1</td>
-      <td>0.1 倍</td>
-    </tr>
-  </tbody>
-</table>
-
-##### VideoPlaybackActionEnum8 Type {#ref_VideoPlaybackActionEnum8}
-
-该枚举定义 VideoPlaybackControl Command 的播放动作。
-
-<table>
-  <thead>
-    <tr>
-      <th>Value</th>
-      <th>Name</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0x00</td>
-      <td>Pause</td>
-      <td>暂停播放</td>
-    </tr>
-    <tr>
-      <td>0x01</td>
-      <td>Resume</td>
-      <td>继续播放</td>
-    </tr>
-  </tbody>
-</table>
-
-##### VideoPlaybackControl Command Structure Type {#ref_VideoPlaybackControlCommandStructure}
-
-VideoPlaybackControl Command 的参数结构体。
-
-<table>
-  <thead>
-    <tr>
-      <th>结构体成员序号</th>
-      <th>字段名</th>
-      <th>类型</th>
-      <th>必须</th>
-      <th>说明</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0</td>
-      <td>Action</td>
-      <td><a href="#ref_VideoPlaybackActionEnum8">VideoPlaybackActionEnum8</a></td>
-      <td>M</td>
-      <td>播放动作。<code>Pause</code> 暂停当前视频，<code>Resume</code> 继续播放当前视频。</td>
     </tr>
   </tbody>
 </table>
@@ -144095,7 +144045,7 @@ DisplaySceneWithBrightnessAndPlaybackSpeed Command 的参数结构体。
     <tr>
       <td>1</td>
       <td>Brightness</td>
-      <td>uint8</td>
+      <td>float</td>
       <td>M</td>
       <td>全局画面亮度，范围 1-100，单位 %。1 为最低亮度，100 为最高亮度，不允许 0，默认值为 100。亮度作用于全局，不是该场景单独保存的属性。</td>
     </tr>
@@ -144797,7 +144747,7 @@ DisplaySceneWithBrightnessAndPlaybackSpeed Command 的参数结构体。
       <td>Present Value</td>
       <td><a href="#ref_VideoPlaybackSpeedEnum8">VideoPlaybackSpeedEnum8</a></td>
       <td></td>
-      <td>1</td>
+      <td>10</td>
       <td>RVW</td>
       <td>O</td>
     </tr>
@@ -144815,7 +144765,7 @@ DisplaySceneWithBrightnessAndPlaybackSpeed Command 的参数结构体。
       <td>Default Value</td>
       <td><a href="#ref_VideoPlaybackSpeedEnum8">VideoPlaybackSpeedEnum8</a></td>
       <td></td>
-      <td>1</td>
+      <td>10</td>
       <td>RW</td>
       <td>O</td>
     </tr>
@@ -144838,31 +144788,18 @@ DisplaySceneWithBrightnessAndPlaybackSpeed Command 的参数结构体。
       <td><a href="#ref_DisplaySceneWithBrightnessAndPlaybackSpeed">DisplaySceneWithBrightnessAndPlaybackSpeed</a></td>
       <td>O</td>
     </tr>
-    <tr>
-      <td>0x9DCB</td>
-      <td><a href="#ref_VideoPlaybackControl">VideoPlaybackControl</a></td>
-      <td>O</td>
-    </tr>
   </tbody>
 </table>
 
 #### DisplaySceneWithBrightnessAndPlaybackSpeed Command {#ref_DisplaySceneWithBrightnessAndPlaybackSpeed}
 
-该命令携带要执行的场景 ID，并同时设置全局亮度与视频播放倍速。设备执行 `SceneID` 对应的图片或视频场景，将全局亮度设置为 `Brightness`，并将视频播放倍速设置为 `PlaybackSpeed`。亮度不是单个场景的独立属性。`PlaybackSpeed` 仅对视频场景生效；图片场景可忽略该参数。该命令不暂停、继续播放。
+该命令携带要执行的场景 ID，并同时设置全局亮度与视频播放倍速。设备执行 `SceneID` 对应的图片或视频场景，将全局亮度设置为 `Brightness`，并将视频播放倍速设置为 `PlaybackSpeed`。亮度不是单个场景的独立属性。`PlaybackSpeed` 仅对视频场景生效；图片场景默认为 1 倍速。
 
 执行成功后，设备 SHALL 将 [DisplayImage](#ref_DisplayImage) 的 Present Value 更新为该 `SceneID`，并 SHALL Report [DisplayImage](#ref_DisplayImage)；对视频场景，设备 SHALL 将 [VideoPlaybackSpeed](#ref_VideoPlaybackSpeed) 的 Present Value 更新为该 `PlaybackSpeed`，并 SHALL Report [VideoPlaybackSpeed](#ref_VideoPlaybackSpeed)。执行失败时 SHALL NOT 更新或上报上述 Trait。
 
 ##### 参数
 
 [DisplaySceneWithBrightnessAndPlaybackSpeed Command Structure](#ref_DisplaySceneWithBrightnessAndPlaybackSpeedCommandStructure)
-
-#### VideoPlaybackControl Command {#ref_VideoPlaybackControl}
-
-暂停或继续播放当前视频。`Action` 为 `Pause` 时暂停，为 `Resume` 时继续播放。该命令不改变播放倍速。
-
-##### 参数
-
-[VideoPlaybackControl Command Structure](#ref_VideoPlaybackControlCommandStructure)
 
 ## VoiceAssistant（语音助手） {#ref_Aqara_Spec_VoiceAssistant}
 
