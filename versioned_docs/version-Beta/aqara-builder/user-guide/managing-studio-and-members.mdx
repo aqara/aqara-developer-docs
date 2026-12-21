@@ -1,39 +1,50 @@
 ---
 title: "Managing Studio, Project Members and Deployed Resources"
-description: "Covers project information and collaboration permissions, viewing Studio and entering its console, managing members, reviewing resources and deployment history, and moving, transferring or unbinding Studio."
-keywords: ["Aqara Docs", "Aqara Builder", "Studio management", "project members", "deployment history", "member interfaces"]
+description: "Covers editing or deleting a project, accessing Aqara Studio remotely, managing Studio members, reviewing deployed resources and deployment history, and moving Studio, unbinding it from the cloud, transferring it, and delivering it."
+keywords: ["Aqara Docs", "Aqara Builder", "Studio management", "Studio members", "deployment history", "cloud unbinding", "personal transfer", "team delivery"]
 ---
 
 # Managing Studio, Project Members and Deployed Resources
 
-Goal: Confirm access, inspect deployed resources and manage the interfaces used by members.
+This page explains how to edit or delete a project, access Aqara Studio remotely, manage Studio members, review deployed resources and deployment history, and move Studio, unbind it from the cloud, transfer it, and deliver it.
 
 
-## Project Information and Collaboration
+## Edit Project Information
 
-### Edit project information
+To edit the project name and description:
 
-Edit name and description in **Settings**, select **Save**, and check the list. The test project returned **Project saved**.
+1. Open the project.
 
-### Project members
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/enter-a-project.png" alt="Open a project" style={{ width: '85%' }} />
 
-In team projects, use **Members** to inspect people, roles and permissions and perform allowed invitations, changes or removals. If a personal project displays **Member management is available for team projects**, use an eligible team project.
+2. In the project **Settings**, find **Edit project information**.
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/06-production-members.png" alt="Personal-project member management restriction" style={{ width: '70%' }} />
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/project-info-modification-entry.png" alt="Project information edit entry" style={{ width: '85%' }} />
+
+3. In the dialog, update the project name and description, then click **Save**.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/edit-project-info.png" alt="Edit project information" style={{ width: '85%' }} />
 
 ### Delete a project
 
-If deletion is available, first resolve contained Studios and other blocking objects, then review confirmation. Legacy Default/nonempty projects had restrictions; follow current project rules.
+To delete a project:
 
-## View Studio and Open Console
+1. First remove the Studios and other objects in the project that block deletion.
+2. Return to the project list, find the project to delete, and click **Delete**.
 
-1. Open a project, go to **Studio**, and select the target Studio.
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/delete-a-project.png" alt="Delete a project" style={{ width: '85%' }} />
 
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/click-a-studio.png" alt="Select a Studio" style={{ width: '70%' }} />
+## Access Aqara Studio Remotely
 
-2. Open the target and verify its project.
-3. Use **Console** to access available device, spatial and automation management.
-4. Check the Studio and permissions before running operations.
+1. Open a project, go to the **Studio** page, and select the target Studio.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/click-a-studio.png" alt="Select a Studio" style={{ width: '85%' }} />
+
+2. Click **Console**.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/click-console.png" alt="Click Console" style={{ width: '85%' }} />
+
+3. You can then access Aqara Studio remotely and view the devices, spaces, and automations in that Studio.
 
 ## Manage Studio Members
 
@@ -45,11 +56,11 @@ If deletion is available, first resolve contained Studios and other blocking obj
 
 2. Enter the member's email, select a role, and set how long the invitation stays valid.
 
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/set-the-invitation.png" alt="Invite a user to become a Studio member" style={{ width: '50%' }} />
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/set-the-invitation.png" alt="Set the invitation" style={{ width: '50%' }} />
 
 3. Within that period, the member follows the email instructions to accept the invitation and join the Studio.
 
-4. After the member accepts, you can see that they have accepted in **Studio Members**.
+4. After the member accepts, you can see in **Studio Members** that they have accepted the invitation.
 
 ### Roles and removal
 
@@ -57,34 +68,43 @@ To change a member's role or remove the member, click their current role, then s
 
 <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/set-the-role-or-remove-it.png" alt="Switch the role or remove the user" style={{ width: '85%' }} />
 
-## Resources and Deployment History
+## View Deployed Resources and Deployment History
 
 ### Deployed resources
 
-Open **Resources → Deployed Resources** and inspect spatial/interface resource names and available information. Deployment entries may separately deploy space plans and dashboards.
+Open **Resources → Deployed Resources** to see the deployed [space plans](./creating-space-plans.mdx) and [App dashboards](./creating-app-dashboards.mdx).
 
-### History records
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/deployed-resources.png" alt="Deployed resources" style={{ width: '85%' }} />
 
-Open **Deployment History** and check resource, source, operation and time; inspect details where available.
+### Deployment history
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/09-production-history.png" alt="Existing production dashboard deployment history" style={{ width: '70%' }} />
+To view **Deployment History**, open **Resources → Deployment History** and check the resource, source, operation type, and time.
 
-*Existing records were reviewed read-only; no new production-household deployment was performed.*
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/deployment-history.png" alt="Deployment history" style={{ width: '85%' }} />
 
-## Manage Members' Interfaces
+## Move Studio
 
-Use the member-interface management entry in Studio resources to inspect assignments and current usage. Select an interface for a member and save; reselect to change it or remove the assignment to cancel it. Ask the member to reopen and confirm.
+To move a Studio to another project:
 
-Legacy Studio-resource UI management remains a task reference; check the current entry and the deployment prerequisites in [Creating and Using App Dashboards].
+1. Open a project and go to the **Studio** page. On the Studio you want to move, open the action menu and click **Move to**.
 
-## Move Studio and Unbind from Cloud
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/move-a-studio-to-a-different-project.png" alt="Move a Studio to another project" style={{ width: '85%' }} />
 
-| Operation | Procedure | Check afterward |
-| --- | --- | --- |
-| Move Studio | Open Move in details/settings, select destination project, review and confirm | Same Studio appears in destination |
-| Cloud unbinding | Open unbind, verify Studio and impact, then confirm | Cloud association and subsequent access |
+2. In the dialog, select the destination project and click **Move**.
 
-These have implementation or legacy-operation foundations; no submission was performed during this review. Follow current permissions and impact messages.
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/select-the-target-project.png" alt="Select the destination project" style={{ width: '85%' }} />
+
+3. After the move, open the destination project. You can see the Studio there.
+
+## Unbind from Cloud
+
+To unbind an Aqara Studio from Aqara Cloud:
+
+1. Open a project and go to the **Studio** page.
+2. On the Studio you want to remove, open the action menu and click **Remove Studio**.
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/en/remove-a-studio.png" alt="Remove a Studio" style={{ width: '85%' }} />
+
 
 ## Transfer Studio
 
