@@ -1,38 +1,48 @@
 ---
 title: "管理 Studio、项目成员与已部署资源"
-description: "介绍项目资料与协作权限设置、查看 Studio 并进入控制台、管理成员、查看资源与部署历史，以及 Studio 移动、移交与云端解绑。"
-keywords: ["Aqara 文档", "Aqara Builder", "Studio 管理", "项目成员", "部署历史", "成员界面"]
+description: "介绍编辑或删除项目、远程访问 Aqara Studio、管理 Studio 成员、查看已部署资源与部署历史，以及移动 Studio、云端解绑、个人移交和团队交付。"
+keywords: ["Aqara 文档", "Aqara Builder", "Studio 管理", "Studio 成员", "部署历史", "云端解绑", "个人移交", "团队交付"]
 ---
 
 # 管理 Studio、项目成员与已部署资源
 
-本篇目标：确认谁能访问项目和 Studio，查看部署结果，并管理成员使用的界面。
+本篇介绍如何编辑或删除项目、远程访问 Aqara Studio、管理 Studio 成员、查看已部署资源与部署历史，以及移动 Studio、云端解绑、个人移交和团队交付。
 
-## 项目资料与协作权限
+## 编辑项目信息
 
-### 修改项目资料
+编辑项目的名称和描述的步骤如下：
 
-在项目 **Settings** 修改名称和描述，点 **Save**，返回列表核对。测试项目曾返回 **Project saved**。
+1. 打开项目。
 
-### 项目成员
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/enter-a-project.png" alt="进入一个项目" style={{ width: '85%' }} />
 
-团队项目在 **Members** 查看成员、角色及权限；按当前权限使用邀请、角色调整和移除。个人项目显示 **Member management is available for team projects** 时，需要在适用的团队项目中管理成员。
+2. 在项目 **设置** 找到 **编辑项目信息** 入口。
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/06-production-members.png" alt="个人项目的成员管理提示" style={{ width: '70%' }} />
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/edit-project-info.png" alt="编辑项目信息" style={{ width: '85%' }} />
 
-### 项目删除
+3. 在弹窗中更新项目的名称和描述，并点击 **保存** 按钮。 
+    
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/project-info-modification-entry.png" alt="项目信息修改入口" style={{ width: '85%' }} />
 
-若当前版本开放删除入口，先处理项目内 Studio 和其他阻止删除的对象，再核对删除提示。旧版 Default 项目及非空项目有删除限制；当前以项目页面实际规则为准。
+### 删除项目
 
-## 查看 Studio 与进入控制台
+删除项目步骤如下：
+1. 先移除项目内的 Studio 和其他阻止删除的对象。
+2. 返回项目列表，找到需要删除的项目，点击 **删除** 按钮。
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/delete-a-project.png" alt="删除一个项目" style={{ width: '85%' }} />
+
+## 远程访问 Aqara Studio
 
 1. 打开一个项目，进入 **Studio** 界面，选择目标 Studio。
 
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/click-a-studio.png" alt="选择一个 Studio" style={{ width: '70%' }} />
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/click-a-studio.png" alt="选择一个 Studio" style={{ width: '85%' }} />
 
-2. 打开目标详情，核对所属项目。
-3. 使用 **Console（控制台）** 进入已开放的运行管理，查看设备、空间和自动化。
-4. 运行操作前确认当前 Studio 与权限。
+2. 点击 **控制台** 按钮。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/click-console.png" alt="选择一个 Studio" style={{ width: '85%' }} />
+
+3. 此时，即可从远程访问 Aqara Studio，查看该 Studio 内的设备、空间和自动化。
 
 ## 管理 Studio 成员
 
@@ -56,34 +66,44 @@ keywords: ["Aqara 文档", "Aqara Builder", "Studio 管理", "项目成员", "�
 
 <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/set-the-role-or-remove-it.png" alt="切换角色或移除用户" style={{ width: '85%' }} />
 
-## 查看资源与部署历史
+## 查看已部署资源与部署历史
 
 ### 已部署资源
 
-打开 **Resources → Deployed Resources**，检查空间或界面资源名称及当前可见信息。部署入口可分别发起空间方案和 App 看板下发。
+打开 **资源 → 已部署资源**，即可看到已部署的 [空间方案](./creating-space-plans.mdx) 和 [App 看板](./creating-app-dashboards.mdx)。
 
-### 历史记录
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/deployed-resources.png" alt="已部署资源" style={{ width: '85%' }} />
 
-切换 **Deployment History**，核对资源、来源、操作类型与时间；有详情入口时继续查看结果。
+### 部署历史
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/09-production-history.png" alt="正式站既有看板部署历史" style={{ width: '70%' }} />
+如需查看 **部署历史**，请打开 打开 **资源 → 部署历史**，核对资源、来源、操作类型与时间。
 
-*本轮只读查看既有历史，没有在正式家庭执行新的部署。*
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/deployment-history.png" alt="部署历史" style={{ width: '85%' }} />
 
-## 管理成员使用的界面
 
-在 Studio 资源的界面成员管理入口，查看各界面分配对象和成员当前使用情况。为成员选择界面后保存，更换时重新选择；取消分配时按页面操作移除对应关系。操作后让该成员重新打开确认实际界面。
+## 移动 Studio
 
-旧版从 Studio 资源管理成员 UI 的方式仍可作为任务参考；当前入口需结合目标版本核对，详见[创建 App 看板与应用界面](creating-app-dashboards.mdx)的部署前提。
+将 Studio 移动到另一个项目的步骤如下：
 
-## 移动与云端解绑
+1. 打开一个项目，进入 **Studio** 界面。在需要移动的 Studio 上打开操作菜单，点击 **移动到**。
 
-| 操作 | 操作步骤 | 完成后核对 |
-| --- | --- | --- |
-| 移动 Studio | 在详情或设置打开 Move，选择目标项目，核对后确认 | 在目标项目找到相同 Studio |
-| 云端解绑 | 打开解绑入口，核对 Studio，阅读页面影响后确认 | 云端关联状态及后续访问情况 |
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/move-a-studio-to-a-different-project.png" alt="移动 Studio 到另一个项目" style={{ width: '85%' }} />
 
-这些管理操作已有相应实现或旧版操作基础，本轮未提交；请按当前页面的权限和影响说明操作。
+2. 在弹窗中选择目标项目，点击 **移动** 按钮。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/select-the-target-project.png" alt="选择目标项目" style={{ width: '85%' }} />
+
+3. 移动完成后，打开目标项目，即可看到该 Studio。
+
+## 云端解绑
+
+将 Aqara Studio 从 Aqara Cloud 解绑的步骤如下：
+
+1. 打开一个项目，进入 **Studio** 界面。
+2. 在需要移动的 Studio 上打开操作菜单，点击 **移除 Studio** 按钮。
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-builder/zh/remove-a-studio.png" alt="选择目标项目" style={{ width: '85%' }} />
+
 
 ## 个人移交
 
