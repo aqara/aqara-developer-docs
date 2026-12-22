@@ -1,45 +1,59 @@
 ---
 title: "插件中心"
-description: "Aqara Studio 支持通过 Aqara Builder 获取并安装插件，拓展 Aqara Studio 的功能。插件市场中的插件由 Aqara 官方提供，也可以由用户自行开发上传。"
-keywords: ["Aqara 文档", "Aqara Studio", "插件市场", "plugin market"]
+description: "介绍在 Aqara Studio 插件中心添加、安装、更新和卸载插件的方法，包括通过 Aqara Builder 分配或使用口令添加，以及自动安装与手动安装。"
+keywords: ["Aqara 文档", "Aqara Studio", "插件中心", "添加插件", "口令", "安装插件"]
 ---
 # 插件中心
 
-Aqara Studio 支持通过 [Aqara Builder 工坊](https://builder.aqara.com/lab/plugin-store) 获取并安装插件，拓展 Aqara Studio 的功能。插件市场中的插件由 Aqara 官方提供，也可以由用户自行开发上传。
+您可以在插件中心中 [添加](#添加插件)、[安装](#安装插件)、更新和卸载插件，拓展 Aqara Studio 的功能。
 
 ## 前提条件
 
 在开始之前，请确保您已实现 [云端连接](./cloud.mdx)。
 
-## 获取插件
+## 添加插件
 
-1. 访问并登录 [Aqara Builder 工坊](https://builder.aqara.com/lab/plugin-store)。
+您可以前往  [Aqara Builder](https://builder.aqara.com) 购买插件并分配给 Aqara Studio，或者通过别人分享的口令在 Aqara Studio 中添加插件。
 
-    从左边侧边栏进入 **市场**，即可浏览各种插件。点击希望获取的插件，进入其详情页。
-
-    ![进入市场](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/PluginCenter-EnterMarket.png)
-
-2. 选择 **获取插件** 按钮，**确认**了解安装须知并**确认**订单后，即可成功获取。
-
-    ![获取插件](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/PluginCenter-GetAPlugin.png)
-
-3. 从左边侧边栏进入 **资产**，即可看到已获取的插件。
+1. 从 Aqara Studio 侧边栏进入 **插件中心** 页面，点击 **添加插件** 按钮。
     
-    单击 **分配** 按钮，弹出配置弹窗。
+    ![添加插件](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/PluginCenter-AddPlugin.png)
 
-    ![分配插件](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/PluginCenter-Assets.png)
+2. 在 **添加插件** 弹窗中选择 [前往 Builder](#前往-aqara-builder) 或 [通过口令添加](#通过口令添加)。
 
-4. 在配置弹窗中，选择对应的区域、空间和需安装插件的 Aqara Studio，确认无误后点击 **确认**，即可将插件成功分配到指定的 Aqara Studio。
+    ![插件添加方法](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/PluginCenter-PluginAdditionMethods.png)
 
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/PluginCenter-SelectStudio.png" alt="Select Studio" style={{ width: '60%', height: 'auto' }} />
+### 前往 Aqara Builder
+
+如需了解前往 Aqara Builder 后如何获取插件并将其分配给 Aqara Studio，请参考 [Aqara Builder -  插件、资产与模板](./../aqara-builder/user-guide/plugins-assets-and-templates) 文档。
+
+### 通过口令添加
+
+:::tip
+在开始之前，请确保您已经获取可用的口令。该口令由分享者在 Aqara Builder 获取插件后生成，详情请参考 [Aqara Builder -  插件、资产与模板 - 分配插件给 Aqara Studio](./../aqara-builder/user-guide/plugins-assets-and-templates#分配插件给-aqara-studio) 文档。
+:::
+
+在弹窗中将口令输入框中，点击 **校验并添加** 按钮。
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/PluginCenter-AddWithACode.png" alt="通过口令添加插件" style={{ width: '70%' }} />
+
+当口令校验通过后，插件列表中会显示该插件。
 
 ## 安装插件
 
-1. 访问您的 Aqara Studio，从左边侧边栏进入 **插件中心** 页面。
+当您向 Aqara Studio 添加插件后，根据您是否有开启 **自动安装** 功能，插件会自动安装或需要手动安装。
 
-2. 找到您刚分配的插件，单击 **安装** 按钮，即可开始安装。安装完成之后，可以使用该插件包含的能力。
+### 自动安装
 
-![点击安装按钮](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/PluginCenter-Install.png)
+如果您希望当插件添加到 Aqara Studio 后，Aqara Studio 会自动帮您安装该插件，请在界面上找到并开启 **自动安装**。这样，此后新增的插件会被自动安装，您就可以直接使用该插件包含的能力。
+
+![开启自动安装](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/PluginCenter-EnableAutomaticInstall.png)
+
+### 手动安装
+
+在插件列表中找到待安装的插件，单击 **安装** 按钮，即可开始安装。安装完成之后，可以使用该插件包含的能力。
+
+![点击安装按钮](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/PluginCenter-ManualInstall.png)
 
 ## 插件总览
 
