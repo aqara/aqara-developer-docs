@@ -85849,7 +85849,7 @@ Zoom：目标光学变焦倍率。1.0 为最宽视野。
     <tr>
       <td>0x0001</td>
       <td>Present Value</td>
-      <td>tlv</td>
+      <td>boolean</td>
       <td></td>
       <td></td>
       <td>RVW</td>
@@ -141272,9 +141272,191 @@ height（uint32）：指定单位下的区域总高度。
   </tbody>
 </table>
 
-### Trait 与 Command
+### Trait
 
-本 Function 的 Trait 和 Command 尚未在本规范中定义，不能仅依据上述简介推断具体的数据字段、命令或设备必备能力。
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+      <th>名称</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x50E8</td>
+      <td><a href="#ref_MotionAlarmEvent">MotionAlarmEvent</a></td>
+      <td>移动侦测事件上报</td>
+      <td>M</td>
+    </tr>
+    <tr>
+      <td>0x50E9</td>
+      <td><a href="#ref_MotionAlarmEnable">MotionAlarmEnable</a></td>
+      <td>移动侦测使能</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x502D</td>
+      <td><a href="#ref_RegionDimension">RegionDimension</a></td>
+      <td>区域尺寸</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FCC</td>
+      <td><a href="#ref_BitmaskRegionSetting">BitmaskRegionSetting</a></td>
+      <td>侦测区域设置</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB6</td>
+      <td><a href="#ref_RecordEnable">RecordEnable</a></td>
+      <td>录像使能</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB5</td>
+      <td><a href="#ref_PushEnable">PushEnable</a></td>
+      <td>推送使能</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB4</td>
+      <td><a href="#ref_SensitivityLevelEnum">SensitivityLevelEnum</a></td>
+      <td>识别灵敏度设置</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB3</td>
+      <td><a href="#ref_TimePeriodSetting">TimePeriodSetting</a></td>
+      <td>时段设置</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+### Command
+
+本 Function 不包含 Command。
+
+### Trait 定义
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Name</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x50E8</td>
+      <td><a href="#ref_MotionAlarmEvent">MotionAlarmEvent</a></td>
+      <td>M</td>
+    </tr>
+    <tr>
+      <td>0x50E9</td>
+      <td><a href="#ref_MotionAlarmEnable">MotionAlarmEnable</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x502D</td>
+      <td><a href="#ref_RegionDimension">RegionDimension</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FCC</td>
+      <td><a href="#ref_BitmaskRegionSetting">BitmaskRegionSetting</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB6</td>
+      <td><a href="#ref_RecordEnable">RecordEnable</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB5</td>
+      <td><a href="#ref_PushEnable">PushEnable</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB4</td>
+      <td><a href="#ref_SensitivityLevelEnum">SensitivityLevelEnum</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB3</td>
+      <td><a href="#ref_TimePeriodSetting">TimePeriodSetting</a></td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### MotionAlarmEvent Trait（移动侦测事件上报） {#ref_MotionAlarmEvent}
+
+该 Trait 用于设备上报移动侦测事件。现有参考资料未提供事件参数定义。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x50E8</td>
+      <td>MotionAlarmEvent</td>
+    </tr>
+  </tbody>
+</table>
+
+#### MotionAlarmEnable Trait（移动侦测使能） {#ref_MotionAlarmEnable}
+
+用于启用或禁用运动检测的总开关。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x50E9</td>
+      <td>MotionAlarmEnable</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>boolean</td>
+      <td></td>
+      <td></td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
 
 ## StayDetection（有人逗留） {#ref_Aqara_Spec_StayDetection}
 
@@ -141301,9 +141483,259 @@ height（uint32）：指定单位下的区域总高度。
   </tbody>
 </table>
 
-### Trait 与 Command
+### Trait
 
-本 Function 的 Trait 和 Command 尚未在本规范中定义，不能仅依据上述简介推断具体的数据字段、命令或设备必备能力。
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+      <th>名称</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x50EA</td>
+      <td><a href="#ref_StayDetectionEvent">StayDetectionEvent</a></td>
+      <td>有人逗留事件上报</td>
+      <td>M</td>
+    </tr>
+    <tr>
+      <td>0x50EB</td>
+      <td><a href="#ref_StayDetectionEnable">StayDetectionEnable</a></td>
+      <td>有人逗留检测使能</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FE2</td>
+      <td><a href="#ref_OccupancyStayTime">OccupancyStayTime</a></td>
+      <td>有人逗留时长</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB6</td>
+      <td><a href="#ref_RecordEnable">RecordEnable</a></td>
+      <td>录像使能</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB7</td>
+      <td><a href="#ref_IntervalSetting">IntervalSetting</a></td>
+      <td>事件间隔设置</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB5</td>
+      <td><a href="#ref_PushEnable">PushEnable</a></td>
+      <td>推送使能</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB4</td>
+      <td><a href="#ref_SensitivityLevelEnum">SensitivityLevelEnum</a></td>
+      <td>灵敏度设置</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB3</td>
+      <td><a href="#ref_TimePeriodSetting">TimePeriodSetting</a></td>
+      <td>时段设置</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5064</td>
+      <td><a href="#ref_DetectionDistanceSetting">DetectionDistanceSetting</a></td>
+      <td>侦测距离设置</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5065</td>
+      <td><a href="#ref_RadarWakeupEnable">RadarWakeupEnable</a></td>
+      <td>雷达唤醒使能</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+### Command
+
+本 Function 不包含 Command。
+
+### Trait 定义
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Name</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x50EA</td>
+      <td><a href="#ref_StayDetectionEvent">StayDetectionEvent</a></td>
+      <td>M</td>
+    </tr>
+    <tr>
+      <td>0x50EB</td>
+      <td><a href="#ref_StayDetectionEnable">StayDetectionEnable</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FE2</td>
+      <td><a href="#ref_OccupancyStayTime">OccupancyStayTime</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB6</td>
+      <td><a href="#ref_RecordEnable">RecordEnable</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB7</td>
+      <td><a href="#ref_IntervalSetting">IntervalSetting</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB5</td>
+      <td><a href="#ref_PushEnable">PushEnable</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB4</td>
+      <td><a href="#ref_SensitivityLevelEnum">SensitivityLevelEnum</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB3</td>
+      <td><a href="#ref_TimePeriodSetting">TimePeriodSetting</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5064</td>
+      <td><a href="#ref_DetectionDistanceSetting">DetectionDistanceSetting</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5065</td>
+      <td><a href="#ref_RadarWakeupEnable">RadarWakeupEnable</a></td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### StayDetectionEvent Trait（有人逗留事件上报） {#ref_StayDetectionEvent}
+
+该 Trait 用于设备上报有人逗留事件。现有参考资料未提供事件参数定义。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x50EA</td>
+      <td>StayDetectionEvent</td>
+    </tr>
+  </tbody>
+</table>
+
+#### StayDetectionEnable Trait（有人逗留检测使能） {#ref_StayDetectionEnable}
+
+启用或禁用有人逗留检测。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x50EB</td>
+      <td>StayDetectionEnable</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>boolean</td>
+      <td></td>
+      <td></td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### RadarWakeupEnable Trait（雷达唤醒使能） {#ref_RadarWakeupEnable}
+
+启用或禁用雷达唤醒功能。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5065</td>
+      <td>RadarWakeupEnable</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>boolean</td>
+      <td></td>
+      <td></td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Security（隐私与安全） {#ref_Aqara_Spec_Security}
 
