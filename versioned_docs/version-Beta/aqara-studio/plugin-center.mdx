@@ -1,57 +1,71 @@
 ---
 title: "Plugin Center"
-description: "Extend Aqara Studio by acquiring and installing plugins via Aqara Builder. Both official and user-developed plugins are supported."
-keywords: ["Aqara Docs", "Aqara Studio", "Plugin Center"]
+description: "Add, install, update, and uninstall plugins in the Aqara Studio Plugin Center, including assigning a plugin from Aqara Builder or adding it with a code, and installing automatically or manually."
+keywords: ["Aqara Docs", "Aqara Studio", "Plugin Center", "Add Plugin", "code", "Install Plugin"]
 ---
 # Plugin Center
 
-Aqara Studio supports the acquisition and installation of plugins via [Aqara Builder Lab - Marketplace](https://builder.aqara.com/lab/plugin-store) to extend its functionality. Plugins in the marketplace are provided by Aqara officially, and users can also develop and upload their own plugins.
+In Plugin Center, you can [add](#add-a-plugin), [install](#install-a-plugin), update, and uninstall plugins to extend Aqara Studio.
 
 ## Prerequisites
 
-Before getting started, please make sure you have set up [Cloud Connect](./cloud.mdx).
+Before you start, make sure you have set up [Cloud Connect](./cloud.mdx).
 
-## Acquire a Plugin
+## Add a Plugin
 
-1. Visit the [Aqara Builder Lab](https://builder.aqara.com/lab/) website. 
+You can go to [Aqara Builder](https://builder.aqara.com) to purchase a plugin and assign it to Aqara Studio, or add a plugin in Aqara Studio with a code shared by someone else.
 
-    Go to the **Marketplace** from the left sidebar to browse various plugins. Click on the plugin you wish to acquire to view its details page.
+1. From the Aqara Studio sidebar, open **Plugin Center** and click **Add Plugin**.
 
-    ![Enter Marketplace](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/PluginCenter-EnterMarket.png)
+    ![Add Plugin](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/PluginCenter-AddPlugin.png)
 
-2. Click the **Get Plugin** button. After *confirming* you have read the installation information and *confirming* your order, you will successfully acquire the plugin.
+2. In the **Add Plugin** dialog, choose [Go to Aqara Builder](#go-to-aqara-builder) or [Add with a code](#add-with-a-code).
 
-    ![Get the Plugin](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/PluginCenter-GetAPlugin.png)
+    ![Plugin addition methods](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/PluginCenter-PluginAdditionMethods.png)
 
-3. Go to **Assets** from the left sidebar to view the plugins you have acquired.
-    
-    Click the **Assign** button to bring up the configuration popup.
+### Go to Aqara Builder
 
-    ![Assign Plugin](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/PluginCenter-Assets.png)
+To learn how to obtain a plugin in Aqara Builder and assign it to Aqara Studio, see [Aqara Builder - Plugins, Assets and Templates](./../aqara-builder/user-guide/plugins-assets-and-templates).
 
-4. In the configuration popup, select the target region, space, and Aqara Studio where you wish to install the plugin. After confirming everything is correct, click **Confirm** to successfully assign the plugin to the specified Aqara Studio.
+### Add with a code
 
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/PluginCenter-SelectStudio.png" alt="Select Studio" style={{ width: '60%', height: 'auto' }} />
+:::tip
+Before you start, make sure you have a valid code. The person who shares it generates the code in Aqara Builder after obtaining the plugin. For details, see [Aqara Builder - Plugins, Assets and Templates - Assign a Plugin to Aqara Studio](./../aqara-builder/user-guide/plugins-assets-and-templates#assign-a-plugin-to-aqara-studio).
+:::
+
+In the dialog, enter the code in the code field and click **Verify and Add**.
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/PluginCenter-AddWithACode.png" alt="Add a plugin with a code" style={{ width: '70%' }} />
+
+After the code is verified, the plugin appears in the plugin list.
 
 ## Install a Plugin
 
-1. Visit your Aqara Studio and go to the **Plugin Center** from the left sidebar.
+After you add a plugin to Aqara Studio, the plugin is installed automatically or must be installed manually, depending on whether **Automatic Installation** is enabled.
 
-2. Find the plugin you just assigned, click the **Install** button to start installation. Once installed, you can use the capabilities provided by the plugin.
+### Automatic installation
 
-![Click Install](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/PluginCenter-Install.png)
+If you want Aqara Studio to install a plugin automatically after it is added, find **Automatic Installation** on the page and turn it on. Plugins added afterward are installed automatically, and you can use the capabilities included in the plugin.
+
+![Enable automatic install](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/PluginCenter-EnableAutomaticInstall.png)
+
+### Manual installation
+
+In the plugin list, find the plugin to install and click **Install**. After installation, you can use the capabilities included in the plugin.
+
+![Click the Install button](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/PluginCenter-ManualInstall.png)
 
 ## Plugin Overview
 
-The following table summarizes the various plugins related to Aqara Studio. You can clearly understand the main function of each plugin and use the links to view detailed usage instructions.
+The following table summarizes the plugins related to Aqara Studio. You can see the main function of each plugin and use the links to view detailed usage instructions.
 
-| Plugin Name            | Description                                                                                                                                                     | Documentation                                                |
-|------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------|
-| AIOT Data Migration    | Support the migration of sub device data from some gateways on AIOT (Aqarahome) to gateways within Studio, with the migration scope only supporting Zigbee sub device binding relationships. | [AIOT Data Migration](./plugin-center/aiot-data-migration.mdx) |
-| MQTT Protocol Access   | Provides device access capabilities based on the MQTT standard protocol, supporting connection configuration, message parsing, and data processing through scripting.                    | [MQTT Protocol Access](./device-integration/mqtt.mdx)         |
-| HTTP Protocol Access   | Provides device access capabilities based on the HTTP standard protocol, supporting connection configuration, message parsing, and data processing through scripting.                   | [HTTP Protocol Access](./device-integration/http.mdx)         |
-| TCP Protocol Access    | Provides general network access capabilities based on TCP Socket, supporting custom message parsing and connection management.                    | [TCP Protocol Access](./device-integration/tcp.mdx)           |
-| UDP Protocol Access    | Provides device access capabilities based on the UDP standard protocol, supporting connection configuration, message parsing, and data processing through scripting.                    | [UDP Protocol Access](./device-integration/udp.mdx)           |
-| Sonos Access           | Support Sonos speaker devices to connect to Studio for use.                                                                                              | [Sonos Access](./device-integration/sonos.mdx)                |
-| AqaraCoap Protocol Access | Support the integration of original Aqara ecosystem devices into Aqara Studio using AqaraCoap protocol. | [AqaraCoap Protocol Access](./device-integration/aqara-coap.mdx) |
-| Haystack Export        | Support the distribution of model information generated based on the Haystack framework to supported category devices, with only certain gateways being compatible                      | [Export via Haystack Framework](./device-export/haystack.mdx) |
+| Plugin Name | Description | Documentation |
+| --- | --- | --- |
+| AIOT Data Migration | Support the migration of sub-device data from some gateways on AIOT (Aqara Home) to gateways within Studio. The migration scope supports only Zigbee sub-device binding relationships. | [AIOT Data Migration](./plugin-center/aiot-data-migration.mdx) |
+| MQTT Protocol Access | Provides device access capabilities based on the MQTT standard protocol, supporting connection configuration, message parsing, and data processing through scripting. | [MQTT Protocol Access](./device-integration/mqtt.mdx) |
+| HTTP Protocol Access | Provides device access capabilities based on the HTTP standard protocol, supporting connection configuration, message parsing, and data processing through scripting. | [HTTP Protocol Access](./device-integration/http.mdx) |
+| TCP Protocol Access | Provides device access capabilities based on the TCP standard protocol, supporting connection configuration, message parsing, and data processing through scripting. | [TCP Protocol Access](./device-integration/tcp.mdx) |
+| UDP Protocol Access | Provides device access capabilities based on the UDP standard protocol, supporting connection configuration, message parsing, and data processing through scripting. | [UDP Protocol Access](./device-integration/udp.mdx) |
+| Sonos Access | Support Sonos speaker devices to connect to Studio for use. | [Sonos Access](./device-integration/sonos.mdx) |
+| AqaraCoap Protocol Access | Support the integration of original Aqara ecosystem devices into Aqara Studio using the AqaraCoap protocol. | [AqaraCoap Protocol Access](./device-integration/aqara-coap.mdx) |
+| Haystack Export | Support the distribution of model information generated based on the Haystack framework to supported category devices. Only certain gateways are compatible. | [Export via Haystack Framework](./device-export/haystack.mdx) |
