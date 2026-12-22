@@ -141272,9 +141272,191 @@ Detects moving targets in the environment by using sensing technologies such as 
   </tbody>
 </table>
 
-### Traits and Commands
+### Trait
 
-The Traits and Commands of this Function are not yet defined in this specification. The specific data fields, commands or mandatory device capabilities cannot be inferred from the introduction above alone.
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+      <th>Name</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x50E8</td>
+      <td><a href="#ref_MotionAlarmEvent">MotionAlarmEvent</a></td>
+      <td>Motion detection event report</td>
+      <td>M</td>
+    </tr>
+    <tr>
+      <td>0x50E9</td>
+      <td><a href="#ref_MotionAlarmEnable">MotionAlarmEnable</a></td>
+      <td>Motion detection enable</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x502D</td>
+      <td><a href="#ref_RegionDimension">RegionDimension</a></td>
+      <td>Region dimension</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FCC</td>
+      <td><a href="#ref_BitmaskRegionSetting">BitmaskRegionSetting</a></td>
+      <td>Detection region setting</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB6</td>
+      <td><a href="#ref_RecordEnable">RecordEnable</a></td>
+      <td>Record enable</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB5</td>
+      <td><a href="#ref_PushEnable">PushEnable</a></td>
+      <td>Push enable</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB4</td>
+      <td><a href="#ref_SensitivityLevelEnum">SensitivityLevelEnum</a></td>
+      <td>Recognition sensitivity setting</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB3</td>
+      <td><a href="#ref_TimePeriodSetting">TimePeriodSetting</a></td>
+      <td>Time period setting</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+### Command
+
+This Function does not contain Commands.
+
+### Trait Definitions
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Name</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x50E8</td>
+      <td><a href="#ref_MotionAlarmEvent">MotionAlarmEvent</a></td>
+      <td>M</td>
+    </tr>
+    <tr>
+      <td>0x50E9</td>
+      <td><a href="#ref_MotionAlarmEnable">MotionAlarmEnable</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x502D</td>
+      <td><a href="#ref_RegionDimension">RegionDimension</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FCC</td>
+      <td><a href="#ref_BitmaskRegionSetting">BitmaskRegionSetting</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB6</td>
+      <td><a href="#ref_RecordEnable">RecordEnable</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB5</td>
+      <td><a href="#ref_PushEnable">PushEnable</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB4</td>
+      <td><a href="#ref_SensitivityLevelEnum">SensitivityLevelEnum</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB3</td>
+      <td><a href="#ref_TimePeriodSetting">TimePeriodSetting</a></td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### MotionAlarmEvent Trait (Motion Detection Event Report) {#ref_MotionAlarmEvent}
+
+This Trait is used by the device to report motion detection events. The available reference materials do not provide an event parameter definition.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x50E8</td>
+      <td>MotionAlarmEvent</td>
+    </tr>
+  </tbody>
+</table>
+
+#### MotionAlarmEnable Trait (Motion Detection Enable) {#ref_MotionAlarmEnable}
+
+The master switch used to enable or disable motion detection.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x50E9</td>
+      <td>MotionAlarmEnable</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>boolean</td>
+      <td></td>
+      <td></td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
 
 ## StayDetection (Stay Detection) {#ref_Aqara_Spec_StayDetection}
 
@@ -141301,9 +141483,259 @@ Detects whether a person keeps staying in the detection area longer than the con
   </tbody>
 </table>
 
-### Traits and Commands
+### Trait
 
-The Traits and Commands of this Function are not yet defined in this specification. The specific data fields, commands or mandatory device capabilities cannot be inferred from the introduction above alone.
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+      <th>Name</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x50EA</td>
+      <td><a href="#ref_StayDetectionEvent">StayDetectionEvent</a></td>
+      <td>Stay detection event report</td>
+      <td>M</td>
+    </tr>
+    <tr>
+      <td>0x50EB</td>
+      <td><a href="#ref_StayDetectionEnable">StayDetectionEnable</a></td>
+      <td>Stay detection enable</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FE2</td>
+      <td><a href="#ref_OccupancyStayTime">OccupancyStayTime</a></td>
+      <td>Human sensing stay time</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB6</td>
+      <td><a href="#ref_RecordEnable">RecordEnable</a></td>
+      <td>Record enable</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB7</td>
+      <td><a href="#ref_IntervalSetting">IntervalSetting</a></td>
+      <td>Time interval setting</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB5</td>
+      <td><a href="#ref_PushEnable">PushEnable</a></td>
+      <td>Push enable</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB4</td>
+      <td><a href="#ref_SensitivityLevelEnum">SensitivityLevelEnum</a></td>
+      <td>Sensitivity setting</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB3</td>
+      <td><a href="#ref_TimePeriodSetting">TimePeriodSetting</a></td>
+      <td>Time period setting</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5064</td>
+      <td><a href="#ref_DetectionDistanceSetting">DetectionDistanceSetting</a></td>
+      <td>Detection distance level setting</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5065</td>
+      <td><a href="#ref_RadarWakeupEnable">RadarWakeupEnable</a></td>
+      <td>Radar wakeup enable</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+### Command
+
+This Function does not contain Commands.
+
+### Trait Definitions
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Name</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x50EA</td>
+      <td><a href="#ref_StayDetectionEvent">StayDetectionEvent</a></td>
+      <td>M</td>
+    </tr>
+    <tr>
+      <td>0x50EB</td>
+      <td><a href="#ref_StayDetectionEnable">StayDetectionEnable</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FE2</td>
+      <td><a href="#ref_OccupancyStayTime">OccupancyStayTime</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB6</td>
+      <td><a href="#ref_RecordEnable">RecordEnable</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB7</td>
+      <td><a href="#ref_IntervalSetting">IntervalSetting</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB5</td>
+      <td><a href="#ref_PushEnable">PushEnable</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB4</td>
+      <td><a href="#ref_SensitivityLevelEnum">SensitivityLevelEnum</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x4FB3</td>
+      <td><a href="#ref_TimePeriodSetting">TimePeriodSetting</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5064</td>
+      <td><a href="#ref_DetectionDistanceSetting">DetectionDistanceSetting</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5065</td>
+      <td><a href="#ref_RadarWakeupEnable">RadarWakeupEnable</a></td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### StayDetectionEvent Trait (Stay Detection Event Report) {#ref_StayDetectionEvent}
+
+This Trait is used by the device to report stay events. The available reference materials do not provide an event parameter definition.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x50EA</td>
+      <td>StayDetectionEvent</td>
+    </tr>
+  </tbody>
+</table>
+
+#### StayDetectionEnable Trait (Stay Detection Enable) {#ref_StayDetectionEnable}
+
+Enables or disables stay detection.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x50EB</td>
+      <td>StayDetectionEnable</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>boolean</td>
+      <td></td>
+      <td></td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### RadarWakeupEnable Trait (Radar Wakeup Enable) {#ref_RadarWakeupEnable}
+
+Enables or disables the radar wakeup function.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5065</td>
+      <td>RadarWakeupEnable</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>boolean</td>
+      <td></td>
+      <td></td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Security (Privacy and Security) {#ref_Aqara_Spec_Security}
 
