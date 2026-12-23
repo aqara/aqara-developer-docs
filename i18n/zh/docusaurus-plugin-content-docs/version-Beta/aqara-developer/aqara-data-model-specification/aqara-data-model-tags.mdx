@@ -86536,6 +86536,12 @@ Zoom：目标光学变焦倍率。1.0 为最宽视野。
       <td>O</td>
     </tr>
     <tr>
+      <td>0x529A</td>
+      <td><a href="#ref_DNDMinTimeDiff">DNDMinTimeDiff</a></td>
+      <td>勿扰模式最短时差</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4E36</td>
       <td><a href="#ref_ScreenBrightness">ScreenBrightness</a></td>
       <td>屏幕亮度</td>
@@ -87315,6 +87321,11 @@ TriggerWeatherUpdate Command 的参数结构体。
     <tr>
       <td>0x8138</td>
       <td><a href="#ref_EnableDNDMode">EnableDNDMode</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x529A</td>
+      <td><a href="#ref_DNDMinTimeDiff">DNDMinTimeDiff</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -88577,6 +88588,90 @@ TriggerWeatherUpdate Command 的参数结构体。
     <tr>
       <td>0x8138</td>
       <td>EnableDNDMode</td>
+    </tr>
+  </tbody>
+</table>
+
+#### DNDMinTimeDiff Trait（勿扰模式最短时差） {#ref_DNDMinTimeDiff}
+
+该 Trait 是 [DNDTimePeriod](#ref_DNDTimePeriod) 的补充，用于约束其中开始时间与结束时间之间的最小时间间隔，避免勿扰时段过短。设备实现本 Trait 时，勿扰时段的结束时间不得早于开始时间加上该最小时差，跨日时按次日时间计算；设备未实现本 Trait 时，不施加此最小时差约束。例如，该值为 180 分钟时，20:00 开始的时段最早可在 23:00 结束；23:00 开始的时段最早可在次日 02:00 结束。
+
+单位为分钟，有效范围为 1 至 1439，步长为 1，默认值为 120；1440 分钟为 24 小时，不属于有效取值。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x529A</td>
+      <td>DNDMinTimeDiff</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>uint16</td>
+      <td>1-1439 分钟，步长 1 分钟</td>
+      <td>120</td>
+      <td>RV</td>
+      <td>M</td>
+    </tr>
+    <tr>
+      <td>0x0002</td>
+      <td>Maximum Value</td>
+      <td>uint16</td>
+      <td>1439 分钟</td>
+      <td>1439</td>
+      <td>RV</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0003</td>
+      <td>Minimum Value</td>
+      <td>uint16</td>
+      <td>1 分钟</td>
+      <td>1</td>
+      <td>RV</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0005</td>
+      <td>Step Value</td>
+      <td>uint16</td>
+      <td>1 分钟</td>
+      <td>1</td>
+      <td>RV</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0007</td>
+      <td>Default Value</td>
+      <td>uint16</td>
+      <td>120 分钟</td>
+      <td>120</td>
+      <td>RV</td>
+      <td>O</td>
     </tr>
   </tbody>
 </table>
