@@ -10678,7 +10678,7 @@ Identify Command 的参数结构体。
       <td><a href="#ref_IdentifyTypeEnum8">IdentifyTypeEnum8</a></td>
       <td></td>
       <td>0</td>
-      <td>RVW</td>
+      <td>RV</td>
       <td>M</td>
     </tr>
     <tr>
@@ -10696,7 +10696,7 @@ Identify Command 的参数结构体。
       <td><a href="#ref_IdentifyTypeEnum8">IdentifyTypeEnum8</a></td>
       <td></td>
       <td>0</td>
-      <td>RW</td>
+      <td>R</td>
       <td>O</td>
     </tr>
   </tbody>
@@ -24193,7 +24193,7 @@ RemoveUserDefinedEffects Command 的参数结构体。
     <tr>
       <td>0</td>
       <td>EffectIDs</td>
-      <td>list[Struct]</td>
+      <td>list[uint8]</td>
       <td>M</td>
       <td>待批量删除的 EffectID 列表。每项应为已存在的 UserDefined 场景 ID；列表长度不得超过 MaxUserDefinedEffects 的 Present Value。</td>
     </tr>
@@ -43629,7 +43629,7 @@ Supported Value 参数提供设备支持的电池描述字符串列表；实现�
     <tr>
       <td>0x50A4</td>
       <td><a href="#ref_UWBApproachDirection">UWBApproachDirection</a></td>
-      <td>UWB接近方向</td>
+      <td>UWB 接近方向</td>
       <td>O</td>
     </tr>
     <tr>
@@ -45360,6 +45360,41 @@ Supported Value 参数提供设备支持的电池描述字符串列表；实现�
     </tr>
   </tbody>
 </table>
+
+##### UWBApproachDirectionBitmap8 Type {#ref_UWBApproachDirectionBitmap8}
+
+Subtype：bitmap8。
+
+该位图定义 UWBApproachDirection Trait 的接近方向。Present Value 表示已启用的方向，Supported Bit Mask 表示设备支持的方向。
+
+<table>
+  <thead>
+    <tr>
+      <th>Bit</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Left</td>
+      <td>左侧区域接近检测</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Middle</td>
+      <td>中间区域接近检测</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Right</td>
+      <td>右侧区域接近检测</td>
+    </tr>
+  </tbody>
+</table>
+
+Bit 3-7 保留供未来使用，写入时必须为 `0`。
 
 ##### VoicePackageInfoTraitPresentValueStructure Type {#ref_VoicePackageInfoTraitPresentValueStructure}
 
@@ -49100,9 +49135,9 @@ SetTravelCalibration Command 的参数结构体。
   </tbody>
 </table>
 
-#### UWBApproachDirection Trait（UWB接近方向） {#ref_UWBApproachDirection}
+#### UWBApproachDirection Trait（UWB 接近方向） {#ref_UWBApproachDirection}
 
-应配置 UWB 接近方向区域。每个位启用特定侧向区域的检测
+应配置门锁的 UWB 接近检测方向。Present Value 中对应位为 1 时启用该方向的检测，为 0 时禁用。可同时启用多个方向。
 
 <table>
   <thead>
@@ -49137,10 +49172,19 @@ SetTravelCalibration Command 的参数结构体。
     <tr>
       <td>0x0001</td>
       <td>Present Value</td>
-      <td>list</td>
+      <td><a href="#ref_UWBApproachDirectionBitmap8">UWBApproachDirectionBitmap8</a></td>
       <td></td>
       <td></td>
       <td>RVW</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0011</td>
+      <td>Supported Bit Mask</td>
+      <td><a href="#ref_UWBApproachDirectionBitmap8">UWBApproachDirectionBitmap8</a></td>
+      <td></td>
+      <td></td>
+      <td>RV</td>
       <td>O</td>
     </tr>
   </tbody>
@@ -71779,7 +71823,7 @@ OpenMatterCommissioningWindow Command 的参数结构体。
 
 #### ChildEndpointList Trait（子节点列表） {#ref_ChildEndpointList}
 
-该属性应上报设备已配置分区中当前分配的子端点。
+该属性应上报设备已配置分区中当前分配的子端点列表，每个元素为对应子端点的 Aqara Spec Endpoint ID。
 
 <table>
   <thead>
@@ -71814,7 +71858,7 @@ OpenMatterCommissioningWindow Command 的参数结构体。
     <tr>
       <td>0x0001</td>
       <td>Present Value</td>
-      <td>list</td>
+      <td>list[uint16]</td>
       <td></td>
       <td></td>
       <td>RV</td>
@@ -133910,7 +133954,7 @@ RemoveUserDefinedEffects Command 的参数结构体。
     <tr>
       <td>0</td>
       <td>EffectIDs</td>
-      <td>list[Struct]</td>
+      <td>list[uint8]</td>
       <td>M</td>
       <td>待批量删除的效果 ID 列表。每项应为已存在的 UserDefined 效果 ID。</td>
     </tr>
