@@ -41,7 +41,28 @@ function getExplicitTab(item: PropSidebarItem): ProductTabKey | undefined {
 }
 
 export function normalizeDocsPath(pathname: string) {
-  return pathname.replace(/^\/[^/]+(?=\/docs\/)/, '');
+  const withoutHashOrQuery = pathname.split(/[?#]/, 1)[0] ?? pathname;
+  const withoutLocale = withoutHashOrQuery.replace(/^\/[^/]+(?=\/docs\/)/, '');
+
+  if (withoutLocale.length > 1) {
+    return withoutLocale.replace(/\/+$/, '');
+  }
+
+  return withoutLocale;
+}
+
+function isSameDocsPath(left: string, right: string) {
+  return normalizeDocsPath(left) === normalizeDocsPath(right);
+}
+
+function isWithinDocsBasePath(pathname: string, basePath: string) {
+  const normalizedPath = normalizeDocsPath(pathname);
+  const normalizedBasePath = normalizeDocsPath(basePath);
+
+  return (
+    normalizedPath === normalizedBasePath ||
+    normalizedPath.startsWith(`${normalizedBasePath}/`)
+  );
 }
 
 const productSectionTabsConfigs: ProductSectionTabsConfig[] = [
@@ -75,10 +96,8 @@ const productSectionTabsConfigs: ProductSectionTabsConfig[] = [
 ];
 
 export function getProductSectionTabsConfig(pathname: string) {
-  const normalizedPath = normalizeDocsPath(pathname);
-
   return productSectionTabsConfigs.find((config) =>
-    normalizedPath.startsWith(`${config.basePath}/`),
+    isWithinDocsBasePath(pathname, config.basePath),
   );
 }
 
@@ -87,17 +106,15 @@ function findTabForPath(
   pathname: string,
   inheritedTab?: ProductTabKey,
 ): ProductTabKey | undefined {
-  const normalizedPath = normalizeDocsPath(pathname);
-
   for (const item of items) {
     const itemTab = getExplicitTab(item) ?? inheritedTab;
 
-    if (isLink(item) && normalizeDocsPath(item.href) === normalizedPath) {
+    if (isLink(item) && isSameDocsPath(item.href, pathname)) {
       return itemTab;
     }
 
     if (isCategory(item)) {
-      if (item.href && normalizeDocsPath(item.href) === normalizedPath) {
+      if (item.href && isSameDocsPath(item.href, pathname)) {
         return itemTab;
       }
 
