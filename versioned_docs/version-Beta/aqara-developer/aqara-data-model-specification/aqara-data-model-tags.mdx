@@ -10678,7 +10678,7 @@ Specifies the way identification is presented to the user. Values: 0 = None, 1 =
       <td><a href="#ref_IdentifyTypeEnum8">IdentifyTypeEnum8</a></td>
       <td></td>
       <td>0</td>
-      <td>RVW</td>
+      <td>RV</td>
       <td>M</td>
     </tr>
     <tr>
@@ -10696,7 +10696,7 @@ Specifies the way identification is presented to the user. Values: 0 = None, 1 =
       <td><a href="#ref_IdentifyTypeEnum8">IdentifyTypeEnum8</a></td>
       <td></td>
       <td>0</td>
-      <td>RW</td>
+      <td>R</td>
       <td>O</td>
     </tr>
   </tbody>
@@ -24193,7 +24193,7 @@ Parameter structure of the RemoveUserDefinedEffects Command.
     <tr>
       <td>0</td>
       <td>EffectIDs</td>
-      <td>list[Struct]</td>
+      <td>list[uint8]</td>
       <td>M</td>
       <td>List of EffectIDs to be batch deleted. Each item should be an existing UserDefined effect ID; the list length must not exceed the Present Value of MaxUserDefinedEffects.</td>
     </tr>
@@ -45361,6 +45361,41 @@ This structure defines the Present Value field layout of the OTASilentUpgrade Tr
   </tbody>
 </table>
 
+##### UWBApproachDirectionBitmap8 Type {#ref_UWBApproachDirectionBitmap8}
+
+Subtype: bitmap8.
+
+This bitmap defines the approach directions of the UWBApproachDirection Trait. The Present Value indicates the enabled directions, and the Supported Bit Mask indicates the directions supported by the device.
+
+<table>
+  <thead>
+    <tr>
+      <th>Bit</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Left</td>
+      <td>Left zone approach detection</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Middle</td>
+      <td>Middle zone approach detection</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Right</td>
+      <td>Right zone approach detection</td>
+    </tr>
+  </tbody>
+</table>
+
+Bits 3-7 are reserved for future use and must be written as `0`.
+
 ##### VoicePackageInfoTraitPresentValueStructure Type {#ref_VoicePackageInfoTraitPresentValueStructure}
 
 This structure defines the Present Value field layout of the VoicePackageInfo Trait.
@@ -49102,7 +49137,7 @@ Should configure the silent OTA firmware upgrade function.
 
 #### UWBApproachDirection Trait {#ref_UWBApproachDirection}
 
-Should configure the UWB approach direction zones. Each bit enables detection of a specific side zone.
+This configuration specifies the UWB approach detection directions of the door lock. Detection for a direction is enabled when the corresponding bit of the Present Value is 1, and disabled when it is 0. Multiple directions can be enabled at the same time.
 
 <table>
   <thead>
@@ -49137,10 +49172,19 @@ Should configure the UWB approach direction zones. Each bit enables detection of
     <tr>
       <td>0x0001</td>
       <td>Present Value</td>
-      <td>list</td>
+      <td><a href="#ref_UWBApproachDirectionBitmap8">UWBApproachDirectionBitmap8</a></td>
       <td></td>
       <td></td>
       <td>RVW</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x0011</td>
+      <td>Supported Bit Mask</td>
+      <td><a href="#ref_UWBApproachDirectionBitmap8">UWBApproachDirectionBitmap8</a></td>
+      <td></td>
+      <td></td>
+      <td>RV</td>
       <td>O</td>
     </tr>
   </tbody>
@@ -71779,7 +71823,7 @@ This enumeration defines the valid values of the Present Value of the Indication
 
 #### ChildEndpointList Trait {#ref_ChildEndpointList}
 
-This attribute should report the child endpoints currently assigned in the configured partitions of the device.
+This attribute should report the list of child endpoints currently assigned in the configured partitions of the device, where each element is the Aqara Spec Endpoint ID of the corresponding child endpoint.
 
 <table>
   <thead>
@@ -71814,7 +71858,7 @@ This attribute should report the child endpoints currently assigned in the confi
     <tr>
       <td>0x0001</td>
       <td>Present Value</td>
-      <td>list</td>
+      <td>list[uint16]</td>
       <td></td>
       <td></td>
       <td>RV</td>
@@ -133910,7 +133954,7 @@ Parameter structure of the RemoveUserDefinedEffects Command.
     <tr>
       <td>0</td>
       <td>EffectIDs</td>
-      <td>list[Struct]</td>
+      <td>list[uint8]</td>
       <td>M</td>
       <td>List of effect IDs to be removed in batch. Each item should be an existing UserDefined effect ID.</td>
     </tr>
