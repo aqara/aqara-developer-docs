@@ -1,6 +1,6 @@
 ---
 title: "LM-MG24 Module Specification"
-description: "The Aqara MG24 module solution is an ideal mesh IoT wireless connectivity option, built on the EFR32MG24 chip featuring a Cortex®-M33 core with a..."
+description: "The Aqara MG24 module solution is an ideal mesh IoT wireless connectivity option, built on the EFR32MG24 chip featuring a Cortex®-M33 core with a maximum operating frequency of 78.0 MHz, up to 1536 KB of Flash memory, and 256 KB of RAM. It supports development of wireless communication technologies such as Matter, OpenThread, and Zigbee, and includes reserved IPx antenna interface and PCB antenna interface."
 keywords: ["Aqara Docs", "Aqara OpenLink", "Standard Protocol Modules", "Zigbee and Thread", "LM-MG24 Module Specification"]
 ---
 # LM-MG24 Module Specification
@@ -11,12 +11,14 @@ The Aqara MG24 module solution is an ideal mesh IoT wireless connectivity option
 
 ## List of Hardware Resources
 
-**Module size:** 18(±0.35) × 18(±0.35) × 5(±0.35) mm, SMD (36-pin) type  
-**Wide operating voltage range:** 2.0 V to 3.8 VDC  
-**Optional antenna:** IPX antenna or PCB antenna  
+**Module size:** 18(±0.35) × 18(±0.35) × 5(±0.35) mm, SMD (36-pin) type
+
+**Wide operating voltage range:** 2.0 V to 3.8 VDC
+
+**Optional antenna:** IPX antenna or PCB antenna
 
 **System on chip:**
-- High-performance 32-bit 78.0 MHz ARM Cortex®-M33 is adopted, which processes signals using DSP instructions and floating-point operations
+- High-performance 32-bit 78.0 MHz ARM Cortex®-M33 is adopted, which processes signals using DSP instructions and floating-point operations.
 - 1536 kB flash, 256 kB RAM
 
 **Radio-frequency signal**
@@ -32,16 +34,37 @@ The Aqara MG24 module solution is an ideal mesh IoT wireless connectivity option
 - 5 mA TX current @ 0 dBm output power
 - 19.1 mA TX current @ 10 dBm output power
 - 156.8 mA TX current @ 19.5 dBm output power
-- 33.4 μA/MHz in Active Mode (EM0) at 39.0 MHz
-- 1.3 μA EM2 DeepSleep current (16 kB RAM retention and RTC running from LFRCO)
+- 33.4 μA/MHz in Active Mode (EM0) at 39.0 MHz
+- 1.3 μA EM2 DeepSleep current (16 kB RAM retention and RTC running from LFRCO)
+
+## Configuration Options
+
+Recommended models:
+
+| Model | Specification |
+| ----- | ------------- |
+| MG24I1ANDN-S | With antenna connector; 10 dBm transmit power; 105°C crystal; no 32K crystal; with 2.2 µH inductor; without built-in flash memory; small module |
+| MG24I1ANDN | With antenna connector; 10 dBm transmit power; 105°C crystal; no 32K crystal; with 2.2 µH inductor; without built-in flash memory; large module |
+| MG24I1ANDF | With antenna connector; 10 dBm transmit power; 105°C crystal; no 32K crystal; with 2.2 µH inductor; with built-in flash memory; large module |
+
+![Configuration options](https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/en/lm-mg24-en-order.png)
+
+| Configuration Options | Description | Applicable For |
+| -- | -- | -- |
+| Antenna method | <ul><li>PCB Antenna: Built-in printed antenna, no additional assembly required, low cost, suitable for compact overall design of the device.</li><li>IPX Antenna: Connects to an external FPC antenna or rod antenna via an IPX connector. The antenna position can be flexibly arranged, facilitating the optimization of RF performance.</li></ul> | <ul><li>PCB antenna: Suitable for products with limited space, simple antenna environment, and high requirements for production consistency (such as smart sockets, small household appliances).</li><li>IPX antenna: Suitable for scenarios where the outer casing is made of metal or is covered by a large screen, where long-distance transmission is required or where the on-site signal is complex (such as gateways, industrial sensors).</li></ul> |
+| Radio-frequency power | <ul><li>10dBm: Lower power consumption, lower power supply requirements, suitable for short-range communication.</li><li>20dBm: Longer coverage distance, stronger ability to penetrate walls, but with higher transient current (requires DVDD 3.3V power supply).</li></ul> | <ul><li>10dBm: Suitable for devices with short transmission distances, those sensitive to the overall power consumption, or those powered by button batteries.</li><li>20dBm: Suitable for applications requiring long-range coverage or complex indoor environments (such as multi-story buildings, warehouses).</li></ul> |
+| Crystal oscillator configuration 1 | <ul><li>85℃ Crystal</li><li>105℃ Crystal</li></ul> | <ul><li>85°C Crystal Oscillator: Suitable for regular indoor and office environments.</li><li>105°C Crystal Oscillator: Applicable to equipment exposed to direct sunlight, around heating appliances, and inside car cabins, ensuring long-term reliability in high-temperature scenarios.</li></ul> |
+| Crystal oscillator configuration 2 (Configurable only on the large module) | <ul><li>With 32.768k crystal oscillator</li><li>Without 32.768k crystal oscillator</li></ul> | <ul><li>Provide a precise and stable clock source. It is commonly used in scenarios such as precise timing, calendar, and timed wake-up.</li><li>Optimize the BOM.</li></ul> |
+| Power consumption configuration | <ul><li>With low-power inductor</li><li>Without low-power inductor</li></ul> | Low-power inductors are used in DC-DC power circuits, which can effectively reduce the static current of the module during deep sleep and receiving states, significantly enhancing the battery-powered device's endurance. |
+| FLASH (Configurable only on the large module) | <ul><li>With built-in FLASH</li><li>Without built-in FLASH</li></ul> | Built-in FLASH can optimize the BOM, reduce dependency on external components, and reduce the space occupied by the RF system. |
 
 ## Introduction to the Hardware System
 
-![Hardware Schematic Diagram](https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/zh/LMMG24-Hardware.png)
+![Hardware Schematic Diagram](https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/en/lm-mg24-hardware.png)
 
 ## Module Pin Layout and Application
 
-![Module Pin Layout and Application](https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/zh/LMMG24-Module-Pin-Layout-and-Application.png )
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/en/lm-mg24-pin-layout.png" alt="Module Pin Layout and Application" style={{ width: '40%' }} />
 
 ### General-purpose I/O port
 
@@ -116,7 +139,7 @@ The Aqara MG24 module solution is an ideal mesh IoT wireless connectivity option
     <tr>
       <td>PCB_ANT</td>
       <td>2.4 GHz RF input/output</td>
-      <td>A π network needs to be connected between the PCB antenna and the antenna port.(CLC).</td>
+      <td>A π network needs to be connected between the PCB antenna and the antenna port (CLC).</td>
     </tr>
     <tr>
       <td>GND</td>
@@ -129,30 +152,30 @@ The Aqara MG24 module solution is an ideal mesh IoT wireless connectivity option
   </tbody>
 </table>
 
-
 ### Function Debugging of I/O ports
 
 | Order Number | Pin Name | Functional Description |
 | ------------ | -------- | --------------------- |
-| 1            | VCC      | Positive terminal of the power supply |
-| 2            | GND      | Negative terminal of the power supply |
-| 3            | RSTN     | Reset pin, the RESETn pin is internally pulled up to DVDD |
-| 4            | PA09     | GPIO |
-| 5            | PA08     | GPIO |
-| 6            | PA03     | GPIO |
-| 7            | PA02     | GPIO |
-| 8            | PA01     | GPIO |
-| 9            | PD05     | GPIO |
-| 10           | PD04     | GPIO |
+| 1 | VCC | Positive terminal of the power supply |
+| 2 | GND | Negative terminal of the power supply |
+| 3 | RSTN | Reset pin, the RESETn pin is internally pulled up to DVDD |
+| 4 | PA09 | GPIO |
+| 5 | PA08 | GPIO |
+| 6 | PA03 | GPIO |
+| 7 | PA02 | GPIO |
+| 8 | PA01 | GPIO |
+| 9 | PD05 | GPIO |
+| 10 | PD04 | GPIO |
 
 #### Packaging Requirements
 
 Package name: CONNECT - PH - 2X5 - 1.27mm
 
-The numbering of the solder pads is uniformly arranged as follows: 
+The numbering of the solder pads is uniformly arranged as follows:
 
-![Pic 1](https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/zh/LMMG24-Pic1.png)   
-![Pic 2](https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/zh/LMMG24-Pic2.png)
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/en/lm-mg24-debug-pin-1.png" alt="Pic 1" style={{ width: '45%' }} />
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/en/lm-mg24-debug-pin-2.png" alt="Pic 2" style={{ width: '45%' }} />
 
 :::tip
 The RSTN reset is internally pulled up, so an external pull-up resistor is no longer required. Connecting a pull-up resistor externally may create a leakage current path, increasing the module's standby current.
@@ -160,64 +183,62 @@ The RSTN reset is internally pulled up, so an external pull-up resistor is no lo
 
 ### Absolute Maximum Ratings
 
-| Parameter                                   | Symbol      | min   | max     | Unit  |
-| -------------------------------------------- | ----------- | ----- | ------- | ----- |
-| Voltage on any supply pin                    | VDDMAX      | -0.3  | 3.8     | V     |
-| Voltage ramp rate on any supply pin          | VDDRAMPMAX  | -     | 1.0     | V/us  |
-| DC voltage on any GPIO pin                   | VDIGPIN     | -0.3  | VDD+0.3 | V     |
+| Parameter | Symbol | min | max | Unit |
+| --------- | ------ | --- | --- | ---- |
+| Voltage on any supply pin | VDDMAX | -0.3 | 3.8 | V |
+| Voltage ramp rate on any supply pin | VDDRAMPMAX | - | 1.0 | V/us |
+| DC voltage on any GPIO pin | VDIGPIN | -0.3 | VDD+0.3 | V |
 
 ## Reference Design Circuit
 
-![Circuit](https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/en/LMMG24-Circuit.png)
-
+![Circuit](https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/en/lm-mg24-en-circuit.png)
 
 ## Module Size and Recommended Packaging
 
 ### Schematic Diagram Packaging
 
-![Schematic diagram packaging](https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/zh/LMMG24-SchematicDiagramPackaging.png)
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/en/lm-mg24-schematic-package.png" alt="Schematic diagram packaging" style={{ width: '45%' }} />
 
 ### PCB Package
 
-Package name: BLE-MG24MODULE. 
+Package name: BLE-MG24MODULE.
 
-![PCB1](https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/zh/LMMG24-PCB1.png)
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/zh/lm-mg24-debug-pin-1.png" alt="PCB Package 1" style={{ width: '45%' }} />
 
-![PCB2](https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/zh/LMMG24-PCB2.png)
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/en/lm-mg24-debug-pin-2.png" alt="PCB Package 2" style={{ width: '45%' }} />
 
 Single pad size: 1.6mm * 0.8mm, pad spacing 1.3mm
 
 ## Attention
 
 ### Flash Needs to be Reserved for Packaging on the Substrate
-  
+
 Aqara project generally has the requirement for external Flash expansion, and the corresponding required I/O ports are as shown in the table below.
 
-
 | Pin Name | Pin Attribute | Flash Interface Function |
-|---------|--------|------------|
-| PC00    | GPIO   | FLASH_DI   |
-| PC03    | GPIO   | FLASH_WP   |
-| PC01    | GPIO   | FLASH_CLK  |
-| PC02    | GPIO   | FLASH_HOLD |
-| PC04    | GPIO   | FLASH_DO   |
-| PC05    | GPIO   | FLASH_CS   |
+| -------- | ------------- | ------------------------ |
+| PC00 | GPIO | FLASH_DI |
+| PC03 | GPIO | FLASH_WP |
+| PC01 | GPIO | FLASH_CLK |
+| PC02 | GPIO | FLASH_HOLD |
+| PC04 | GPIO | FLASH_DO |
+| PC05 | GPIO | FLASH_CS |
 
 The WP and HOLD signals of Flash can be pulled on the substrate. For the specific packaging and model of Flash that need to be reserved, please confirm with the hardware engineer of the Aqara.
 
 Reference design:
 
-![Flash reference](https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/zh/LMMG24-Flash.png)
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/en/lm-mg24-flash.png" alt="Flash reference" style={{ width: '80%' }} />
 
 The table below lists the recommended flash models.
 
 | Type | Vendor | Memory Capacity | Specification |
-| -- | -- | -- | -- |
-| ZB25VQ32ETJG           | ZbitSemi | 4M byte   | Nor Flash\32M-bit\2.3V-3.6V\SOP8-150mil\         |
-| ZB25VQ32DDJG           | ZbitSemi | 4M byte   | Nor Flash\32M-bit\2.3V~3.6V\DFN8 2*3mm\          |
-| ZB25VQ32DTJGR          | ZbitSemi | 4M byte   | Nor Flash\32M-bit\2.3V-3.6V\SOP8-150mil\         |
-| PY25Q32HB-SSH-KR-SF    | Puya     | 4M byte   | Nor Flash\32M-bit\2.3V~3.6V\-40~105℃\SOP8\       |
-| XT25F32FSOIGT          | XTX      | 4M byte   | Nor Flash\32M-bit\2.7V-3.6V\SOP8-150mil\         |
+| ---- | ------ | --------------- | ------------- |
+| ZB25VQ32ETJG | ZbitSemi | 4M byte | Nor Flash\32M-bit\2.3V-3.6V\SOP8-150mil\ |
+| ZB25VQ32DDJG | ZbitSemi | 4M byte | Nor Flash\32M-bit\2.3V~3.6V\DFN8 2*3mm\ |
+| ZB25VQ32DTJGR | ZbitSemi | 4M byte | Nor Flash\32M-bit\2.3V-3.6V\SOP8-150mil\ |
+| PY25Q32HB-SSH-KR-SF | Puya | 4M byte | Nor Flash\32M-bit\2.3V~3.6V\-40~105℃\SOP8\ |
+| XT25F32FSOIGT | XTX | 4M byte | Nor Flash\32M-bit\2.7V-3.6V\SOP8-150mil\ |
 
 ### Two Antenna Design Methods
 
@@ -227,28 +248,17 @@ The second method involves using the top pins of the module to transmit the ante
 
 By adjusting the welding states of resistors R3 and R4, the antenna connection mode of the MG24 module can be selected: IPX antenna or external PCB antenna.
 
-| Antenna Solution | R3  | R4  |
-|----------|-----|-----|
-| IPX ANT   | ×   | √   |
-| PCB ANT  | √   | ×   |
+| Antenna Solution | R3 | R4 |
+| ---------------- | -- | -- |
+| IPX ANT | × | √ |
+| PCB ANT | √ | × |
 
 :::tip
-×: No wielding.   
-√: Wielding.
+×: No welding.
+
+√: Welding.
 :::
 
 Schematic Diagram:
 
-![Schematic Diagram](https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/zh/LMMG24-Antenna.png)
-
-## Configuration Options
-
-To better meet the requirements of different projects, this module offers the following hardware configurations for selection.
-
-| | Configuration Options | Applicable For |
-| -- | -- | -- |
-| Antenna method | <ul><li>PCB Antenna: Built-in printed antenna, no additional assembly required, low cost, suitable for compact overall design of the device.</li><li>IPX Antenna: Connects to an external FPC antenna or rod antenna via an IPX connector. The antenna position can be flexibly arranged, facilitating the optimization of RF performance.</li></ul> | <ul><li>PCB antenna: Suitable for products with limited space, simple antenna environment, and high requirements for production consistency (such as smart sockets, small household appliances).</li><li>IPX antenna: Suitable for scenarios where the outer casing is made of metal or is covered by a large screen, where long-distance transmission is required or where the on-site signal is complex (such as gateways, industrial sensors).</li></ul> |
-| radio-frequency power | <ul><li>10dBm: Lower power consumption, lower power supply requirements, suitable for short-range communication.</li><li>20dBm: Longer coverage distance, stronger ability to penetrate walls, but with higher transient current (requires DVDD 3.3V power supply).</li></ul> | <ul><li>10dBm: Suitable for devices with short transmission distances, those sensitive to the overall power consumption, or those powered by button batteries.</li><li>20dBm: Suitable for applications requiring long-range coverage or complex indoor environments (such as multi-story buildings, warehouses).</li></ul> |
-| Power consumption configuration | <ul><li>With low-power inductor</li><li>Without low-power inductor</li></ul> | Low-power inductors are used in DC-DC power circuits, which can effectively reduce the static current of the module during deep sleep and receiving states, significantly enhancing the battery-powered device's endurance. |
-| Crystal oscillator configuration1 | <ul><li>85℃ Crystal</li><li>105℃ Crystal</li></ul> | <ul><li>85°C Crystal Oscillator: Suitable for regular indoor and office environments.</li><li>105°C Crystal Oscillator: Applicable to equipment exposed to direct sunlight, around heating appliances, and inside car cabins, ensuring long-term reliability in high-temperature scenarios.</li></ul> |
-| Crystal oscillator configuration2 | <ul><li>With 32.768k crystal oscillator</li><li>Without 32.768k crystal oscillator</li></ul> | <ul><li>Provide a precise and stable clock source. It is commonly used in scenarios such as precise timing, calendar, and timed wake-up.</li><li>Optimize the BOM.</li></ul> |
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/mcu-standard-protocol/en/lm-mg24-antenna.png" alt="Schematic Diagram" style={{ width: '80%' }} />
