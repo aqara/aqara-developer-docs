@@ -1,11 +1,11 @@
 ---
 title: "Screens"
-description: "This document explains how to configure Aqara screens in Aqara Studio."
-keywords: ["Aqara Docs", "Aqara Studio", "Device Management", "Screens"]
+description: "This document explains how to configure and publish panels and standby for Aqara screen devices, and how to use themes to change the display."
+keywords: ["Aqara Docs", "Aqara Studio", "Device Management", "Screens", "panels", "standby", "themes"]
 ---
 # Screens
 
-This document explains in detail how to configure and publish Aqara screen device [panels](#configure-and-publish-a-panel) and [standby](#configure-and-publish-standby), helping you flexibly customize display effects and operating modes.
+This document explains how to configure and publish Aqara screen device [panels](#configure-and-publish-a-panel) and [standby](#configure-and-publish-standby), and how to quickly change the display with [themes](#use-themes).
 
 ## Configure and Publish A Panel
 
@@ -27,26 +27,31 @@ You can use any of the following options to configure the panel as needed:
 | Option B | Template or blank canvas + [cards](#add-cards) | More flexible while maintaining a certain degree of visual quality. |
 | Option C | Template or blank canvas + [cards](#add-cards) + [components](#add-components) | An advanced function with high flexibility, suitable for users with unique layout aesthetics. |
 
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Screens-SelectATemplateAndNameThePanel.png" alt="Select a template and name the panel" />
+
 ### 3. Edit the Panel
 
 You will now enter the panel editing page, where you can configure the panel's components, templates, layers, styles, and properties.
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Screens-ConfigureThePanel.png" alt="Configure the panel" />
 
 #### Link Automation or Device Data
 
 If you need to link components to automation or device data, make sure all related data sources have been configured. Otherwise, publishing may fail.  
 You only need to click the corresponding component or card, switch to the **Properties** tab in the right sidebar, and configure the linked automation or device data as needed.
 
-#### Add Cards
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Screens-CardRelatedToDevice.png" alt="Link a component to automation or device data" />
 
-If you need to add more Aqara-designed cards to the canvas, go to **Component Library** in the left sidebar, switch to the **Cards** tab, and click or drag any card to add it to the canvas.
 
 #### Add Components
 
-If you need to freely add and combine various components on the canvas, go to **Component Library** in the left sidebar, switch to the **Components** tab, and click or drag any component to add it to the canvas.
+If you need to freely add and combine various components on the canvas, go to **Component** in the left sidebar, and click or drag any component to add it to the canvas.
 
 :::tip
-Currently, **Components** is a Beta feature.
+Currently, **Component** is a Beta feature.
 :::
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Screens-AddAComponent.png" alt="Add a component" />
 
 ### 4. Save the Panel
 
@@ -107,3 +112,45 @@ In the **Publish** pop-up window, select a standby and click the **Confirm publi
 <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Screens-SelectAStandbyAndConfirmPublish.png" alt="Select Standby and Confirm Publish" style={{width: '70%'}}  />
 
 After successful publication, you can view the standby effect on the screen device.
+
+## Use Themes
+
+Aqara provides multiple themes for screen devices. Download and apply a theme to quickly change the display.
+
+### Prerequisites
+
+Before you start, make sure Aqara Studio is connected to the internet.
+
+### Open Theme Gallery
+
+1. Open **Devices**.
+2. In the **Protocols and Devices** tree on the left, find **Aqara Hub** and select the target screen device.
+3. Switch to the **Theme Gallery** tab.
+
+This page lists all themes Aqara provides for the device.
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Screens-ThemeGalleryEntry.png" alt="Open Theme Gallery" />
+
+### Preview a Theme
+
+To check a theme before downloading it, click the theme thumbnail, or click **... > View Preview**.
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Screens-PreviewTheme.png" alt="Preview a theme" />
+
+### Download a Theme
+
+After you confirm the style, click **Download and Apply**.
+
+When the download finishes, the device switches to the new theme and the previous theme is uninstalled. To use the previous theme again, click **Download and Apply** again.
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Screens-DownloadThemeAndApply.png" alt="Download and apply a theme" />
+
+### Update a Theme
+
+After Aqara updates a theme you have downloaded, click **Update** so the device applies the latest content.
+
+### Apply a Theme to Other Devices
+
+To use a theme on other screen devices of the same model, click **... > Apply to Other Devices**.
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Screens-ApplyToOtherDevices.png" alt="Apply a theme to other devices of the same model.png" />

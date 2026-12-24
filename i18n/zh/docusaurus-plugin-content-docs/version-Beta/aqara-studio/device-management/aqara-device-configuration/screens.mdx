@@ -1,11 +1,11 @@
 ---
 title: "屏"
-description: "本文说明如何配置 Aqara 的屏设备。"
-keywords: ["Aqara 文档", "Aqara Studio", "设备管理", "屏", "screens"]
+description: "本文说明如何配置和发布 Aqara 屏设备的面板与待机，以及如何使用主题更换显示效果。"
+keywords: ["Aqara 文档", "Aqara Studio", "设备管理", "屏", "screens", "面板", "待机", "主题"]
 ---
 # 屏
 
-本文将为您详细说明如何配置和发布 Aqara 屏设备的 [面板](#配置与发布面板)及[待机](#配置与发布待机)，帮助您灵活定制显示效果与工作模式。
+本文将说明如何配置和发布 Aqara 屏设备的 [面板](#配置与发布面板) 与 [待机](#配置与发布待机)，以及如何通过 [主题](#使用主题) 快速更换显示效果。
 
 ## 配置与发布面板
 
@@ -42,15 +42,9 @@ keywords: ["Aqara 文档", "Aqara Studio", "设备管理", "屏", "screens"]
 
 <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/Screens-CardRelatedToDevice.png" alt="组件关联自动化或设备数据" />
 
-#### 添加卡片
-
-如果您需要在画布上添加更多的由 Aqara 设计好的卡片，请在左侧侧边栏进入 **组件库**，切换至 **卡片** 标签页，单击选择或拖拽任意卡片，即可添加至画布上。
-
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/Screens-AddACard.png" alt="添加一个卡片" />
-
 #### 添加组件
 
-如果您需要在画布上自由地添加并组合各式组件，请在左侧侧边栏进入 **组件库**，切换至 **组件** 标签页，单击选择或拖拽任意组件，即可添加至画布上。
+如果您需要在画布上自由地添加并组合各式组件，请在左侧侧边栏进入 **组件**，单击选择或拖拽任意组件，即可添加至画布上。
 
 :::tip
 目前，**组件** 为 Beta 功能。
@@ -117,3 +111,45 @@ keywords: ["Aqara 文档", "Aqara Studio", "设备管理", "屏", "screens"]
 <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/Screens-SelectAStandbyAndConfirmPublish.png" alt="选择待机并确认发布" style={{width: '70%'}}  />
 
 发布成功后，即可在屏设备上查看待机效果。
+
+## 使用主题
+
+Aqara 为屏类设备提供了多款主题。下载并应用到设备后，即可快速更换显示效果。
+
+### 前提条件
+
+开始前，请确认 Aqara Studio 已连接互联网。
+
+### 前往主题广场
+
+1. 打开 **设备管理**。
+2. 在左侧 **协议和设备** 树中找到 **Aqara Hub**，选择目标屏设备。
+3. 切换到 **主题广场** 标签页。
+
+这里会列出 Aqara 为该设备提供的全部主题。
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/Screens-ThemeGalleryEntry.png" alt="前往主题广场" />
+
+### 预览主题
+
+下载前如需查看主题样式，单击该主题的缩略图，或点击 **... > 查看预览图**。
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/Screens-PreviewTheme.png" alt="预览主题" />
+
+### 下载主题
+
+确认样式后，单击 **下载应用**。
+
+下载完成后，设备会改用新主题，原先使用的主题会被卸载。如需再次使用原主题，需要重新单击 **下载应用**。
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/Screens-DownloadThemeAndApply.png" alt="下载主题并应用" />
+
+### 更新主题
+
+Aqara 更新已下载的主题后，需要单击 **更新**，设备才会应用最新内容。
+
+### 应用主题到其他设备
+
+如需把某个主题用到同一型号的其他屏类设备，点击 **... > 应用到其他设备**。
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/Screens-ApplyToOtherDevices.png" alt="应用主题到其他同型号设备" />
