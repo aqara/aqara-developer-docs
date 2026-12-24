@@ -1,8 +1,13 @@
 .search {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
   padding: 0.5rem 0.5rem 0.35rem;
 }
 
 .input {
+  flex: 1;
+  min-width: 0;
   width: 100%;
   box-sizing: border-box;
   -webkit-appearance: none;
@@ -25,6 +30,32 @@
 
 .input::placeholder {
   color: var(--ifm-color-emphasis-600);
+}
+
+.toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--ifm-toc-border-color);
+  border-radius: 0.5rem;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-color-emphasis-700);
+  cursor: pointer;
+}
+
+.toggle:hover,
+.toggle:focus-visible {
+  color: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid rgba(46, 133, 85, 0.35);
+  outline-offset: 1px;
 }
 
 .empty {
