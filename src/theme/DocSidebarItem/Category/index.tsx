@@ -22,9 +22,13 @@ import {
 import Link from '@docusaurus/Link';
 import {translate} from '@docusaurus/Translate';
 import useIsBrowser from '@docusaurus/useIsBrowser';
+import {useLocation} from '@docusaurus/router';
 import DocSidebarItems from '@theme/DocSidebarItems';
 import DocSidebarItemLink from '@theme/DocSidebarItem/Link';
 import type {Props} from '@theme/DocSidebarItem/Category';
+import {useDocSidebarSearch} from '@site/src/components/DocSidebarSearch/context';
+import {useDocSidebarExpansion} from '@site/src/components/DocSidebarSearch/expansion';
+import {normalizeSidebarSearchQuery} from '@site/src/components/DocSidebarSearch/filter';
 
 import type {
   PropSidebarItemCategory,
@@ -178,13 +182,29 @@ function DocSidebarItemCategoryCollapsible({
 
   const isActive = isActiveSidebarItem(item, activePath);
   const isCurrentPage = isSamePath(href, activePath);
+  const {pathname} = useLocation();
+  const {query} = useDocSidebarSearch();
+  const {mode, revision} = useDocSidebarExpansion();
+  const isSearching = Boolean(normalizeSidebarSearchQuery(query));
 
   const {collapsed, setCollapsed} = useCollapsible({
     initialState: () => {
       if (!collapsible) {
         return false;
       }
-      return isActive ? false : item.collapsed;
+      if (isSearching) {
+        return isActive ? false : item.collapsed;
+      }
+      if (isActive) {
+        return false;
+      }
+      if (mode === 'expanded') {
+        return false;
+      }
+      if (mode === 'collapsed') {
+        return true;
+      }
+      return item.collapsed;
     },
   });
 
@@ -199,6 +219,24 @@ function DocSidebarItemCategoryCollapsible({
     updateCollapsed,
     activePath,
   });
+  useEffect(() => {
+    if (!collapsible || isSearching || mode === 'default') {
+      return;
+    }
+    if (mode === 'expanded') {
+      setCollapsed(false);
+      return;
+    }
+    setCollapsed(!isActive);
+  }, [
+    collapsible,
+    isSearching,
+    mode,
+    revision,
+    isActive,
+    pathname,
+    setCollapsed,
+  ]);
   useEffect(() => {
     if (
       collapsible &&
