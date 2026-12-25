@@ -37536,7 +37536,7 @@ FanMode 定义了风扇的模式.
 
 #### FanSpeedSetting Trait（风扇档位设置） {#ref_FanSpeedSetting}
 
-定义风扇数值型速度设定，取值范围为 1-100。Matter Fan Control Cluster 的 `SpeedMax` 映射到最大值，`SpeedSetting` 映射到可写设定值；`IsNull` 上报为 true 时表示设备处于自动档位模式。
+定义风扇数值型速度设定，取值范围为 0-100，其中 0 表示关闭。Matter Fan Control Cluster 的 `SpeedMax` 映射到最大值，`SpeedSetting` 映射到可写设定值；`IsNull` 上报为 true 时表示设备处于自动档位模式。`Minimum Value` 默认值为 0；设备不单独上报该参数，由网关代报。
 
 <table>
   <thead>
@@ -37572,7 +37572,7 @@ FanMode 定义了风扇的模式.
       <td>0x0001</td>
       <td>Present Value</td>
       <td>uint8</td>
-      <td>1-100；对应 Matter <code>SpeedSetting</code> 数值</td>
+      <td>0-100；0 表示关闭，对应 Matter <code>SpeedSetting</code> 数值</td>
       <td></td>
       <td>RVW</td>
       <td>O</td>
@@ -37590,7 +37590,7 @@ FanMode 定义了风扇的模式.
       <td>0x0003</td>
       <td>Minimum Value</td>
       <td>uint8</td>
-      <td>0-100</td>
+      <td>0-100；设备不单独上报，由网关代报</td>
       <td>0</td>
       <td>R</td>
       <td>O</td>
@@ -43705,6 +43705,12 @@ Supported Value 参数提供设备支持的电池描述字符串列表；实现�
       <td>O</td>
     </tr>
     <tr>
+      <td>0x529B</td>
+      <td><a href="#ref_AutoMotorStrengthEnabled">AutoMotorStrengthEnabled</a></td>
+      <td>自动扭力强度使能</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x5092</td>
       <td><a href="#ref_PullSpring">PullSpring</a></td>
       <td>PullSpring弹舌配置</td>
@@ -45514,14 +45520,14 @@ Bit 3-7 保留供未来使用，写入时必须为 `0`。
       <td>2</td>
       <td>ValidStartUtc</td>
       <td>uint32</td>
-      <td>M</td>
+      <td>O</td>
       <td>静音模式生效 UTC 起始时间；与 ValidEndUtc 均为 0 表示计划未激活。</td>
     </tr>
     <tr>
       <td>3</td>
       <td>ValidEndUtc</td>
       <td>uint32</td>
-      <td>M</td>
+      <td>O</td>
       <td>静音模式生效 UTC 结束时间。</td>
     </tr>
   </tbody>
@@ -48144,6 +48150,11 @@ SetTravelCalibration Command 的参数结构体。
     <tr>
       <td>0x5047</td>
       <td><a href="#ref_MotorStrength">MotorStrength</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x529B</td>
+      <td><a href="#ref_AutoMotorStrengthEnabled">AutoMotorStrengthEnabled</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -51045,6 +51056,52 @@ InstallationOrientation 使用 InstallationOrientationEnum Type 指定锁体安�
       <td></td>
       <td>0</td>
       <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### AutoMotorStrengthEnabled Trait（自动扭力强度使能） {#ref_AutoMotorStrengthEnabled}
+
+该 Trait 用于启用或禁用门锁自动扭力强度功能。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x529B</td>
+      <td>AutoMotorStrengthEnabled</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>boolean</td>
+      <td></td>
+      <td>0</td>
+      <td>RVW</td>
       <td>O</td>
     </tr>
   </tbody>
@@ -62971,6 +63028,18 @@ height（uint32）：指定单位下的区域总高度。
       <td>M</td>
     </tr>
     <tr>
+      <td>0x80ED</td>
+      <td><a href="#ref_RotationEvent">RotationEvent</a></td>
+      <td>旋转事件</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x80EB</td>
+      <td><a href="#ref_RotationAngle">RotationAngle</a></td>
+      <td>旋转角度</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4F0D</td>
       <td><a href="#ref_CubeWorkModeSetting">CubeWorkModeSetting</a></td>
       <td>魔方工作模式设置</td>
@@ -63203,6 +63272,16 @@ height（uint32）：指定单位下的区域总高度。
       <td>0x80EE</td>
       <td><a href="#ref_CubeEvent">CubeEvent</a></td>
       <td>M</td>
+    </tr>
+    <tr>
+      <td>0x80ED</td>
+      <td><a href="#ref_RotationEvent">RotationEvent</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x80EB</td>
+      <td><a href="#ref_RotationAngle">RotationAngle</a></td>
+      <td>O</td>
     </tr>
     <tr>
       <td>0x4F0D</td>
