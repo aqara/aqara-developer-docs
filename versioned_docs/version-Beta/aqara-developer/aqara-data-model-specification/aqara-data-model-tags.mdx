@@ -37536,7 +37536,7 @@ Defines the swing/rocking mode.
 
 #### FanSpeedSetting Trait {#ref_FanSpeedSetting}
 
-Defines the numeric fan speed setting, ranging from 1 to 100. The `SpeedMax` attribute of the Matter Fan Control Cluster maps to the maximum value, and `SpeedSetting` maps to the writable setting value; when `IsNull` reports true, the device is in automatic level mode.
+Defines the numeric fan speed setting, ranging from 0 to 100, where 0 indicates off. The `SpeedMax` attribute of the Matter Fan Control Cluster maps to the maximum value, and `SpeedSetting` maps to the writable setting value; when `IsNull` reports true, the device is in automatic level mode. The default value of `Minimum Value` is 0; the device does not report this parameter separately, and the gateway reports it on its behalf.
 
 <table>
   <thead>
@@ -37572,7 +37572,7 @@ Defines the numeric fan speed setting, ranging from 1 to 100. The `SpeedMax` att
       <td>0x0001</td>
       <td>Present Value</td>
       <td>uint8</td>
-      <td>1-100; corresponds to Matter <code>SpeedSetting</code> value</td>
+      <td>0-100; 0 indicates off, corresponds to Matter <code>SpeedSetting</code> value</td>
       <td></td>
       <td>RVW</td>
       <td>O</td>
@@ -37590,7 +37590,7 @@ Defines the numeric fan speed setting, ranging from 1 to 100. The `SpeedMax` att
       <td>0x0003</td>
       <td>Minimum Value</td>
       <td>uint8</td>
-      <td>0-100</td>
+      <td>0-100; not reported separately by the device, reported by the gateway on its behalf</td>
       <td>0</td>
       <td>R</td>
       <td>O</td>
@@ -43705,6 +43705,12 @@ Provides core smart door lock capabilities, including lock state, user/credentia
       <td>O</td>
     </tr>
     <tr>
+      <td>0x529B</td>
+      <td><a href="#ref_AutoMotorStrengthEnabled">AutoMotorStrengthEnabled</a></td>
+      <td>Auto motor strength enabled</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x5092</td>
       <td><a href="#ref_PullSpring">PullSpring</a></td>
       <td>PullSpring configuration</td>
@@ -45514,14 +45520,14 @@ This structure defines the Present Value field layout of the LockQuietMode Trait
       <td>2</td>
       <td>ValidStartUtc</td>
       <td>uint32</td>
-      <td>M</td>
+      <td>O</td>
       <td>UTC start time when quiet mode takes effect; both 0 with ValidEndUtc means the schedule is not active.</td>
     </tr>
     <tr>
       <td>3</td>
       <td>ValidEndUtc</td>
       <td>uint32</td>
-      <td>M</td>
+      <td>O</td>
       <td>UTC end time of quiet mode.</td>
     </tr>
   </tbody>
@@ -48144,6 +48150,11 @@ Parameter structure of the SetTravelCalibration Command.
     <tr>
       <td>0x5047</td>
       <td><a href="#ref_MotorStrength">MotorStrength</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x529B</td>
+      <td><a href="#ref_AutoMotorStrengthEnabled">AutoMotorStrengthEnabled</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -51045,6 +51056,52 @@ This Trait indicates the motor strength of the door lock.
       <td></td>
       <td>0</td>
       <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### AutoMotorStrengthEnabled Trait {#ref_AutoMotorStrengthEnabled}
+
+This Trait is used to enable or disable the auto motor strength feature of the door lock.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x529B</td>
+      <td>AutoMotorStrengthEnabled</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>boolean</td>
+      <td></td>
+      <td>0</td>
+      <td>RVW</td>
       <td>O</td>
     </tr>
   </tbody>
@@ -62971,6 +63028,18 @@ Describes gesture recognition of the cube controller, including actions such as 
       <td>M</td>
     </tr>
     <tr>
+      <td>0x80ED</td>
+      <td><a href="#ref_RotationEvent">RotationEvent</a></td>
+      <td>Rotation event</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x80EB</td>
+      <td><a href="#ref_RotationAngle">RotationAngle</a></td>
+      <td>Rotation angle</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x4F0D</td>
       <td><a href="#ref_CubeWorkModeSetting">CubeWorkModeSetting</a></td>
       <td>Cube work mode setting</td>
@@ -63203,6 +63272,16 @@ This enumeration defines the valid values of the Present Value of the TopFaceCha
       <td>0x80EE</td>
       <td><a href="#ref_CubeEvent">CubeEvent</a></td>
       <td>M</td>
+    </tr>
+    <tr>
+      <td>0x80ED</td>
+      <td><a href="#ref_RotationEvent">RotationEvent</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x80EB</td>
+      <td><a href="#ref_RotationAngle">RotationAngle</a></td>
+      <td>O</td>
     </tr>
     <tr>
       <td>0x4F0D</td>
