@@ -13,6 +13,7 @@
 - Core Concepts: https://docs.aqara.com/docs/aqara-studio/overview/core-concepts
 - Compatible Aqara Devices: https://docs.aqara.com/docs/aqara-studio/overview/compatible-aqara-devices
 - M300 Features: https://docs.aqara.com/docs/aqara-studio/overview/features
+- Board Management: https://docs.aqara.com/docs/aqara-studio/board-management
 - Hub-integrated Model: https://docs.aqara.com/docs/aqara-studio/deployment/hub-integrated-model
 - Space Management: https://docs.aqara.com/docs/aqara-studio/space
 - Aqara Hub: https://docs.aqara.com/docs/aqara-studio/device-integration/aqara
