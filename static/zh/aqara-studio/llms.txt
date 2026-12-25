@@ -13,6 +13,7 @@
 - 核心概念: https://docs.aqara.com/zh/docs/aqara-studio/overview/core-concepts
 - 可接入 Aqara 设备清单: https://docs.aqara.com/zh/docs/aqara-studio/overview/compatible-aqara-devices
 - M300 功能一览: https://docs.aqara.com/zh/docs/aqara-studio/overview/features
+- 看板管理: https://docs.aqara.com/zh/docs/aqara-studio/board-management
 - 网关融合形态: https://docs.aqara.com/zh/docs/aqara-studio/deployment/hub-integrated-model
 - 空间管理: https://docs.aqara.com/zh/docs/aqara-studio/space
 - Aqara Hub 接入: https://docs.aqara.com/zh/docs/aqara-studio/device-integration/aqara

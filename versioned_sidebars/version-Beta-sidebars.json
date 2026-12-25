@@ -11,6 +11,7 @@
         "aqara-studio/overview/features"
       ]
     },
+    "aqara-studio/board-management",
     {
       "type": "category",
       "label": "Deployment",
