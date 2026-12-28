@@ -145826,6 +145826,11 @@ Manages the device's voice interaction capabilities, including wake words, voice
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5102</td>
+      <td><a href="#ref_SmartWakeEnabled">SmartWakeEnabled</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x5103</td>
       <td><a href="#ref_WakeSensitivity">WakeSensitivity</a></td>
       <td>O</td>
@@ -146083,6 +146088,11 @@ Parameter structure of the TriggerVoiceAssistantWake Command.
     <tr>
       <td>0x5101</td>
       <td><a href="#ref_ControlScopeSetting">ControlScopeSetting</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5102</td>
+      <td><a href="#ref_SmartWakeEnabled">SmartWakeEnabled</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -146512,6 +146522,25 @@ Sets the scope of voice control.
       <td>1</td>
       <td>RW</td>
       <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### SmartWakeEnabled Trait {#ref_VoiceAssistantSmartWakeEnabled}
+
+Proximity-based smart wake enable. This Trait is reused in this Function; for the full definition, see [SmartWakeEnabled](#ref_SmartWakeEnabled) under the [ScreenDisplay](#ref_Aqara_Spec_ScreenDisplay) Function.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5102</td>
+      <td>SmartWakeEnabled</td>
     </tr>
   </tbody>
 </table>
