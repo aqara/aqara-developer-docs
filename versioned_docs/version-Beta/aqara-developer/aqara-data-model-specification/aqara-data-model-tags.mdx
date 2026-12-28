@@ -72771,13 +72771,6 @@ This structure defines the field layout of the associated target device, used by
       <td>M</td>
       <td>The data subscription record ID associated with the target device.</td>
     </tr>
-    <tr>
-      <td>3</td>
-      <td>GroupId</td>
-      <td>uint16</td>
-      <td>M</td>
-      <td>Group ID used for group control; when non-zero, switch commands can be sent to this group.</td>
-    </tr>
   </tbody>
 </table>
 
@@ -124688,6 +124681,31 @@ This Command must carry the SceneId parameter to specify the local scene to be e
       <td></td>
       <td></td>
       <td>M</td>
+    </tr>
+  </tbody>
+</table>
+
+##### APIRunLocalSceneResponse Command Structure Type {#ref_APIRunLocalSceneResponseCommandStructure}
+
+Response structure of the APIRunLocalScene Command.
+
+<table>
+  <thead>
+    <tr>
+      <th>Struct Member No.</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Mandatory</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Status</td>
+      <td><a href="#ref_SubscribeStatusCodeEnum">SubscribeStatusCodeEnum</a></td>
+      <td>M</td>
+      <td>Scene execution status.</td>
     </tr>
   </tbody>
 </table>
