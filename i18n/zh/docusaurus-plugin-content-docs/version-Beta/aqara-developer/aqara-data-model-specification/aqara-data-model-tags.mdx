@@ -72755,7 +72755,7 @@ OpenMatterCommissioningWindow Command 的参数结构体。
       <td>DeviceId</td>
       <td>characterString</td>
       <td>M</td>
-      <td>目标设备 DID。</td>
+      <td>目标设备 DID，UTF-8 字符串。</td>
     </tr>
     <tr>
       <td>1</td>
@@ -72769,14 +72769,7 @@ OpenMatterCommissioningWindow Command 的参数结构体。
       <td>SubscribeRecordId</td>
       <td>uint32</td>
       <td>M</td>
-      <td>目标设备关联的数据订阅记录 ID。</td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td>GroupId</td>
-      <td>uint16</td>
-      <td>M</td>
-      <td>用于群组控制的群组 ID；非零时可向该群组发送开关命令。</td>
+      <td>与目标设备关联的数据订阅记录 ID。</td>
     </tr>
   </tbody>
 </table>
@@ -87359,9 +87352,9 @@ TriggerWeatherUpdate Command 的参数结构体。
     </tr>
     <tr>
       <td>1</td>
-      <td>ResourceID</td>
+      <td>PointPath</td>
       <td>string</td>
-      <td>BACnet 格式的目标资源标识符</td>
+      <td>目标设备的数据点访问路径，包含 Endpoint ID、Function ID、Trait ID、Parameter ID，用 <code>.</code> 分隔。</td>
     </tr>
     <tr>
       <td>2</td>
@@ -124688,6 +124681,31 @@ WiFi 子设备绑定成功上报。设备向云端上报 WiFi 子设备（如 Wi
       <td></td>
       <td></td>
       <td>M</td>
+    </tr>
+  </tbody>
+</table>
+
+##### APIRunLocalSceneResponse Command Structure Type {#ref_APIRunLocalSceneResponseCommandStructure}
+
+APIRunLocalScene Command 的响应参数结构体。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Status</td>
+      <td><a href="#ref_SubscribeStatusCodeEnum">SubscribeStatusCodeEnum</a></td>
+      <td>M</td>
+      <td>场景执行状态。</td>
     </tr>
   </tbody>
 </table>
