@@ -1212,7 +1212,7 @@ This section summarizes all Function definitions in Aqara Spec. See the correspo
     <tr>
       <td><a href="#ref_Aqara_Spec_ImageMediaManagement">0x0104</a></td>
       <td>ImageMediaManagement</td>
-      <td>Manages canvas layout and image resources, supporting image download, storage, deletion, status reporting and ID list maintenance.</td>
+      <td>Manages canvas layout and image resources, supporting image download, storage, deletion, status reporting and ID list maintenance, as well as pausing and resuming video playback, playback speed setting, and setting of global brightness when executing scenes.</td>
     </tr>
     <tr>
       <td><a href="#ref_Aqara_Spec_VoiceAssistant">0x0105</a></td>
@@ -72755,7 +72755,7 @@ This structure defines the field layout of the associated target device, used by
       <td>DeviceId</td>
       <td>characterString</td>
       <td>M</td>
-      <td>Target device DID.</td>
+      <td>Target device DID, a UTF-8 string.</td>
     </tr>
     <tr>
       <td>1</td>
@@ -85965,7 +85965,7 @@ This Trait is used for access to and reporting of "indicator light enable" data.
     <tr>
       <td>0x0001</td>
       <td>Present Value</td>
-      <td>tlv</td>
+      <td>boolean</td>
       <td></td>
       <td></td>
       <td>RVW</td>
@@ -86688,7 +86688,7 @@ This Function also carries the standby, screensaver and dark screen configuratio
     <tr>
       <td>0x5102</td>
       <td><a href="#ref_SmartWakeEnabled">SmartWakeEnabled</a></td>
-      <td>Smart wake enable</td>
+      <td>Proximity smart wake enable</td>
       <td>O</td>
     </tr>
     <tr>
@@ -87352,9 +87352,9 @@ This Zigbee structure is used to identify the target device associated with the 
     </tr>
     <tr>
       <td>1</td>
-      <td>ResourceID</td>
+      <td>PointPath</td>
       <td>string</td>
-      <td>Target resource identifier in BACnet format</td>
+      <td>The data point access path of the target device, including Endpoint ID, Function ID, Trait ID and Parameter ID, separated by <code>.</code>.</td>
     </tr>
     <tr>
       <td>2</td>
@@ -89565,7 +89565,7 @@ Controls whether wake distance auto adjustment is enabled. `0` (false) means dis
 
 #### SmartWakeEnabled Trait {#ref_SmartWakeEnabled}
 
-Enables or disables the smart wake function.
+Enables or disables the proximity smart wake function.
 
 <table>
   <thead>
