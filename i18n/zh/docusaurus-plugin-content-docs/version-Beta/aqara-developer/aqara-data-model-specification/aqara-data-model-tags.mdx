@@ -86687,6 +86687,12 @@ Zoom：目标光学变焦倍率。1.0 为最宽视野。
       <td>O</td>
     </tr>
     <tr>
+      <td>0x529C</td>
+      <td><a href="#ref_WakeDistanceAutoAdjust">WakeDistanceAutoAdjust</a></td>
+      <td>唤醒距离自动调节</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x5102</td>
       <td><a href="#ref_SmartWakeEnabled">SmartWakeEnabled</a></td>
       <td>智能唤醒使能</td>
@@ -87460,6 +87466,11 @@ TriggerWeatherUpdate Command 的参数结构体。
     <tr>
       <td>0x5100</td>
       <td><a href="#ref_WakeDistanceSetting">WakeDistanceSetting</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x529C</td>
+      <td><a href="#ref_WakeDistanceAutoAdjust">WakeDistanceAutoAdjust</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -89509,6 +89520,52 @@ TriggerWeatherUpdate Command 的参数结构体。
       <td>8</td>
       <td>RW</td>
       <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### WakeDistanceAutoAdjust Trait（唤醒距离自动调节） {#ref_WakeDistanceAutoAdjust}
+
+控制是否开启唤醒距离自动调节。`0`（false）表示关闭，`1`（true）表示开启，默认为 `0`。开启时，设备根据环境、用户状态或干扰情况等，通过算法选择合适的唤醒距离档位，并自动调整 [WakeDistanceSetting](#ref_WakeDistanceSetting) 的值。例如，用户设置为 5 档后，设备判断 4 档更合适时，可将其调整为 4 档。关闭时，设备使用用户设定的固定唤醒距离档位。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x529C</td>
+      <td>WakeDistanceAutoAdjust</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>boolean</td>
+      <td>0：关闭；1：开启</td>
+      <td>0</td>
+      <td>RVW</td>
+      <td>M</td>
     </tr>
   </tbody>
 </table>
