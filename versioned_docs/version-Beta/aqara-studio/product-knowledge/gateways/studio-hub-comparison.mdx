@@ -177,6 +177,7 @@ export const DocIconAuto = ({ title }) => {
       <th><a href="./din-rail-hub-ax100m">AX100M</a></th>
       <th><a href="./hub-ax200m">M200 Pro</a></th>
       <th><a href="./hub-m100-pro">M100 Pro</a></th>
+      <th><a href="./hub-m200-pro">M200 Pro</a></th>
       <th><a href="./hub-m3-pro">M3 Pro</a></th>
       <th><a href="./edge-hub-m300">M300</a></th>
       <th>GX300M</th>
@@ -186,6 +187,7 @@ export const DocIconAuto = ({ title }) => {
   <tbody>
     <tr>
       <td colspan="2">Product Type</td>
+      <td>Aqara Studio<br />Sub-hub</td>
       <td>Aqara Studio<br />Sub-hub</td>
       <td>Aqara Studio<br />Sub-hub</td>
       <td>Aqara Studio<br />Sub-hub</td>
@@ -204,9 +206,11 @@ export const DocIconAuto = ({ title }) => {
       <td>✓</td>
       <td>✓</td>
       <td>✓</td>
+      <td>✓</td>
     </tr>
     <tr>
       <td>DDR</td>
+      <td>128MB</td>
       <td>128MB</td>
       <td>128MB</td>
       <td>128MB</td>
@@ -220,6 +224,7 @@ export const DocIconAuto = ({ title }) => {
       <td>256MB Nand Flash</td>
       <td>256MB Nand Flash</td>
       <td>256MB Nand Flash</td>
+      <td>256MB Nand Flash</td>
       <td>8GB EMMC</td>
       <td>64GB EMMC</td>
       <td>64GB EMMC</td>
@@ -227,6 +232,7 @@ export const DocIconAuto = ({ title }) => {
     </tr>
     <tr>
       <td>Expansion Storage</td>
+      <td>×</td>
       <td>×</td>
       <td>×</td>
       <td>×</td>
@@ -243,13 +249,15 @@ export const DocIconAuto = ({ title }) => {
       <td>1 (PoE support)</td>
       <td>1 (PoE support)</td>
       <td>1 (PoE support)</td>
+      <td>1 (PoE support)</td>
       <td>2 (Gigabit)</td>
     </tr>
     <tr>
       <td>USB</td>
-      <td>USB-A</td>
+      <td>USB-C</td>
       <td>1×USB-A<br />1×USB-C</td>
       <td>USB-A (power)</td>
+      <td>1×USB-A<br />1×USB-C</td>
       <td>1×USB-C</td>
       <td>1×USB-C</td>
       <td>1×USB-C</td>
@@ -258,6 +266,7 @@ export const DocIconAuto = ({ title }) => {
     <tr>
       <td>RS485</td>
       <td>1</td>
+      <td>×</td>
       <td>×</td>
       <td>×</td>
       <td>×</td>
@@ -273,11 +282,13 @@ export const DocIconAuto = ({ title }) => {
       <td>Flat/Wall/Ceiling</td>
       <td>Flat/Wall/Ceiling</td>
       <td>Flat/Wall/Ceiling</td>
+      <td>Flat/Wall/Ceiling</td>
       <td>Desktop/Wall/DIN Rail/VESA</td>
     </tr>
     <tr>
       <td rowspan="10">Software Features</td>
       <td><a href="/docs/aqara-studio/device-integration/matter">Matter Controller,<br />Thread Border Router</a></td>
+      <td>✓</td>
       <td>✓</td>
       <td>✓</td>
       <td>✓</td>
@@ -294,10 +305,12 @@ export const DocIconAuto = ({ title }) => {
       <td>✓</td>
       <td>✓</td>
       <td>✓</td>
+      <td>✓</td>
       <td>×</td>
     </tr>
     <tr>
       <td><a href="/docs/aqara-studio/device-integration/zigbee">Matter Bridge for<br />Aqara Zigbee Devices</a></td>
+      <td>×</td>
       <td>×</td>
       <td>×</td>
       <td>×</td>
@@ -315,12 +328,14 @@ export const DocIconAuto = ({ title }) => {
       <td>×</td>
       <td>×</td>
       <td>×</td>
+      <td>×</td>
     </tr>
     <tr>
       <td><a href="/docs/aqara-studio/device-integration/virtual/infrared-equipment">Universal IR Remote</a></td>
       <td>×</td>
       <td>✓</td>
       <td>×</td>
+      <td>✓</td>
       <td>✓</td>
       <td>✓</td>
       <td>✓</td>
@@ -331,6 +346,7 @@ export const DocIconAuto = ({ title }) => {
       <td>✓</td>
       <td>✓</td>
       <td>×</td>
+      <td>✓</td>
       <td>×</td>
       <td>×</td>
       <td>✓</td>
@@ -345,9 +361,11 @@ export const DocIconAuto = ({ title }) => {
       <td>✓</td>
       <td>✓</td>
       <td>✓</td>
+      <td>✓</td>
     </tr>
     <tr>
       <td><a href="/docs/aqara-studio/automation">Local Automation</a><DocIconAuto title="If all devices involved are connected to the same sub-gateway (including Zigbee/Thread/Aqara RS-485/IR), the automation is offloaded to that sub-gateway. Even if the connection between the sub-gateway and Studio is unstable, the automation will reliably run locally." /></td>
+      <td>Supports automation offloading to sub-hub</td>
       <td>Supports automation offloading to sub-hub</td>
       <td>Supports automation offloading to sub-hub</td>
       <td>Supports automation offloading to sub-hub</td>
@@ -364,13 +382,15 @@ export const DocIconAuto = ({ title }) => {
       <td>Trigger:<br />Anti-mis-deletion<br />notification trigger<br />Action:<br />Voice playback<br />IR remote control</td>
       <td>Trigger:<br />Anti-mis-deletion<br />notification trigger<br />Action:<br />Voice playback<br />IR remote control</td>
       <td>Trigger:<br />Anti-mis-deletion<br />notification trigger<br />Action:<br />Voice playback<br />IR remote control</td>
+      <td>Trigger:<br />Anti-mis-deletion<br />notification trigger<br />Action:<br />Voice playback<br />IR remote control</td>
       <td>Trigger:<br />Anti-mis-deletion<br />notification trigger<br />Action:<br />Restart/Delay/Scene/Ringtone/Volume</td>
     </tr>
     <tr>
       <td>Recommended<br />Connected<br />Sub-devices</td>
       <td>40 Aqara Zigbee<br />+ 40 Thread<br />+ 32 Aqara Modbus</td>
       <td>40 Aqara Zigbee<br />+ 40 Thread</td>
-      <td>Up to 40 Aqara Zigbee + Thread</td>
+      <td>Up to 20 Aqara Zigbee + Thread</td>
+      <td>40 Aqara Zigbee<br />+ 40 Thread</td>
       <td>128 Aqara Zigbee<br />+ 128 Thread</td>
       <td>Up to 300</td>
       <td>Up to 300</td>
@@ -383,4 +403,4 @@ export const DocIconAuto = ({ title }) => {
 
 - **M300** / **GX300M**: As Aqara Studio official standard hosts, pre-installed with Aqara Studio OS and built-in Hub, delivering out-of-the-box local deployment and operation. With stable edge computing capabilities, they are perfectly suited for smart home and small commercial project needs.
 - **GX500M**: As an Aqara Studio high-compute edge host (industrial RK3588J fanless, 8GB memory, multiple serial ports / dual Gigabit Ethernet), designed for large buildings, commercial buildings, and smart factories for multi-protocol access and centralized management; it does not directly connect Zigbee/Thread/Matter/IR and needs sub-hubs for expansion.
-- **AX100M** / **AX200M** / **M100 Pro** / **M3 Pro**: As Aqara Studio sub-hubs, they need to connect to M300/GX300M/GX500M or other hosts running Aqara Studio. Primarily used to expand Zigbee and Thread wireless network coverage and device access capacity. Suitable for scenarios requiring distributed deployment, multi-area signal extension, or protocol bridging (e.g., infrared control).
+- **AX100M** / **AX200M** / **M100 Pro** / **M200 Pro** / **M3 Pro**: As Aqara Studio sub-hubs, they need to connect to M300/GX300M/GX500M or other hosts running Aqara Studio. Primarily used to expand Zigbee and Thread wireless network coverage and device access capacity. Suitable for scenarios requiring distributed deployment, multi-area signal extension, or protocol bridging (e.g., infrared control).

@@ -1,0 +1,54 @@
+---
+title: "网关替换"
+description: "本文介绍如何在 Aqara Studio 中替换子网关，并保留源网关的 Zigbee、Thread 子设备绑定关系和自动化设置。"
+keywords: ["Aqara 文档", "Aqara Studio", "设备管理", "网关替换", "gateway replacement"]
+---
+
+# 网关替换
+
+本文仅适用于 **Aqara Studio 子网关** 之间的替换。您可以用子网关 B（目标网关） 替换子网关 A（源网关），并保留子网关 A 上的 Zigbee、Thread 子设备绑定关系和自动化设置。
+
+## 检查兼容性
+
+在进行网关替换前，请确保 **源网关** 和 **目标网关** 的固件版本均满足最低要求：
+
+:::tip
+- 表格纵向为目标网关，横向为源网关。
+- 单元格中的两个版本号依次为目标网关、源网关的最低固件版本。
+- ✗ 表示不支持该替换。
+:::
+
+| 目标网关 \\ 源网关 | M100 Studio版<br/>`lumi.models.4447_2076` | M3 Studio版<br/>`lumi.models.4447_2077` | AX100M<br/>`lumi.models.4447_2081` | AX200M<br/>`lumi.models.4447_2088` |
+| -- | -- | -- | -- | -- |
+| **AX100M**<br/><strong>`lumi.models.44487_2081`</strong> | 4.5.70_0101<br />4.5.81_0007.0017 | ✗ | 4.5.70_0101<br />4.5.70_0101 | ✗ |
+| **AX200M**<br/><strong>`lumi.models.4447_2088`</strong> | 4.5.70_0009<br />4.5.81_0007.0017 | ✗ | ✗ | 4.5.70_0009<br />4.5.70_0009 |
+| **M100 Studio版**<br/><strong>`lumi.models.4447_2076`</strong> | 4.5.81_0007.0017<br />4.5.81_0007.0017 | ✗ | ✗ | ✗ |
+| **M3 Studio版**<br/><strong>`lumi.models.4447_2077`</strong> | 4.5.81_0019<br />4.5.81_0007.0017 | 4.5.81_0019<br />4.5.81_0019 | ✗ | 4.5.81_0019<br />4.5.70_0009 |
+
+## 步骤
+
+1. 在左侧导航栏点击**设备管理**，从 **协议和设备** 树中进入 **Aqara Hub** 页面，点击**网关替换**。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/GatewayReplacement-ClickGatewayReplacement.png" alt="点击网关替换" />
+
+2. 点击 **新的网关替换**。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/GatewayReplacement-ClickNewReplacement.png" alt="点击新的网关替换" />
+
+3. 选择一个网关作为目标网关，点击 **下一步**。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/GatewayReplacement-SelectTheNewGateway.png" alt="选择新的网关" />
+
+4. 选择一个网关作为源网关，点击 **下一步**。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/GatewayReplacement-SelectTheSourceGateway.png" alt="选择源网关" />
+
+5. 确认替换内容无误后，点击 **开始替换**。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/GatewayReplacement-StartReplacement.png" alt="开始替换" />
+
+    完成网关替换后，源网关会被恢复出厂。源网关上的 Zigbee、Thread 子设备绑定关系和自动化设置会被迁移到目标网关。
+
+    :::tip
+    如果源网关离线，无法自动完成恢复出厂设置，需要手动完成，否则可能导致子设备状态异常
+    :::

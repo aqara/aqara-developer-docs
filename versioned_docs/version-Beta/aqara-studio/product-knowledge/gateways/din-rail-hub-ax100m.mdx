@@ -49,7 +49,7 @@ PC+ABS
 
 ## Product Overview
 
-Aqara DIN Rail Hub AX100M is a hub designed to meet DIN rail installation requirements for distribution boxes, and can be mounted on a standard DIN rail. It supports both Zigbee and Thread protocols, Matter Controller and Thread Border Router functions, and can act as a Matter Bridge to connect bound Zigbee sub-devices to third-party Matter ecosystems. It supports Aqara RS-485 sub-devices, enabling pairing, network configuration, and control management via wired RS485 connection. It supports dual-band 2.4 GHz and 5 GHz Wi-Fi, and can be powered via USB Type-C or a power module.
+Aqara DIN Rail Hub AX100M is a hub designed to meet DIN rail installation requirements for distribution boxes, and can be mounted on a standard DIN rail. It supports both Zigbee and Thread protocols, Matter Controller and Thread Border Router functions. It supports Aqara RS-485 child devices, enabling pairing, network configuration, and control management via wired RS485 connection. It supports dual-band 2.4 GHz and 5 GHz Wi-Fi, and can be powered via USB Type-C or a power module.
 
 ## Sales Information
 
@@ -90,7 +90,11 @@ Before installation, make sure the main power switch is turned off! Wire the hub
 3. Connect the hub V+ and V- ports to the power module output V+ and V- with connecting wires;
 4. Connect the mains wires to the power module input, then turn on the main power supply.
 
-##### Power via Type-C
+To connect the 4-channel control module AW110K, follow the wiring diagram. To connect multiple AW110K modules, see the [AW110K manual](./../controllers/din-rail-module-4-channels-aw110k.mdx).
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/din-rail-hub-ax100m-powered-by-dc.png" alt="Power via the power module DC port"  style={{ width: '80%' }} />
+
+###### Power via Type-C
 
 Use a 5V⎓1A power adapter with a USB Type-C cable to connect the adapter to the hub Type-C port for power supply (power cable and adapter are not included).
 
@@ -104,9 +108,19 @@ The hub indicator changes from solid yellow to fast flashing yellow.
 
 #### 4. Hub Binding
 
-Connect DIN Rail Hub AX100M to the router, place it on the same LAN as M300, then sign in to the M300 Aqara Studio management page. See the [Aqara Hub Integration Guide](./../../device-integration/aqara.mdx) for details.
+Connect the AX100M RJ45 port to the router with an Ethernet cable, and make sure AX100M and M300 are on the same LAN.
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/DIN-Rail-Hub-AX100M-pic2.png" alt="Hub binding"  style={{ width: '60%' }} />
+Open the M300 Studio management address in a computer browser and sign in, then add AX100M in one of the following ways:
+
+- **Method 1: Add through Aqara Studio**
+
+    Connect DIN Rail Hub AX100M to the router, place it on the same LAN as M300, then sign in to the M300 Aqara Studio management page. See the [Aqara Hub Integration Guide](./../../device-integration/aqara.mdx) for details.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/DIN-Rail-Hub-AX100M-pic2.png" alt="Hub binding"  style={{ width: '60%' }} />
+
+- **Method 2: Add through the Aqara Life App**
+
+    Open the Aqara Life App, scan the QR code in the manual or tap "+", and follow the app prompts to add AX100M.
 
 #### 5. Bind Sub-Devices
 
@@ -126,7 +140,7 @@ Recommended connected sub-devices:
 | :-----------: | :----------: |
 | Zigbee | 40 |
 | Thread | 40 |
-| Aqara RS-485 | 32 |
+| Aqara RS-485 | 32 (maximum number of connections using the RS-485 protocol) |
 
 Within these limits, Aqara lab testing confirms good automation success rates.
 
@@ -165,12 +179,13 @@ Within these limits, Aqara lab testing confirms good automation success rates.
 
 ### Key Capabilities
 
-- Can serve as a Zigbee hub and Thread Border Router to connect Aqara Zigbee and Thread sub-devices
-- Can serve as a Matter Bridge to connect bound Aqara Zigbee sub-devices to third-party Matter ecosystems
+- Supports local pairing to Aqara Studio on M300 for use without cloud AIoT.
+- Can serve as a Zigbee hub and Thread Border Router to connect Aqara Zigbee and Thread child devices
 - Supports Matter Controller to add third-party Matter devices
-- Connects Aqara RS-485 sub-devices via RS485 wired interface (supports up to 32 Aqara RS-485 sub-devices) for pairing, connection, and control
+- Connects Aqara RS-485 child devices via RS485 wired interface (supports up to 32 Aqara RS-485 child devices) for pairing, connection, and control
 - Supports dual-band 2.4 GHz & 5 GHz Wi-Fi 6 wireless networking and RJ45 wired networking
-- Can connect to third-party Matter platforms (Google, Alexa, Samsung SmartThings, etc.)
+- Supports DIN rail mounting for distribution box scenarios
+- Supports dual power via USB Type-C or a power module
 
 ## Precautions
 
@@ -183,6 +198,12 @@ Within these limits, Aqara lab testing confirms good automation success rates.
 - Do not attempt to repair this product yourself. Repairs should be performed by authorized professionals;
 - This product and its sub-devices are intended only to improve home convenience and entertainment, and for device status alerts. They should not be used as security equipment for homes, buildings, warehouses, or any other premises. If users violate the product instructions and these precautions and use the product for security purposes, the manufacturer assumes no responsibility for any resulting risks or property loss;
 - Use an adapter with a minimum output of 5VDC 1A, or a power module of 12-24V⎓, 0.6A
+
+## Supported Hub Information
+
+### Hub Replacement
+
+AX100M can replace M100 Pro and another AX100M. For supported models and version requirements, see [Aqara Studio - Gateway Replacement](./../../device-management/gateway-replacement.mdx).
 
 ## Automation Information
 
@@ -235,7 +256,7 @@ Common pairing failures:
 - External SMA antenna to manage Zigbee & Thread sub-devices outside the distribution box
 - Dual-band 2.4 GHz & 5 GHz Wi-Fi 6 for more stable connections
 - Dual protocol: Zigbee hub + Thread Border Router
-- Can act as Matter Bridge / Matter Controller to connect to third-party Matter ecosystems
+- Can act as a Matter Controller to add third-party Matter devices
 - RS485 wired connection for Aqara RS-485 sub-devices (supports up to 32 Aqara RS-485 sub-devices)
 
 ### Product Image / Selling Point Poster

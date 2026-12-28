@@ -38,6 +38,7 @@
 - Data Export by MQTT: https://docs.aqara.com/docs/aqara-studio/data-export-by-mqtt
 - View and Edit Basic Information: https://docs.aqara.com/docs/aqara-studio/device-management/basic-information
 - Firmware Upgrade: https://docs.aqara.com/docs/aqara-studio/device-management/firmware-upgrade
+- Gateway Replacement: https://docs.aqara.com/docs/aqara-studio/device-management/gateway-replacement
 - View and Control Function Points (Traits): https://docs.aqara.com/docs/aqara-studio/device-management/point-information
 - Control Devices By Commands: https://docs.aqara.com/docs/aqara-studio/device-management/commands
 - Display History: https://docs.aqara.com/docs/aqara-studio/device-management/history
@@ -92,6 +93,7 @@
 - Hub AX200M: https://docs.aqara.com/docs/aqara-studio/product-knowledge/gateways/hub-ax200m
 - Hub M3 Pro: https://docs.aqara.com/docs/aqara-studio/product-knowledge/gateways/hub-m3-pro
 - Hub M100 Pro: https://docs.aqara.com/docs/aqara-studio/product-knowledge/gateways/hub-m100-pro
+- Hub M200 Pro: https://docs.aqara.com/docs/aqara-studio/product-knowledge/gateways/hub-m200-pro
 - Edge Box GX500M: https://docs.aqara.com/docs/aqara-studio/product-knowledge/gateways/edge-box-gx500m
 - Door and Window Sensor T1: https://docs.aqara.com/docs/aqara-studio/product-knowledge/sensors/door-and-window-sensor-t1
 - Presence Multi-Sensor FP300: https://docs.aqara.com/docs/aqara-studio/product-knowledge/sensors/presence-multi-sensor-fp300

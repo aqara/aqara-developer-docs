@@ -86687,6 +86687,12 @@ This Function also carries the standby, screensaver and dark screen configuratio
       <td>O</td>
     </tr>
     <tr>
+      <td>0x529C</td>
+      <td><a href="#ref_WakeDistanceAutoAdjust">WakeDistanceAutoAdjust</a></td>
+      <td>Wake distance auto adjust</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x5102</td>
       <td><a href="#ref_SmartWakeEnabled">SmartWakeEnabled</a></td>
       <td>Smart wake enable</td>
@@ -87460,6 +87466,11 @@ This Zigbee structure is used to identify the target device associated with the 
     <tr>
       <td>0x5100</td>
       <td><a href="#ref_WakeDistanceSetting">WakeDistanceSetting</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x529C</td>
+      <td><a href="#ref_WakeDistanceAutoAdjust">WakeDistanceAutoAdjust</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -89509,6 +89520,52 @@ Sets the smart wake distance/sensitivity level.
       <td>8</td>
       <td>RW</td>
       <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### WakeDistanceAutoAdjust Trait {#ref_WakeDistanceAutoAdjust}
+
+Controls whether wake distance auto adjustment is enabled. `0` (false) means disabled, `1` (true) means enabled, and the default is `0`. When enabled, the device selects a suitable wake distance level through an algorithm based on factors such as the environment, user state, or interference, and automatically adjusts the value of [WakeDistanceSetting](#ref_WakeDistanceSetting). For example, after the user sets level 5, if the device determines that level 4 is more suitable, it can adjust the value to level 4. When disabled, the device uses the fixed wake distance level set by the user.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x529C</td>
+      <td>WakeDistanceAutoAdjust</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>boolean</td>
+      <td>0: Disabled; 1: Enabled</td>
+      <td>0</td>
+      <td>RVW</td>
+      <td>M</td>
     </tr>
   </tbody>
 </table>

@@ -1,0 +1,336 @@
+---
+title: "Hub M200 Pro"
+description: "Hub M200 Pro documentation with feature details, configuration guidance, and usage instructions."
+keywords: ["Aqara Docs", "Aqara Studio", "Product Manuals", "Hub M200 Pro"]
+---
+# Hub M200 Pro
+
+## Product Information
+
+### Basic Information
+
+| Parameter | Description |
+| -- | -- |
+| English Name | Hub M200 Pro |
+| Chinese Name | 网关 M200 Pro |
+| Product model | HM-G03D (overseas offline version) |
+| Product type | Hub |
+| Barcode | 6978350353036 (69 code) / 192784003985 (19 code) |
+| SKU | SG002GLB01 |
+| SPU | SG002 |
+| Product ID | A01969 |
+| Part number | A0010101-000295 |
+| Color | Black |
+
+## Product Specifications
+
+### Basic Specifications
+
+| Parameter | Description |
+| -- | -- |
+| Product dimensions | Φ100.5 × 30.75 mm |
+| Operating temperature | -10°C to 50°C |
+| Operating humidity | 0% to 95% RH, non-condensing |
+| Wireless protocols | Wi-Fi IEEE 802.11 a/b/g/n/ac/ax 2.4 GHz / 5 GHz (Wi-Fi 6), Zigbee/Thread IEEE 802.15.4, Bluetooth 5.1, IR RF |
+| Power input | 5V⎓2A (USB-C) |
+| PoE input | 48V⎓0.25A (RJ45, IEEE 802.3af) |
+| Ethernet | 1× 100 Mbps RJ45 (PoE powered) |
+| USB | USB-C ×1, USB-A ×1 |
+| SoC | ARM Cortex-A7 dual-core 1GHz |
+| Applicable standard | GB 4943.1-2022 |
+| Net weight | 133g |
+| Pairing window | 60 minutes |
+| Recommended child devices | 40 Aqara Zigbee + 40 Thread |
+| Package contents | <ul><li>Hub M200 Pro ×1</li><li>USB-A to USB-C cable ×1</li><li>User manual ×2 (wireframe manual and certification manual)</li><li>The overseas offline version does not include a power adapter</li></ul> |
+
+### Main Materials
+
+PC+ABS
+
+## Product Appearance
+
+### Wireframe
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/Hub-M200-Pro-Wireframe.png" alt="Wireframe" style={{ width: '50%' }} />
+
+## Product Overview
+
+The Hub M200 Pro is a multi-protocol sub-hub launched by Aqara for Aqara Studio, and is a different product from the consumer Hub M200. Built on the M200 hardware platform, it supports Zigbee 3.0 (backward compatible with Zigbee 1.2), Thread, and infrared, and works as a Thread Border Router and Matter Controller. It supports 2.4 GHz / 5 GHz dual-band Wi-Fi 6, 100 Mbps RJ45 wired networking with PoE power, and USB-C 5V⎓2A power. With a built-in speaker, a 4-emitter / 1-receiver IR remote, local/cloud access to Aqara Studio, local automation, static IP, child-device anti-misdelete, ringtone playback, and hub replacement, it is recommended to connect 40 Aqara Zigbee + 40 Thread child devices. It must be connected to a host running Aqara Studio (such as M300 / GX300M / GX500M) and works as a sub-hub to extend wireless coverage and device capacity.
+
+:::note
+This product is designed for the Aqara Studio platform and does not support pairing with the Aqara Home app.
+:::
+
+## Sales Information
+
+### Sales Regions
+
+| Version | Sales region |
+| -- | -- |
+| Overseas offline version | European Union, United Kingdom, North America, Japan, South Korea, Australia, and other overseas markets |
+
+## Installation Instructions
+
+### Installation Prerequisites
+
+Supports indoor table placement, wall mounting, and ceiling mounting. Wall/ceiling mounting requires a bracket with a 1/4-inch nut hole (not included). Place the hub where the Wi-Fi signal is good and free of metal obstructions.
+
+### Installation Precautions
+
+- Use a 5V⎓2A power adapter (not included in the overseas offline version) with the included USB-A to USB-C cable to power the hub via USB-C.
+- When using PoE, confirm that the switch/power source supports IEEE 802.3af and connect via the RJ45 port.
+- For wall or ceiling mounting, secure the hub with a bracket that has a 1/4-inch nut hole.
+- For indoor use only. Do not use in humid environments or outdoors.
+
+## User Instructions
+
+### Quick Setup
+
+#### 1. Power on
+
+Power the hub via USB-C (5V⎓2A; adapter not included) or via RJ45 PoE (IEEE 802.3af, 48V⎓0.25A).
+
+#### 2. Install
+
+Choose table placement, wall mounting, or ceiling mounting as required.
+
+#### 3. Wait for startup
+
+The indicator turns solid yellow after power-on, then flashes yellow quickly once startup is complete and the hub is waiting for network configuration.
+
+#### 4. Pairing
+
+This product is designed for Aqara Studio and supports both wired and wireless onboarding:
+
+- Wired: connect the RJ45 cable to the LAN and pair the hub on the Aqara Studio management page;
+- Wireless: complete Wi-Fi configuration via the Aqara Life app, then connect the hub to Aqara Studio.
+
+:::note
+It does not support pairing with the Aqara Home app.
+:::
+
+#### 5. Connect to Aqara Studio
+
+In Aqara Studio, go to "Device Management → Aqara Hub", click "Discover Devices", search the LAN, and add this hub.
+
+See [Aqara Hub Integration](./../../device-integration/aqara.mdx) for details.
+
+#### 6. Bind child devices
+
+Bind Zigbee devices, Thread devices, IR remote controllers, etc.: see the corresponding onboarding guides.
+
+#### 7. Restore network parameters / restore factory settings
+
+See the [button description](#button-description) in **Product Features**.
+
+## Product Features
+
+### Key capabilities
+
+- Multi-protocol sub-hub: supports Zigbee 3.0 (backward compatible with Zigbee 1.2), Thread, and infrared; connects Aqara Zigbee / Thread child devices to Aqara Studio;
+- Matter hub: works as a Thread Border Router and Matter Controller, supports viewing, adding/removing Matter devices and creating automations in Studio, and supports Matter commissioner (adding Matter devices via the hub's Bluetooth);
+- Wired + wireless: supports 2.4 GHz / 5 GHz dual-band Wi-Fi 6 (IEEE 802.11 a/b/g/n/ac/ax) and 1× 100 Mbps RJ45, with both wired and wireless onboarding;
+- PoE / USB-C dual power: supports IEEE 802.3af PoE power (48V⎓0.25A) and USB-C 5V⎓2A power;
+- Local automation: Aqara Studio logic blocks / automation flows can be offloaded to and executed on this hub; offloaded automations keep running when the network is disconnected;
+- Universal IR remote: 4 emitters / 1 receiver (360° transmission and reception); supports managing, learning, and listing IR remote controllers and sending IR commands in Studio, and can be used as an automation action;
+- Hub replacement: supports M200 Pro replacing M100 Pro to enhance disaster recovery;
+- B2B capabilities: child-device anti-misdelete, sound and light DND, network information reporting, device restart, device language, device volume, and ringtone playback; uploading custom ringtones is not supported for now;
+- Data export: supports Haystack and OpenAPI (provided by the Aqara Studio side; availability depends on the Studio version);
+- Recommended to connect 40 Aqara Zigbee + 40 Thread child devices.
+
+### Interface description
+
+| Interface | Description |
+| -- | -- |
+| USB-C port | Power input (5V⎓2A); supports data communication and can connect an external 4G module via a dock for network access |
+| USB-A port | USB-A port ×1 |
+| RJ45 port | 100 Mbps Ethernet; supports IEEE 802.3af PoE power |
+| Button | 1 raised physical function button for device onboarding, child device pairing, alarm cancellation, network parameter reset, and factory reset, etc. |
+| Speaker | 1 × 2W speaker for prompts, alarms, and ringtone playback |
+| Indicator | 1 RGB status indicator for device working status |
+| IR | 4 emitters on the sides and 1 receiver on the top |
+
+### Button description
+
+| Operation | Description |
+| -- | -- |
+| Press the function button quickly 3 times | Enter Zigbee child device pairing mode |
+| Press and hold the function button for more than 10 seconds | Reset network parameters (user configuration data remains unchanged); when anti-misdelete is enabled, the hub cannot be unbound from the device side (red light flashes 3 times) |
+| Press the function button quickly 10 times | Restore factory settings (clear all user data to factory state) |
+| Press the function button once | Clear the current alarm / stop adding child devices / stop voice announcements |
+| Press the function button quickly 2 times | Cancel the current alarm and turn off the current guard mode (disarm) |
+| Press the function button quickly 5 times, then press and hold for 3–5 seconds | Enter network standby mode (Wi-Fi, Zigbee, Thread, and BLE are turned off; wired networking and IR remain available; solid purple light) |
+
+### Indicator description
+
+| Indicator status | Description |
+| -- | -- |
+| Solid yellow | Starting up |
+| Fast flashing yellow | Waiting for connection (waiting for network configuration) |
+| Fast flashing blue | Connecting to the router |
+| Slow flashing blue | Connecting to the platform or offline after onboarding |
+| Solid blue | Working normally |
+| Solid white | Cannot connect to the router within about 10 minutes or binding failed; the hub returns to waiting-for-configuration state |
+| Slow flashing yellow | Firmware upgrading |
+| Slow flashing purple | Zigbee child device pairing is allowed |
+| Slow flashing green twice | The hub is identified when adding child devices |
+| Fast flashing red 3 times | Anti-misdelete is enabled or button-triggered factory reset is disabled |
+| Solid purple | Network standby mode |
+
+(The exact color and flash meanings are subject to the official user manual and actual firmware.)
+
+## Precautions
+
+### Usage Precautions
+
+1. This product is not a toy. Keep it away from children;
+2. For indoor use only. Do not use in humid environments or outdoors;
+3. Keep dry. Do not spill water or other liquids onto this product;
+4. Do not place this product near heat sources. Do not place it in an enclosed space unless adequate ventilation is provided;
+5. Do not attempt to repair this product yourself. Repairs should be performed by authorized professionals;
+6. This product and its child devices are intended only to improve home convenience and entertainment, and for device status alerts. They should not be used as security equipment for homes, buildings, warehouses, or any other premises. If users violate the product instructions and these precautions and use the product for security purposes, the manufacturer assumes no responsibility for any resulting risks or property loss.
+
+## Supported Hub Information
+
+### Hub Replacement
+
+Supports M200 Pro replacing M100 Pro to enhance disaster recovery; specific replacement conditions and migration scope are subject to the Aqara Studio hub replacement documentation.
+
+## Automation Information
+
+### Supported Automation Triggers
+
+| Feature | Trigger condition |
+| -- | -- |
+| Anti-misdelete notification | Equals / does not equal button-triggered reset / button-triggered factory reset |
+| Volume | Equals / does not equal / greater than / greater than or equal to / less than / less than or equal to 0–100 |
+
+### Supported Automation Conditions
+
+| Feature | Condition |
+| -- | -- |
+| Volume | Equals / does not equal / greater than / greater than or equal to / less than / less than or equal to 0–100 |
+
+### Supported Automation Actions
+
+- Restart device;
+- Set volume;
+- Play hub ringtone.
+
+## Product Certification
+
+Overseas offline version: CE, FCC, IC, KC, RCM, TELEC, EAC (certification name: Hub M200; subject to official certificates)
+
+## Product Warranty
+
+### Warranty Statement
+
+After-sales service for this product is provided strictly in accordance with the Law of the People’s Republic of China on the Protection of Consumer Rights and Interests and the Product Quality Law of the People’s Republic of China, under the three-guarantee (return/replacement/repair) policy.
+
+### Warranty Policy
+
+Within the three-guarantee validity period, you may enjoy free return, replacement, and repair services in accordance with these provisions. Return, replacement, and repair shall be handled with the invoice.
+
+1. Unconditional return within 7 days from the day after receipt (e-commerce purchase channels); logistics fees are borne by the user;
+2. If this product has a performance fault listed in the [Product Performance Fault Table](#product-performance-fault-table), and it is confirmed by the after-sales service center, you may enjoy the corresponding services free of charge.
+
+:::tip
+Because packaging is required to ensure safe transportation, it is recommended that you keep the packaging box for at least 30 days from the day after receipt.
+:::
+
+### Non-Warranty Terms
+
+1. Unauthorized repair, misuse, collision, negligence, abuse, liquid ingress, accidents, modification, incorrect use of non-original accessories, or tearing/altering labels or anti-counterfeit marks;
+2. Beyond the three-guarantee validity period;
+3. Damage caused by force majeure;
+4. Conditions that do not match the performance faults listed in the [Product Performance Fault Table](#product-performance-fault-table);
+5. Performance faults listed in the [Product Performance Fault Table](#product-performance-fault-table) that are caused by human factors to this product or its accessories.
+
+### Product Performance Fault Table
+
+1. Surface cracking caused by structural or material factors
+2. Product fails to power on
+3. Indicator failure
+4. Button failure
+5. Wi-Fi connection failure
+6. Unable to restore factory settings
+7. Other factory hardware faults that prevent normal function
+
+## Troubleshooting Guide
+
+### Fault Symptoms, Possible Causes, and Solutions
+
+Common onboarding failures:
+
+- First confirm that the power supply is normal: USB-C 5V⎓2A or a PoE switch supporting IEEE 802.3af;
+- After power-on, press and hold the hub button for more than 10 seconds, wait until the indicator enters the pairing state, then retry adding;
+- Wireless onboarding: check whether the router has Wi-Fi anti-sharing enabled, which may prevent the hub from connecting to the network; check whether the router has AP isolation enabled, which may prevent the hub from being discovered on the LAN;
+- Wired onboarding: check the RJ45 cable and switch port, and confirm that the hub and the Aqara Studio host are on the same LAN;
+- Avoid connecting to bridged networks;
+- If onboarding still fails, power-cycle the hub or restore network parameters and try again; see the Aqara Studio onboarding guide for details.
+
+## Specific Notes
+
+### Low-Power Radio Device Instructions
+
+1. The Zigbee/Thread technology used in this product complies with the technical requirements for Category F general-purpose low-power devices in the Catalogue and Technical Requirements for Low-Power Short-Range Radio Transmission Equipment, and is used for data transmission. It uses an integrated antenna. For control, adjustment, and switch operations, refer to the relevant sections of the product manual;
+2. Do not change the usage scenario or conditions without authorization, expand the transmission frequency range, increase transmit power (including adding an RF power amplifier), or modify the transmitting antenna;
+3. Do not cause harmful interference to other legitimate radio stations, and do not claim protection from harmful interference;
+4. Must tolerate interference from industrial, scientific, and medical (ISM) equipment that radiates RF energy, or from other legitimate radio stations;
+5. If harmful interference is caused to other legitimate radio stations, stop using the product immediately and take measures to eliminate the interference before continuing use;
+6. When used in aircraft or within electromagnetic environment protection areas designated by laws, regulations, national provisions, or standards—such as radio astronomy observatories, weather radar stations, satellite earth stations (including TT&C, ranging, receiving, and navigation stations), military/civilian radio stations, and airports—comply with electromagnetic environment protection requirements and relevant industry authorities;
+7. Do not use model remote controllers within a 5,000-meter radius centered on an airport runway midpoint;
+8. Operating temperature for the low-power device is -10°C to +50°C; power supply is 5V⎓2A or 48V⎓0.25A.
+
+## Product Selling Points
+
+### Selling Point Description
+
+- Studio-native multi-protocol sub-hub: Zigbee 3.0 / Thread / infrared, connects to Aqara Studio and extends coverage and device capacity
+- Matter hub: Thread Border Router + Matter Controller, supports Matter commissioner
+- Wired + wireless: 2.4 GHz / 5 GHz dual-band Wi-Fi 6 and 100 Mbps RJ45, supports both wired and wireless onboarding
+- PoE / USB-C dual power: supports IEEE 802.3af PoE power and USB-C 5V⎓2A power for flexible cabling
+- Local automation: Aqara Studio automations can be offloaded to the sub-hub and keep working when the network is disconnected
+- Universal IR remote: 4 emitters / 1 receiver (360° transmission and reception), supports learning and automation actions
+- Hub replacement: supports M200 Pro replacing M100 Pro to enhance disaster recovery
+- Ringtone playback: supports ringtone playback through Studio cards and automation voice announcements
+- B2B capabilities: static IP (before and after onboarding), child-device anti-misdelete, sound and light DND, and network information reporting
+- Recommended to connect 40 Aqara Zigbee + 40 Thread child devices
+
+### Product Image
+
+<img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/k3lb7kyg18ppjnm9/img/f1474f13-4307-45ce-920a-e53fe0c809d8.png" alt="Selling Point Poster" style={{ width: '50%' }} />
+
+## FAQ
+
+### Does Hub M200 Pro support pairing with the Aqara Home app?
+
+No. Hub M200 Pro is designed for Aqara Studio. Use the Aqara Life app for wireless pairing; wired onboarding and device management are performed in Aqara Studio.
+
+### What is the difference between Hub M200 Pro and the consumer Hub M200?
+
+They are two different products. Hub M200 is a consumer hub; Hub M200 Pro is the overseas offline version designed for Aqara Studio (internal codename "M200 Studio") and supports local/cloud access to Aqara Studio, local automation, static IP, child-device anti-misdelete, and other capabilities.
+
+### Does Hub M200 Pro support Matter?
+
+It works as a Thread Border Router, Matter Controller, and Matter commissioner, and can manage and add Matter devices and create automations. The hub itself does not support onboarding to third-party Matter ecosystems via a Matter QR code.
+
+### Does Hub M200 Pro support PoE and wired onboarding?
+
+Yes. It provides 1× 100 Mbps RJ45 port with IEEE 802.3af PoE power (48V⎓0.25A) and wired onboarding. It also supports USB-C 5V⎓2A power and dual-band Wi-Fi 6 wireless onboarding.
+
+### Is a power adapter included in the box?
+
+No. The overseas offline version includes the hub, a USB-A to USB-C cable, a wireframe manual, and a certification manual, but no power adapter. Please provide your own 5V⎓2A power adapter or use PoE power.
+
+### Does Hub M200 Pro support hub replacement?
+
+It supports M200 Pro replacing M200 Pro and M100 Pro. The specific support depends on the Aqara Studio hub replacement page and firmware version.
+
+### How many child devices does Hub M200 Pro support?
+
+It is recommended to connect 40 Aqara Zigbee + 40 Thread child devices.
+
+### Does Hub M200 Pro support custom ringtones?
+
+It supports ringtone playback and can use voice announcements as an automation action; uploading custom ringtones is not supported for now.

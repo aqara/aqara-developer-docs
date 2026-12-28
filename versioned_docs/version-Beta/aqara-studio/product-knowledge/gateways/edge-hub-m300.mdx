@@ -15,9 +15,9 @@ keywords: ["Aqara Docs", "Aqara Studio", "Product Manuals", "Edge Hub M300"]
 | Chinese name | 智慧边端 M300 |
 | Product model | ZHWG27LM (CN) / HM-G04D (Global) |
 | Product type | Hub |
-| Barcode | 6978350350103 (CN) / 6978350350028, 0192784002803 (Global) |
+| Barcode | 6978350350103 (CN) / 6978350350028, 192784002803 (Global) |
 | SKU | AG048CNB01 (CN) / AG048GLB02 (Global) |
-| Product ID | A01842 (CN) / A01841 (Global) |
+| Product ID | A01562 (CN) / A01561 (Global) |
 
 ## Product Specifications
 
@@ -180,6 +180,12 @@ Bind Matter Over Thread devices: see the Matter device add flow
 6. This product and its child devices are intended only to improve home entertainment and convenience, and for device status notifications. They must not be used as security equipment for homes, buildings, warehouses, or any other premises. If a user violates these instructions and uses the product for security purposes, the manufacturer assumes no liability for any resulting risks or property damage.
 7. Use an adapter with a minimum output of 5 VDC 2 A.
 
+## Supported Hub Information
+
+### Hub Replacement
+
+You can replace a compatible Aqara Home hub with the M300. For supported models and version requirements, see [Aqara Studio - Gateway Replacement](./../../device-management/gateway-replacement.mdx).
+
 ## Automation
 
 ### Supported Automation Triggers
@@ -240,12 +246,22 @@ Unable to reset/factory-reset due to anti-accidental-deletion: Change the anti-a
 2. Cross-protocol management platform
 3. Universal IR remote control
 4. Local automation control
-5. Multi-ecosystem support (HomeKit / Matter, etc.)
+5. 5. Multi-ecosystem support: Apple Home via Matter Bridge (not HomeKit direct)
 6. Dual-band Wi-Fi 5
-7. Expandable high-capacity local storage (8 GB eMMC + SD card)
+7. Expandable high-capacity local storage (64 GB eMMC + SD card)
 8. PoE power & wireless connectivity
 
 ### Product Image
 
 <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/M300-pic3.jpg" alt="Product Image Poster" style={{ width: '60%' }} />
 
+## FAQ
+
+### What should I do if I cannot access the M300 through the management address on the device?
+
+Check the following in order:
+
+1. Check the M300 status: Make sure the M300 is powered on and connected to the router. A flashing yellow light indicates it is waiting for configuration, while a solid blue light indicates normal operation. If the white light is solid, first check the Ethernet cable and confirm that the M300 is connected to the router.
+2. Verify the address format: Enter the address on the device label, http://aqarastudio-xxxx.local, in the browser address bar. Make sure to use http://, not https://. The computer must be on the same LAN as the M300.
+3. Still unable to access: Log in to the router management page, find the device named Aqara-Hub-M300-XXXX in the device list, and access it using its corresponding IP address, such as http://192.168.1.100. Here, XXXX is the last four digits of the M300’s Wi-Fi MAC address, which can be obtained by scanning the QR code next to the device URL address.
+4. Still unable to access: Restart the M300 and try again. If that still does not work, note the indicator light status and the M300 IP address shown in the router, then contact after-sales support or FAE.

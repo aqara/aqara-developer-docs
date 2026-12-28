@@ -38,6 +38,7 @@
 - 以 MQTT 转出设备数据: https://docs.aqara.com/zh/docs/aqara-studio/data-export-by-mqtt
 - 查看和修改基本信息: https://docs.aqara.com/zh/docs/aqara-studio/device-management/basic-information
 - 固件升级: https://docs.aqara.com/zh/docs/aqara-studio/device-management/firmware-upgrade
+- 网关替换: https://docs.aqara.com/zh/docs/aqara-studio/device-management/gateway-replacement
 - 查看和控制功能点（Trait）: https://docs.aqara.com/zh/docs/aqara-studio/device-management/point-information
 - 通过指令（Command）控制设备: https://docs.aqara.com/zh/docs/aqara-studio/device-management/commands
 - 展示历史数据: https://docs.aqara.com/zh/docs/aqara-studio/device-management/history
@@ -92,6 +93,7 @@
 - 智慧网关 AX200M: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/gateways/hub-ax200m
 - 方舟智慧中枢 M3 Pro: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/gateways/hub-m3-pro
 - 网关 M100 Pro: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/gateways/hub-m100-pro
+- 网关 M200 Pro: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/gateways/hub-m200-pro
 - 边端盒子 GX500M: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/gateways/edge-box-gx500m
 - 门窗传感器 T1: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/sensors/door-and-window-sensor-t1
 - AI 多维人在传感器 FP300: https://docs.aqara.com/zh/docs/aqara-studio/product-knowledge/sensors/presence-multi-sensor-fp300
