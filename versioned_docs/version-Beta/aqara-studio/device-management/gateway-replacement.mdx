@@ -1,0 +1,55 @@
+---
+title: "Gateway Replacement"
+description: "This article introduces how to replace a sub-hub in Aqara Studio while retaining the source hub's Zigbee and Thread child device bindings and automation settings."
+keywords: ["Aqara Docs", "Aqara Studio", "Device Management", "Gateway Replacement"]
+---
+
+# Gateway Replacement
+
+This article applies only to replacements between **Aqara Studio sub-hubs**. You can replace sub-hub A (the source hub) with sub-hub B (the target hub) and retain the Zigbee and Thread child device bindings and automation settings on sub-hub A.
+
+## Check Compatibility
+
+Before replacing a hub, make sure the firmware versions of both the **source hub** and the **target hub** meet the minimum requirements:
+
+:::tip
+- Rows are target hubs; columns are source hubs.
+- The two version numbers in each cell are the minimum firmware versions of the target hub and the source hub, in that order.
+- ✗ means the replacement is not supported.
+:::
+
+| Target hub \\ Source hub | M100 Studio Version<br/>`lumi.models.4447_2076` | M3 Studio Version<br/>`lumi.models.4447_2077` | AX100M<br/>`lumi.models.4447_2081` | AX200M<br/>`lumi.models.4447_2088` |
+| -- | -- | -- | -- | -- |
+| **AX100M**<br/><strong>`lumi.models.44487_2081`</strong> | 4.5.70_0101<br />4.5.81_0007.0017 | ✗ | 4.5.70_0101<br />4.5.70_0101 | ✗ |
+| **AX200M**<br/><strong>`lumi.models.4447_2088`</strong> | 4.5.70_0009<br />4.5.81_0007.0017 | ✗ | ✗ | 4.5.70_0009<br />4.5.70_0009 |
+| **M100 Studio Version**<br/><strong>`lumi.models.4447_2076`</strong> | 4.5.81_0007.0017<br />4.5.81_0007.0017 | ✗ | ✗ | ✗ |
+| **M3 Studio Ver
+sion**<br/><strong>`lumi.models.4447_2077`</strong> | 4.5.81_0019<br />4.5.81_0007.0017 | 4.5.81_0019<br />4.5.81_0019 | ✗ | 4.5.81_0019<br />4.5.70_0009 |
+
+## Steps
+
+1. In the left sidebar, click **Devices**, go to the **Aqara Hub** page from the **Protocol and Device Tree**, and click **Gateway Replacement**.
+
+    ![Click Gateway Replacement](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/GatewayReplacement-ClickGatewayReplacement.png)
+
+2. Click **New Gateway Replacement**.
+
+    ![Click New Gateway Replacement](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/GatewayReplacement-ClickNewReplacement.png)
+
+3. Select a hub as the target hub, then click **Next**.
+
+    ![Select the target hub](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/GatewayReplacement-SelectTheNewGateway.png)
+
+4. Select a hub as the source hub, then click **Next**.
+
+    ![Select the source hub](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/GatewayReplacement-SelectTheSourceGateway.png)
+
+5. After confirming the replacement details, click **Start Replacement**.
+
+    ![Start replacement](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/GatewayReplacement-StartReplacement.png)
+
+    After the replacement is complete, the source hub is factory reset. The Zigbee and Thread child device bindings and automation settings on the source hub are migrated to the target hub.
+
+    :::tip
+    If the source hub is offline, the factory reset cannot be completed automatically. Complete it manually; otherwise, child device status may become abnormal.
+    :::

@@ -49,7 +49,7 @@ PC+ABS
 
 ## 产品概述
 
-Aqara 配电箱网关 AX100M 是 Aqara 推出的一款符合配电箱 DIN 导轨安装规范的网关产品，支持安装在标准 DIN 导轨上使用。支持 Zigbee 和 Thread 双协议，支持 Matter Controller 和 Thread Border Router 功能，可以 Matter Bridge 身份将绑定的 Zigbee 子设备连接第三方 Matter 生态。支持连接 Aqara RS-485 子设备，通过 RS485 有线连接实现对 Modbus 子设备的入网配网和控制管理。支持 2.4GHz 和 5GHz 双频 Wi-Fi 无线联网，支持 USB Type-C和电源模块两种供电方式。
+Aqara 配电箱网关 AX100M 是 Aqara 推出的一款符合配电箱 DIN 导轨安装规范的网关产品，支持安装在标准 DIN 导轨上使用。支持 Zigbee 和 Thread 双协议，支持 Matter Controller 和 Thread Border Router 功能。支持连接 Aqara RS-485 子设备，通过 RS485 有线连接实现对 Modbus 子设备的入网配网和控制管理。支持 2.4GHz 和 5GHz 双频 Wi-Fi 无线联网，支持 USB Type-C 和电源模块两种供电方式。
 
 ## 销售信息
 
@@ -67,7 +67,7 @@ Aqara 配电箱网关 AX100M 是 Aqara 推出的一款符合配电箱 DIN 导轨
 ### 安装注意事项
 
 - 安装前请确认电源总闸已关闭！请在网关断电状态下接线，避免发生电气事故。
-- 请搭配 Aqara 专用电源模块使用。该电源模块的电压输出为 24V，能够连接 Aqara 配电箱网关 AX100M 和 Aqara RS-485 子设备的 DC 端口提供电源。如需搭配其他电源模块使用，请安装前与Aqara技术支持确认规格，避免损坏。
+- 请搭配 Aqara 专用电源模块使用。该电源模块的电压输出为 24V，能够连接 Aqara 配电箱网关 AX100M 和 Aqara RS-485 子设备的 DC 端口提供电源。如需搭配其他电源模块使用，请安装前与 Aqara 技术支持确认规格，避免损坏。
 
 ## 使用说明
 
@@ -82,14 +82,19 @@ Aqara 配电箱网关 AX100M 是 Aqara 推出的一款符合配电箱 DIN 导轨
 :::
 
 ##### 电源模块通过 DC 端口供电
-1.关闭供电总电源开关；
-2.将网关的DC接口插上所适配的端母；
-3.将网关的V+和V-端口分别与电源模块输出端的V+和V-用连接线相连；
-4.将总电线接入电源模块输入端，打开供电总电源即可供电。
+
+1.关闭供电总电源。
+2.将电源模块的 AC 输入端 L、N 接入 AC 100–240V。
+3.将电源模块输出端的 V+、V- 分别连接网关的 V+、V- 端子。
+4.检查接线无误后，接通电源。
+
+如需接入四路控制模块 AW110K，请按接线图连接；如需接入多个 AW110K，请查看 [AW110K 说明书](./../controllers/din-rail-module-4-channels-aw110k.mdx)。
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/din-rail-hub-ax100m-powered-by-dc.png" alt="电源模块通过 DC 端口供电"  style={{ width: '80%' }} />
 
 ###### 通过Type-C供电
 
-使用5V⎓1A电源适配器，搭配USB Type-C电源线，连接电源适配器和网关的Type-C进行供电（配件不包含电源线和电源适配器）。
+使用 5V⎓1A 电源适配器，通过 USB Type-C 线连接网关的 Type-C 接口供电（配件不包含电源线和电源适配器）。
 
 #### 2.网关天线安装
 
@@ -101,9 +106,19 @@ Aqara 配电箱网关 AX100M 是 Aqara 推出的一款符合配电箱 DIN 导轨
 
 #### 4.网关绑定
 
-将配电箱网关 AX100M 接入路由器，与 M300 处于同一局域网，登陆 M300 Aqara Studio管理页面，详见 [Aqara Hub 入网指引](./../../device-integration/aqara.mdx)。
+将 AX100M 的 RJ45 网口通过网线接入路由器，确保 AX100M 与 M300 处于同一局域网。
 
-<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/DIN-Rail-Hub-AX100M-pic2.png" alt="入网指引"  style={{ width: '60%' }} />
+在电脑浏览器中访问 M300 的 Studio 管理地址并登录，然后按以下方式添加 AX100M：
+
+- **方式一：通过 Aqara Studio 添加**
+
+    将配电箱网关 AX100M 接入路由器，与 M300 处于同一局域网，登陆 M300 Aqara Studio管理页面，详见 [Aqara Hub 入网指引](./../../device-integration/aqara.mdx)。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/DIN-Rail-Hub-AX100M-pic2.png" alt="入网指引"  style={{ width: '60%' }} />
+
+- **方式二：通过 Aqara Life APP 添加**
+
+    打开 Aqara Life App，扫描说明书上的二维码或点击「+」，按 App 提示添加 AX100M。
 
 #### 5.绑定子设备
 
@@ -119,9 +134,9 @@ Aqara 配电箱网关 AX100M 是 Aqara 推出的一款符合配电箱 DIN 导轨
 推荐连接子设备数量：
 | 子设备协议     | 推荐连接数量 |
 | :-----------: | :----------: |
-| Zigbee        | 40个         |
-| Thread        | 40个         |
-| Aqara RS-485  | 32个         |
+| Zigbee        | 40 个         |
+| Thread        | 40 个         |
+| Aqara RS-485  | 32 个（RS-485 协议的连接数量上限）         |
 
 在此数量内，经过 Aqara 实验室测试，能够保证良好的自动化成功率。
 
@@ -161,11 +176,11 @@ Aqara 配电箱网关 AX100M 是 Aqara 推出的一款符合配电箱 DIN 导轨
 
 - 支持本地配网到 M300 的 Aqara Studio，可脱离云端 AIOT 使用。
 - 可作为 Zigbee 网关和 Thread Border Router，连接 Aqara Zigbee 和 Thread 子设备。
-- 可作为 Matter Bridge，将绑定的 Aqara Zigbee 子设备接入第三方 Matter 生态。
 - 支持 Matter Controller，接入第三方 Matter 设备。
-- 通过 RS485 接口有线连接 Aqara RS-485 子设备（支持连接 32 个 Aqara RS-485 子设备），提供配网连接和控制能力。
+- 通过 RS485 接口有线连接 Aqara Modbus 子设备（对外宣传支持连接 32 个 Aqara Modbus 子设备），提供配网连接和控制能力。
 - 支持 2.4G & 5GHz 双频 Wi-Fi 6 无线联网，以及 RJ45 有线联网。
-- 可接入第三方 Matter 平台（Google、Alexa、三星 SmartThings 等）。
+- 支持 DIN 导轨安装，适配配电箱场景。
+- 支持 USB Type-C 和电源模块两种供电方式。
 
 ## 注意事项
 
@@ -178,6 +193,12 @@ Aqara 配电箱网关 AX100M 是 Aqara 推出的一款符合配电箱 DIN 导轨
 - 请不要尝试自行维修本产品，应由授权的专业人士进行此项工作；
 - 本产品及其子设备仅适用于提升家居生活娱乐性、便捷度，以及用于设备状态提醒，不应作为家居、楼宇、仓库或其他任何场所的安防设备使用。如有用户违反产品使用说明及本注意事项，将产品用于安防领域，制造商对因此造成的任何风险和财产损失不承担责任；
 - 请选配最小输出参数为 5VDC 1A 的适配器 或 电源模组 12～24V⎓,0.6A 搭配产品使用
+
+## 支持网关信息
+
+### 网关替换
+
+支持 AX100M 之间的替换，以及 AX100M 替换 M100 Pro。具体支持型号及版本要求见 [Aqara Studio - 网关替换](./../../device-management/gateway-replacement.mdx)。
 
 ## 自动化相关信息
 
@@ -262,7 +283,7 @@ SRRC，质检报告，CE。
 - SMA外置天线，可管理配电箱外的Zigbee & Thread子设备。
 - 2.4G & 5GHz双频Wi-Fi 6，连接更稳定。
 - Zigbee网关 + Thread Border Router双协议。
-- 可作为Matter Bridge / Matter Controller接入第三方 Matter 生态。
+- 可作为 Matter Controller 接入第三方 Matter 设备。
 - RS485有线连接 Aqara RS-485 子设备（支持连接32个Aqara RS-485 子设备）。
 
 ### 产品图/产品卖点海报
