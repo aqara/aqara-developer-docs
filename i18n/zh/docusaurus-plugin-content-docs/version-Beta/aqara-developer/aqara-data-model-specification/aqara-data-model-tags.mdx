@@ -86688,7 +86688,7 @@ Zoom：目标光学变焦倍率。1.0 为最宽视野。
     <tr>
       <td>0x5102</td>
       <td><a href="#ref_SmartWakeEnabled">SmartWakeEnabled</a></td>
-      <td>智能唤醒使能</td>
+      <td>靠近智能唤醒使能</td>
       <td>O</td>
     </tr>
     <tr>
@@ -89563,9 +89563,9 @@ TriggerWeatherUpdate Command 的参数结构体。
   </tbody>
 </table>
 
-#### SmartWakeEnabled Trait（智能唤醒使能） {#ref_SmartWakeEnabled}
+#### SmartWakeEnabled Trait（靠近智能唤醒使能） {#ref_SmartWakeEnabled}
 
-启用或禁用智能唤醒功能。
+启用或禁用靠近智能唤醒功能。
 
 <table>
   <thead>
@@ -145826,6 +145826,11 @@ DisplaySceneWithBrightnessAndPlaybackSpeed Command 的参数结构体。
       <td>O</td>
     </tr>
     <tr>
+      <td>0x5102</td>
+      <td><a href="#ref_SmartWakeEnabled">SmartWakeEnabled</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x5103</td>
       <td><a href="#ref_WakeSensitivity">WakeSensitivity</a></td>
       <td>O</td>
@@ -146083,6 +146088,11 @@ TriggerVoiceAssistantWake Command 的参数结构体。
     <tr>
       <td>0x5101</td>
       <td><a href="#ref_ControlScopeSetting">ControlScopeSetting</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x5102</td>
+      <td><a href="#ref_SmartWakeEnabled">SmartWakeEnabled</a></td>
       <td>O</td>
     </tr>
     <tr>
@@ -146512,6 +146522,25 @@ TriggerVoiceAssistantWake Command 的参数结构体。
       <td>1</td>
       <td>RW</td>
       <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### SmartWakeEnabled Trait {#ref_VoiceAssistantSmartWakeEnabled}
+
+靠近智能唤醒使能。该 Trait 在本 Function 中复用，完整定义请参见 [ScreenDisplay](#ref_Aqara_Spec_ScreenDisplay) Function 下的 [SmartWakeEnabled](#ref_SmartWakeEnabled)。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x5102</td>
+      <td>SmartWakeEnabled</td>
     </tr>
   </tbody>
 </table>
