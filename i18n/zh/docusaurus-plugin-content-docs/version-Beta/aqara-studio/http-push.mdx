@@ -62,11 +62,24 @@ Aqara Studio 会向接收端发送以下几类消息：
 
 ## 在 Aqara Studio 配置消息推送
 
-1. 登录 Aqara Studio，从侧边栏进入 **开发者** 页面。找到 **开放 API 与 MCP 访问** 区域，选择 **消息推送** 按钮。
+### 前提条件
 
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/HTTPPush-Click.png" alt="在 Aqara Studio 配置消息推送" />
+请参考 [插件市场](./plugin-center.mdx) 文档：
+1. 前往 [Aqara Builder - 插件](https://builder.aqara.com/plugin-store) 获取 `HTTP 推送服务` 插件。
+2. 将其分配到 Aqara Studio。
+3. 并前往 Aqara Studio 的 **插件中心** 安装该插件。
 
-2. 在弹窗中填写并保存如下信息：
+### 流程
+
+1. 登录 Aqara Studio，从侧边栏进入 **插件中心** 页面。找到 **HTTP 推送服务** 插件，点击 **配置服务** 按钮。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/HTTPPushService-ClickConfigureService.png" alt="在HTTP 推送服务插件单击配送服务" />
+
+2. 在弹窗中单击 **新建服务** 按钮。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/HTTPPushService-ClickAddService.png" alt="在弹窗中点击新建服务" />
+
+3. 在弹窗中填写并保存如下信息：
 
     <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/HTTPPush-Configure.png" alt="在 Aqara Studio 配置消息推送" style={{width: '60%'}} />
 
@@ -80,12 +93,17 @@ Aqara Studio 会向接收端发送以下几类消息：
       </thead>
       <tbody>
         <tr>
+          <td>名称</td>
+          <td>否</td>
+          <td>传入此服务的名称</td>
+        </tr>
+        <tr>
           <td>推送地址（Push URL）</td>
           <td>是</td>
           <td>传入您用于接收推送的地址，请确保该地址满足<a href="#接收端要求">接收端要求</a>。</td>
         </tr>
         <tr>
-          <td>响应校验规则</td>
+          <td>响应校验</td>
           <td>是</td>
           <td>
             您可以选择响应校验规则，支持如下：
@@ -98,21 +116,69 @@ Aqara Studio 会向接收端发送以下几类消息：
           </td>  
         </tr>
         <tr>
-          <td>消息订阅模式</td>
+          <td>设置设备作用范围</td>
           <td>是</td>
           <td>
-            您可以选择消息订阅模式，支持如下：<br/>
+            您可以选择设备作用范围，支持如下：<br/>
             <ul>
-                <li>自主订阅：选择需要订阅的事件类型。若 Aqara Studio 更新版本后新增了对象事件，您需要手动选择才能订阅新事件。<br/></li>
-                <li>全订阅：订阅所有事件类型。若 Aqara Studio 更新版本后新增了对象事件，您会自动订阅新事件。<br /><strong>注意</strong>：接收端必须允许未知的 `data.eventType` 和兼容新增的 `data` 结构；可记录并忽略尚未支持的事件，不应因未知事件拒绝整个请求。<br/></li>
+                <li>所有设备：推送所有设备的数据。</li>
+                <li>自定义范围：按设备协议、设备类型和所属空间筛选，推送符合条件的设备数据。</li>
             </ul>
-            更多说明见 <a href="#订阅与默认推送规则">订阅与默认推送规则</a>
           </td>
         </tr>
         <tr>
-          <td>推送事件类型</td>
-          <td>否</td>
-          <td>仅当 <em>消息订阅模式</em> 为 <em>自主订阅</em> 时，您可以勾选需要订阅的事件类型。</td>
+          <td>事件类型</td>
+          <td>是</td>
+          <td>
+            您可以选择需要订阅的推送事件类型，支持如下：<br/>
+            <ul>
+                <li>
+                  设备事件：
+                  <ul>
+                    <li>设备新增</li>
+                    <li>设备删除</li>
+                    <li>设备所属空间变化</li>
+                    <li>端点新增</li>
+                    <li>端点删除</li>
+                    <li>功能点参数变化：「功能点参数变化」同时控制功能点参数变化、点位值变化和网关命令结果。</li>
+                  </ul>
+                </li>
+                <li>
+                  空间事件：
+                  <ul>
+                    <li>空间新增</li>
+                    <li>空间更新</li>
+                    <li>空间删除</li>
+                  </ul>
+                </li>
+                <li>
+                  自动化事件：
+                  <ul>
+                    <li>自动化新增</li>
+                    <li>自动化更新</li>
+                    <li>自动化删除</li>
+                    <li>自动化所属空间变化</li>
+                    <li>自动化动作执行结果</li>
+                  </ul>
+                </li>
+                <li>
+                  场景事件：
+                  <ul>
+                    <li>场景新增</li>
+                    <li>场景更新</li>
+                    <li>场景删除</li>
+                    <li>场景所属空间变化</li>
+                    <li>场景动作执行结果</li>
+                  </ul>
+                </li>
+                <li>
+                  告警事件：
+                  <ul>
+                    <li>原始告警</li>
+                  </ul>
+                </li>
+            </ul>
+          </td>
         </tr>
         <tr>
           <td>固定 Header</td>
@@ -139,6 +205,10 @@ Aqara Studio 会向接收端发送以下几类消息：
         </tr>
       </tbody>
     </table>
+
+4. 保存成功后，新增的服务会出现在 **HTTP 推送服务** 列表中。在该服务的 **状态** 列点击启用按钮。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/HTTPPushService-EnableService.png" alt="保存成功后，点击启用服务" />
 
 ## Webhook 验证
 
@@ -314,25 +384,6 @@ Studio 在 2 秒内无法建立连接会判定该次请求失败；单次 HTTP �
 `X-Studio-Delivery-Id` 是每次逻辑投递的 UUID，重试保持不变。正文 `msgId` 仅用于业务追踪，不能代替幂等键。开启签名时，建议使用 `(X-Studio-App-Key, X-Studio-Delivery-Id)` 作为持久化联合唯一键。未开启签名且同一接收服务对接多个 Studio 实例时，应增加双方约定的固定实例标识 Header，并与 Delivery-Id 组合使用。幂等记录与业务结果/可靠入库任务应在一个事务内落地，再确认成功。网络超时可能发生在第三方已处理之后。
 
 这是实时 best-effort，不保证全部到达，不补发历史，也不保证到达或处理顺序。队列溢出或 endpoint 暂停期间的消息可能丢失；需要状态完整性的第三方应结合现有查询接口做周期性校准。协议不要求额外的补偿确认握手。
-
-## 订阅与默认推送规则
-
-启用 HTTP Push 后，消息的推送行为遵循如下规则，无需全部事件手动勾选：
-
-| 类别 | 规则说明 |
-| --- | --- |
-| `DEVICE_ADDED` / `DEVICE_REMOVED` | 默认发送，始终推送，配置无法关闭，不受其他订阅项限制 |
-| `TraitValueUpdate` | 设备点位数值变化；归属于“设备数据与结构事件”组合选项，默认开启 |
-| `DEVICE_ENDPOINT_ADDED` / `DEVICE_ENDPOINT_REMOVED` | 与 `TraitValueUpdate` 共用“设备数据与结构事件”组合项，暂不支持独立订阅，默认开启 |
-| `DEVICE_TRAIT_PARAMETER_UPDATE` | 亦与“设备数据与结构事件”组合项共用，默认开启 |
-| 可配置对象事件 | 当前支持逐项勾选的 8 个对象事件，默认全选，可全部取消 |
-| 告警事件 `AlarmEvent` | 默认关闭，可选启用 |
-
-:::tip
-- “全订阅”模式不仅覆盖当前全部对象事件，也会自动包含未来新增的对象事件；接收端应做好对未知事件类型和新数据结构的兼容（记录并忽略未支持事件，而非因未知事件拒绝整个请求）。
-- 即使取消所有可选项，`DEVICE_ADDED` 和 `DEVICE_REMOVED` 仍会推送。
-- 若关闭 HTTP Push，所有事件推送均会停止。
-:::
 
 ## 接收端实现建议
 
