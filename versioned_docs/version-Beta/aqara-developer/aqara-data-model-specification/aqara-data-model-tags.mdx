@@ -1984,6 +1984,13 @@ Special types: Root, Public. They correspond to the Root Endpoint and Public End
       <td>O</td>
       <td></td>
     </tr>
+    <tr>
+      <td>0x000A</td>
+      <td>Light (Light)</td>
+      <td><a href="#ref_Aqara_Spec_LightBoxManagement">LightBoxManagement</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
   </tbody>
 </table>
 
@@ -2730,6 +2737,13 @@ AirConditioner and SingleSetpointAC both implement `Output` and `HeaterCooler`; 
       <td>0x0039</td>
       <td>Panel (Panel)</td>
       <td><a href="#ref_Aqara_Spec_ScreenUserInterface">ScreenUserInterface</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0039</td>
+      <td>Panel (Panel)</td>
+      <td><a href="#ref_Aqara_Spec_ZigbeeSubscribe">ZigbeeSubscribe</a></td>
       <td>O</td>
       <td></td>
     </tr>
@@ -86789,6 +86803,18 @@ This Function also carries the standby, screensaver and dark screen configuratio
       <td>Icon resource version</td>
       <td>O</td>
     </tr>
+    <tr>
+      <td>0x529E</td>
+      <td><a href="#ref_ScreenShape">ScreenShape</a></td>
+      <td>Screen shape</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x529F</td>
+      <td><a href="#ref_ScreenResolution">ScreenResolution</a></td>
+      <td>Screen resolution</td>
+      <td>O</td>
+    </tr>
   </tbody>
 </table>
 
@@ -86850,6 +86876,64 @@ This Function also carries the standby, screensaver and dark screen configuratio
 </table>
 
 ### Data Types
+
+##### ScreenShapeEnum8 Type {#ref_ScreenShapeEnum8}
+
+This enumeration defines the valid values of the Present Value of the ScreenShape Trait.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>Rectangle</td>
+      <td>Rectangle, including square and rectangular screens</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Round</td>
+      <td>Round screen</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ScreenResolutionStructure Type {#ref_ScreenResolutionStructure}
+
+This structure defines the physical resolution of the screen, with width and height in pixels.
+
+<table>
+  <thead>
+    <tr>
+      <th>Struct Member No.</th>
+      <th>Field Name</th>
+      <th>Type</th>
+      <th>Mandatory</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Width</td>
+      <td>uint16</td>
+      <td>M</td>
+      <td>Screen width in pixels.</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Height</td>
+      <td>uint16</td>
+      <td>M</td>
+      <td>Screen height in pixels.</td>
+    </tr>
+  </tbody>
+</table>
 
 ##### ScreensaverStyleEnum32 Type {#ref_ScreensaverStyleEnum32}
 
@@ -87562,6 +87646,16 @@ This Zigbee structure is used to identify the target device associated with the 
       <td><a href="#ref_IconResourceVersion">IconResourceVersion</a></td>
       <td>O</td>
     </tr>
+    <tr>
+      <td>0x529E</td>
+      <td><a href="#ref_ScreenShape">ScreenShape</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x529F</td>
+      <td><a href="#ref_ScreenResolution">ScreenResolution</a></td>
+      <td>O</td>
+    </tr>
   </tbody>
 </table>
 
@@ -87670,6 +87764,98 @@ Indicates whether the screen device supports the Theme Square function. `true` m
       <td></td>
       <td>0</td>
       <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### ScreenShape Trait {#ref_ScreenShape}
+
+Indicates the physical shape of the device screen. It can be used to filter and match compatible screen theme packages.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x529E</td>
+      <td>ScreenShape</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_ScreenShapeEnum8">ScreenShapeEnum8</a></td>
+      <td>0: Rectangle (including square and rectangular screens); 1: Round (round screen)</td>
+      <td></td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### ScreenResolution Trait {#ref_ScreenResolution}
+
+Indicates the physical resolution of the device screen, covering both width and height in pixels. It can be used for UI adaptation, theme package matching, and dimension calculation for image or video rendering.
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x529F</td>
+      <td>ScreenResolution</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_ScreenResolutionStructure">ScreenResolutionStructure</a></td>
+      <td></td>
+      <td></td>
+      <td>RV</td>
       <td>O</td>
     </tr>
   </tbody>

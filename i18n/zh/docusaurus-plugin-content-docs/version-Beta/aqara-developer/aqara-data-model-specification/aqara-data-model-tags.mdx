@@ -1984,6 +1984,13 @@ Device Type 用于描述 Endpoint 的设备类型，一个 Device 可以由一�
       <td>O</td>
       <td></td>
     </tr>
+    <tr>
+      <td>0x000A</td>
+      <td>Light（灯）</td>
+      <td><a href="#ref_Aqara_Spec_LightBoxManagement">LightBoxManagement</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
   </tbody>
 </table>
 
@@ -2730,6 +2737,13 @@ AirConditioner 与 SingleSetpointAC 都实现 `Output` 和 `HeaterCooler`，区�
       <td>0x0039</td>
       <td>Panel（面板）</td>
       <td><a href="#ref_Aqara_Spec_ScreenUserInterface">ScreenUserInterface</a></td>
+      <td>O</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>0x0039</td>
+      <td>Panel（面板）</td>
+      <td><a href="#ref_Aqara_Spec_ZigbeeSubscribe">ZigbeeSubscribe</a></td>
       <td>O</td>
       <td></td>
     </tr>
@@ -86789,6 +86803,18 @@ Zoom：目标光学变焦倍率。1.0 为最宽视野。
       <td>图标资源版本</td>
       <td>O</td>
     </tr>
+    <tr>
+      <td>0x529E</td>
+      <td><a href="#ref_ScreenShape">ScreenShape</a></td>
+      <td>屏幕形状</td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x529F</td>
+      <td><a href="#ref_ScreenResolution">ScreenResolution</a></td>
+      <td>屏幕分辨率</td>
+      <td>O</td>
+    </tr>
   </tbody>
 </table>
 
@@ -86850,6 +86876,64 @@ Zoom：目标光学变焦倍率。1.0 为最宽视野。
 </table>
 
 ### 数据类型
+
+##### ScreenShapeEnum8 Type {#ref_ScreenShapeEnum8}
+
+该枚举定义 ScreenShape Trait 的 Present Value 有效取值。
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x00</td>
+      <td>Rectangle</td>
+      <td>矩形，包括正方形和长方形屏幕</td>
+    </tr>
+    <tr>
+      <td>0x01</td>
+      <td>Round</td>
+      <td>圆形屏幕</td>
+    </tr>
+  </tbody>
+</table>
+
+##### ScreenResolutionStructure Type {#ref_ScreenResolutionStructure}
+
+该结构体定义屏幕物理分辨率，宽度和高度均以像素为单位。
+
+<table>
+  <thead>
+    <tr>
+      <th>结构体成员序号</th>
+      <th>字段名</th>
+      <th>类型</th>
+      <th>必须</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Width</td>
+      <td>uint16</td>
+      <td>M</td>
+      <td>屏幕宽度，单位为像素。</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Height</td>
+      <td>uint16</td>
+      <td>M</td>
+      <td>屏幕高度，单位为像素。</td>
+    </tr>
+  </tbody>
+</table>
 
 ##### ScreensaverStyleEnum32 Type {#ref_ScreensaverStyleEnum32}
 
@@ -87562,6 +87646,16 @@ TriggerWeatherUpdate Command 的参数结构体。
       <td><a href="#ref_IconResourceVersion">IconResourceVersion</a></td>
       <td>O</td>
     </tr>
+    <tr>
+      <td>0x529E</td>
+      <td><a href="#ref_ScreenShape">ScreenShape</a></td>
+      <td>O</td>
+    </tr>
+    <tr>
+      <td>0x529F</td>
+      <td><a href="#ref_ScreenResolution">ScreenResolution</a></td>
+      <td>O</td>
+    </tr>
   </tbody>
 </table>
 
@@ -87670,6 +87764,98 @@ TriggerWeatherUpdate Command 的参数结构体。
       <td></td>
       <td>0</td>
       <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### ScreenShape Trait（屏幕形状） {#ref_ScreenShape}
+
+表示设备屏幕的物理形状，可用于筛选和匹配适配的屏幕主题包。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x529E</td>
+      <td>ScreenShape</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_ScreenShapeEnum8">ScreenShapeEnum8</a></td>
+      <td>0：Rectangle（矩形，包括正方形和长方形屏幕）；1：Round（圆形屏幕）</td>
+      <td></td>
+      <td>RVW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### ScreenResolution Trait（屏幕分辨率） {#ref_ScreenResolution}
+
+表示设备屏幕的物理分辨率，包含宽度和高度两个维度，单位为像素。可用于 UI 适配、主题包匹配以及图片或视频渲染尺寸计算。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x529F</td>
+      <td>ScreenResolution</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td><a href="#ref_ScreenResolutionStructure">ScreenResolutionStructure</a></td>
+      <td></td>
+      <td></td>
+      <td>RV</td>
       <td>O</td>
     </tr>
   </tbody>
