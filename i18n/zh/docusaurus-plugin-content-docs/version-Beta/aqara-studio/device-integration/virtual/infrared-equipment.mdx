@@ -1,15 +1,86 @@
 ---
 title: "红外设备接入"
-description: "本文档将介绍如何将红外设备集成到 Aqara Studio，帮助用户通过智慧边端 M300 实现对红外设备的便捷管理与控制。"
-keywords: ["Aqara 文档", "Aqara Studio", "设备接入", "虚拟设备", "红外设备接入", "infrared equipment"]
+description: "本文说明如何将本体红外设备和虚拟红外设备接入 Aqara Studio，包括码库匹配、红外学习和关联网关。"
+keywords: ["Aqara 文档", "Aqara Studio", "设备接入", "红外设备接入", "本体红外设备", "虚拟红外设备", "红外学习"]
 ---
 # 红外设备接入
 
 本文档将介绍如何将红外设备集成到 Aqara Studio，帮助用户通过智慧边端 M300 实现对红外设备的便捷管理与控制。
 
-## 支持类型
+红外设备分为 **[本体红外设备](#本体红外设备)** 和 **[虚拟红外设备](#虚拟红外设备)** 两种类型。
+- **本体红外设备**：有真实设备作为载体，有真实的设备 ID，一般是支持红外功能的网关。
+    - 网关（带红外功能）：自身既作为红外设备下发后的承载设备，实际控制是网关发射红外码去控制相关红外接收器，同时也是红外设备。
+- **虚拟红外设备**：依靠网关作为物理载体，本身没有真实设备作为载体，只存储于支持红外功能的设备之中（网关）。
 
-当前 Aqara Studio 支持以下类型的红外设备：
+## 本体红外设备
+
+### 开始红外匹配
+
+1. 在左侧侧边栏点击进入**设备管理**页面。在左侧 **协议和设备** 展开 **Aqara Hub**，进入待启用红外功能的本体红外设备（如网关）的详情页，点击 **更多设置** 按钮。   
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-AqaraHubDeviceMoreSettings.png" alt="找到待启用红外功能的本体红外设备" /> 
+
+2. 进入 **设备配置** 标签页，在 **红外匹配** 区域点击 **开始匹配**。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-StartIRMatching.png" alt="" />
+
+3. 选择设备 **类型**（如空调或热水器等）和 **品牌**，并点击 **下一步**。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-SelectDeviceTypeAndBrand.png" alt="选择设备类型和品牌" /> 
+
+4. Aqara Studio 会开始下载该品牌的该类型设备的所有码库。 
+
+### 匹配码库（本体）
+
+5. 下载完成后，选择适用的码库。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-SelectCodeLibrary.png" alt="选择码库" /> 
+
+6. 单击一个红外指令，确认网关能否控制所选品牌和类型的设备。
+
+    若设备响应，则说明该指令可用于控制该设备，单击**有响应**按钮。   
+
+    若设备无响应，则说明该指令不可用于控制该设备，单击**无响应**按钮。   
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-TestCodesForIRDevice.png" alt="测试红外指令" />
+
+### 红外学习（本体）
+
+7. 除了使用上述预设的红外码库外，若设备有更多红外功能点，可通过 **红外学习功能** 新增所需功能点。
+
+    单击 **添加功能点** 按钮，打开 **添加按键** 弹窗。
+
+    ![单击添加功能点按钮](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-AddIRFunctionPoints.png)   
+
+    在弹窗中定义该功能点的 **名称**，并将所选品牌和类型的设备遥控器对着 **此本体红外设备**，按下遥控器上的按键。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-AddKeyPopup-new-1.png" style={{ width: '60%' }} />
+
+    学习成功后，弹窗会提示 **学习成功**。单击 **确认** 按钮，完成添加。   
+
+    新增功能点会出现在 **红外学习功能** 区域。
+
+### 完成本体红外设备接入
+
+8. 完成 [红外码库匹配](#匹配码库本体) 和 [添加完所有红外功能点](#红外学习本体) 后，单击 **确认** 按钮，完成本体红外设备接入流程。
+
+    ![确认完成红外码库匹配和红外学习](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-ConfirmAddition-new.png)
+
+9. 此时，返回该本体红外设备的 **更多设置 > 设备配置** 标签页，您可以在 **红外匹配** 区域，看到已成功匹配的红外码库。
+
+    ![确认完成红外码库匹配和红外学习](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-CheckTheMatchIRCodeLibrary.png	)
+
+10. 切换到该设备的 **更多设置 > 设备详情** 标签页。在 **指令控制（Command）** 区域，您可以看到已匹配红外码库中的指令，并可在此控制该红外设备。
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-FindNewIRCommands.png" alt="查看指令控制" />
+
+11. 回到 **设备管理** 页面，您可以看到 **功能点** 列表新增了您自定义的红外功能点（trait），也可以在此控制该红外设备。
+
+## 虚拟红外设备    
+    
+### 支持类型
+
+当前 Aqara Studio 支持以下类型的虚拟红外设备：
 - 电视
 - 盒子
 - DVD 播放器
@@ -23,7 +94,7 @@ keywords: ["Aqara 文档", "Aqara Studio", "设备接入", "虚拟设备", "红�
 - 热水器
 - 自定义
 
-## 创建红外设备
+### 创建虚拟红外设备
 
 1. 在左侧侧边栏点击进入**设备管理**页面。在左侧 **协议和设备** 单击 **...** 按钮，选择 **添加协议**。   
     <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/Devices-AddProtocol.png" alt="添加协议" /> 
@@ -36,39 +107,51 @@ keywords: ["Aqara 文档", "Aqara Studio", "设备接入", "虚拟设备", "红�
 5. 选择该设备的**红外设备类型**，及其所属品牌。    
     ![选择红外设备类型](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-SelectTypeandBrand.png)
 
-    若该设备的类型未在列表中或为自定义设备，请选择**自定义**。随后点击**下一步**，进入 [红外学习](#红外学习) 流程。
+    若该设备的类型未在列表中或为自定义设备，请选择**自定义**。随后点击**下一步**，进入 [红外学习](#红外学习虚拟) 流程。
     ![选择自定义设备类型](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-CustomDevice.png)
 
 6. Aqara Studio 会开始下载该品牌的该类型设备的所有码库。 
 
-## 匹配码库
+### 匹配码库（虚拟）
 
-7. 下载完成后，选择适用的码库，并选择**调试网关或设备**（用于发送红外指令控制待接入的红外设备，如智慧边端 M300）。
+7. 下载完成后，选择适用的码库，并选择 **调试网关或设备**（用于发送红外指令控制待接入的红外设备，如智慧边端 M300）。
+
     ![选择码库和调试网关](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-SelectCodesandGateway.png)
-8. 单击一个红外指令，上述**调试网关或设备**会**闪烁蓝灯**。观察待接入的红外设备是否响应。
+
+8. 单击一个红外指令，上述 **调试网关或设备** 会 **闪烁蓝灯**。观察待接入的红外设备是否响应。
+
     若设备响应，则说明该指令可用于控制该红外设备，单击**有响应**按钮。   
+
     若设备无响应，则说明该指令不可用于控制该红外设备，单击**无响应**按钮。   
+
     ![测试红外指令](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-TestCodes.png)
 
-### 红外学习
+### 红外学习（虚拟）
 
-9. 除了使用上述预设的红外码库外，若设备有更多红外功能点，可通过**红外学习**功能新增所需功能点。
-    单击**添加功能点**按钮，打开**添加按键**弹窗。
+9. 除了使用上述预设的红外码库外，若设备有更多红外功能点，可通过 **红外学习** 功能新增所需功能点。
+
+    单击 **添加功能点** 按钮，打开 **添加按键** 弹窗。
+
     ![单击添加功能点按钮](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-AddFunctionPoint.png)   
     
-    在弹窗中定义该功能点的**名称**以及**设备类型**，并将待接入红外设备的遥控器对着**调试网关或设备**，按下遥控器上的按键。    
+    在弹窗中定义该功能点的 **名称** 以及 **设备类型**，并将待接入红外设备的遥控器对着 **调试网关或设备**，按下遥控器上的按键。    
+
     <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-AddKeyPopup-1.png" style={{ width: '60%' }} />
 
-    学习成功后，弹窗会提示**学习成功**。单击**确认**按钮，完成添加。   
+    学习成功后，弹窗会提示 **学习成功**。单击 **确认** 按钮，完成添加。   
+
     <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-StudySuccess.png" style={{ width: '60%' }} />
 
-    新增功能点会出现在**红外学习功能**区域。   
+    新增功能点会出现在 **红外学习功能** 区域。
+   
     ![新增功能点](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-NewPoints.png)
 
-## 完成设备接入
+### 完成虚拟红外设备接入
 
-10. 完成 [红外码库匹配](#匹配码库) 和 [添加完所有红外功能点](#红外学习) 后，单击**确认**按钮，完成设备接入流程。
+10. 完成 [红外码库匹配](#匹配码库虚拟) 和 [添加完所有红外功能点](#红外学习虚拟) 后，单击 **确认** 按钮，完成虚拟红外设备接入流程。
+
     ![确认完成红外码库匹配和红外学习](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-ConfirmAddition.png)
+
 11. 此时，您将在左侧 **协议和设备** 的 `Virtual` 节点下，以及该 `Virtual` 管理页面的设备列表中，看到已成功添加的设备。
 
     :::tip
@@ -77,9 +160,9 @@ keywords: ["Aqara 文档", "Aqara Studio", "设备接入", "虚拟设备", "红�
 
     ![返回设备详情](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-CheckAddedDevice.png)
 
-## 关联网关
+### 关联网关
 
-完成上述设备接入和红外指令添加后，并不意味着您可以立即控制此设备。您还需要将待接入的红外设备与**调试网关或设备**连接，流程如下：
+完成上述设备接入和红外指令添加后，并不意味着您可以立即控制此设备。您还需要将待接入的红外设备与 **调试网关或设备** 连接，流程如下：
 1. 在左侧 **协议和设备** 的 `Virtual` 节点下，选择上述已添加的设备，单击 **设备详情**。   
 
     ![查看设备详情](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/IR-CheckDeviceDetails.png)
