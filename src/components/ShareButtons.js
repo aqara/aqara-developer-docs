@@ -18,7 +18,7 @@ import {
   WhatsappIcon,
 } from 'react-share';
 
-const SITE_DOMAIN = 'https://dev-wiki.aqara.com'; 
+const SITE_DOMAIN = 'https://docs.aqara.com'; 
 
 function ShareButtons({ title }) {
   const location = useLocation();

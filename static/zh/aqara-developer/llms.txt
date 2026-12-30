@@ -5,6 +5,7 @@
 - 概览: https://docs.aqara.com/zh/docs/aqara-developer/introduction
 - AIOT API 简介: https://docs.aqara.com/zh/docs/aqara-developer/aiot-api/introduction
 - 简介: https://docs.aqara.com/zh/docs/aqara-developer/data-export-api/introduction
+- Aqara 物模型标签: https://docs.aqara.com/zh/docs/aqara-developer/aqara-data-model-specification/aqara-data-model-tags
 
 ## 侧边栏收录的全部文档
 - 概览: https://docs.aqara.com/zh/docs/aqara-developer/introduction

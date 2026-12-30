@@ -5,6 +5,7 @@
 - Overview: https://docs.aqara.com/docs/aqara-life/overview
 
 ## All sidebar-listed docs
+- DIA Toolchain User Journey: https://docs.aqara.com/docs/aqara-builder/dia-toolchain-user-journey
 - Overview: https://docs.aqara.com/docs/aqara-life/overview
 - Feature Overview: https://docs.aqara.com/docs/aqara-life/feature-overview
 - Life Agent: https://docs.aqara.com/docs/aqara-life/life-agent/overview

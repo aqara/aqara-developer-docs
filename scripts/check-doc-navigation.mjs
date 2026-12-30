@@ -9,7 +9,7 @@ import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 
 const require = createRequire(import.meta.url);
-const {PRODUCT_CONFIG} = require('../plugins/llms-generator/generator.cjs');
+const {discoverProducts} = require('../plugins/llms-generator/generator.cjs');
 
 export async function checkDocNavigation(root) {
   let checks = 0;
@@ -143,21 +143,39 @@ export async function checkDocNavigation(root) {
   const cached = '- Guide: https://docs.aqara.com/zh/docs/aqara-studio/ai-agent-device-onboarding';
   ok(cached !== formatLlmsForSite(cached, sites[1]), 'Cached production links must be rebased on preview');
 
+  const products = await discoverProducts(root);
+  ok(products.some(product => product.slug === 'aqara-builder'), 'Builder must be discovered from the Docs dropdown');
+  ok(products.some(product => product.slug === 'aqara-space'), 'Space must be discovered from the Docs dropdown');
+
   for (const locale of ['en', 'zh']) {
     const prefix = locale === 'zh' ? 'zh/' : '';
-    for (const product of [null, ...PRODUCT_CONFIG]) {
+    for (const product of [null, ...products]) {
       const path = `static/${prefix}${product ? `${product.slug}/` : ''}llms.txt`;
       const content = await readFile(resolve(root, path), 'utf8');
       const links = [...content.matchAll(/^- .+:[ \t]+(\S+)/gm)].map(match => match[1]);
-      ok(links.length > 0 && links.every(href => href.startsWith('/') && !href.startsWith('//')), `Nonportable links in ${path}`);
+      ok(
+        links.length > 0 && links.every(href =>
+          (href.startsWith('/') && !href.startsWith('//')) ||
+          href.startsWith('https://docs.aqara.com/'),
+        ),
+        `Nonportable links in ${path}`,
+      );
       equal(llmsMatchesLocale(content, locale, sites[1]), true);
       const copied = formatLlmsForSite(content, sites[1]);
       ok(!copied.includes('https://docs.aqara.com'), 'Copy must not hardcode production');
       ok(!content.includes('javascript-for-'), 'Merged references should not be indexed');
+      ok(!content.includes('wall-switch-pr200k'), 'Draft docs must not be indexed');
+      ok(!content.includes('panel-hub-gx200s'), 'Draft docs must not be indexed');
       if (product?.slug === 'aqara-studio') {
         for (const name of ['ai-agent-device-onboarding', 'unified-protocol-script', 'protocol-script-mcp-api']) {
           ok(content.includes(`/docs/aqara-studio/${name}`), `Missing primary script document ${name}`);
         }
+      }
+      if (product?.slug === 'aqara-life' || product?.slug === 'aqara-space') {
+        ok(
+          content.includes('/docs/aqara-builder/dia-toolchain-user-journey'),
+          `Missing DIA journey link in ${path}`,
+        );
       }
     }
   }

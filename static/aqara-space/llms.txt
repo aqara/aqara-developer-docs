@@ -1,0 +1,12 @@
+# Aqara Space
+> Aqara Space documentation for installer deployment, device onboarding, and delivery acceptance.
+
+## Recommended starting points
+- Overview: https://docs.aqara.com/docs/aqara-space/overview
+- Space App User Guide: https://docs.aqara.com/docs/aqara-space/user-guide
+
+## All sidebar-listed docs
+- DIA Toolchain User Journey: https://docs.aqara.com/docs/aqara-builder/dia-toolchain-user-journey
+- Overview: https://docs.aqara.com/docs/aqara-space/overview
+- Space App User Guide: https://docs.aqara.com/docs/aqara-space/user-guide
+
