@@ -22916,6 +22916,12 @@ The client should determine the current controllability and operation stage of t
       <td>O</td>
     </tr>
     <tr>
+      <td>0x529D</td>
+      <td><a href="#ref_AutomaticTravelCalibration">AutomaticTravelCalibration</a></td>
+      <td>Automatic travel calibration after manual calibration</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x504A</td>
       <td><a href="#ref_MotorMappingExchanged">MotorMappingExchanged</a></td>
       <td>Motor mapping exchanged</td>
@@ -25469,6 +25475,7 @@ This attribute should report the child endpoints currently allocated in the conf
 This Trait indicates the current auto calibration mode state of the device.
 
 `NormalMode` indicates the normal control state; `CalibrationMode` indicates being in the calibration process. When in a calibration-related mode, some regular control behaviors may be restricted.
+This Trait describes the current mode and does not indicate whether the device supports automatic travel calibration after manual calibration is completed; that capability is indicated by [AutomaticTravelCalibration](#ref_AutomaticTravelCalibration).
 
 <table>
   <thead>
@@ -25525,6 +25532,53 @@ This Trait indicates the current auto calibration mode state of the device.
       <td></td>
       <td>0</td>
       <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### AutomaticTravelCalibration Trait {#ref_AutomaticTravelCalibration}
+
+This Trait indicates whether the device supports automatic travel calibration after manual calibration is completed. When the device supports this feature, ManualCalibration should also be supported; after CommitManualCalibration succeeds, the device should perform automatic travel calibration.
+This Trait is a capability flag and does not indicate whether automatic calibration is currently in progress; the current calibration mode is indicated by [AutoCalibration](#ref_AutoCalibration).
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x529D</td>
+      <td>AutomaticTravelCalibration</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Parameters
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>boolean</td>
+      <td></td>
+      <td>0</td>
+      <td>R</td>
       <td>O</td>
     </tr>
   </tbody>
@@ -28448,7 +28502,9 @@ If the open/close key calibration records are incomplete, the command should fai
 The device should only process this command in manual calibration mode.
 
 * If the device is not in manual calibration mode: return a "not in manual calibration mode" semantic error.
-* If in manual calibration mode and the open/close temporary records are complete: the device should persist the calibration records, exit manual calibration mode, and update EnhanceMode (clear bit0, set bit1/bit2).
+* If in manual calibration mode and the open/close temporary records are complete: the device should exit manual calibration mode.
+* If the device supports `AutomaticTravelCalibration`: after the command succeeds, the device should perform automatic travel calibration; before automatic calibration is completed, bit0 of EnhanceMode should be 1, indicating that calibration has not yet finished.
+* If the device does not support `AutomaticTravelCalibration`: the device should persist the calibration records and update EnhanceMode (clear bit0, set bit1/bit2).
 * If the temporary records are incomplete: the device should return a "missing calibration records" semantic error, and should not persist the temporary records; it should exit manual calibration mode and clear bit0 to ensure a predictable state.
 
 This Command has no parameters.

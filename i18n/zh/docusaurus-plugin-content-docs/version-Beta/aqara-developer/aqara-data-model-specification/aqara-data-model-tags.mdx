@@ -22916,6 +22916,12 @@ P2P动态趣图状态开关
       <td>O</td>
     </tr>
     <tr>
+      <td>0x529D</td>
+      <td><a href="#ref_AutomaticTravelCalibration">AutomaticTravelCalibration</a></td>
+      <td>自动找回手动校准行程</td>
+      <td>O</td>
+    </tr>
+    <tr>
       <td>0x504A</td>
       <td><a href="#ref_MotorMappingExchanged">MotorMappingExchanged</a></td>
       <td>电机映射交换</td>
@@ -25469,6 +25475,7 @@ Present Value 为 `true` 时，设备应按 TravelCalibrationReminder 及 Travel
 该 Trait 指示设备当前自动校准模式状态。
 
 `NormalMode` 表示正常控制状态；`CalibrationMode` 表示处于校准流程。处于校准相关模式时，部分常规控制行为可能受限。
+此 Trait 描述当前模式，不表示设备是否支持手动校准完成后的自动行程校准；该能力由 [AutomaticTravelCalibration](#ref_AutomaticTravelCalibration) 表示。
 
 <table>
   <thead>
@@ -25525,6 +25532,53 @@ Present Value 为 `true` 时，设备应按 TravelCalibrationReminder 及 Travel
       <td></td>
       <td>0</td>
       <td>RW</td>
+      <td>O</td>
+    </tr>
+  </tbody>
+</table>
+
+#### AutomaticTravelCalibration Trait（自动找回手动校准行程） {#ref_AutomaticTravelCalibration}
+
+该 Trait 表示设备是否支持手动校准完成后的自动行程校准。设备支持此功能时，ManualCalibration 也应受支持；CommitManualCalibration 成功后，设备应执行自动行程校准。
+此 Trait 是能力标志，不表示自动校准当前是否正在执行；当前校准模式由 [AutoCalibration](#ref_AutoCalibration) 表示。
+
+<table>
+  <thead>
+    <tr>
+      <th>Trait ID</th>
+      <th>Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x529D</td>
+      <td>AutomaticTravelCalibration</td>
+    </tr>
+  </tbody>
+</table>
+
+##### 参数
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Constraint</th>
+      <th>Default</th>
+      <th>Access</th>
+      <th>Conformance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0x0001</td>
+      <td>Present Value</td>
+      <td>boolean</td>
+      <td></td>
+      <td>0</td>
+      <td>R</td>
       <td>O</td>
     </tr>
   </tbody>
@@ -28448,7 +28502,9 @@ CurrentPositionRotationPercentage 特征的当前值以百分比表示实际俯�
 设备仅应在手动校准模式下处理该命令。
 
 * 若设备不在手动校准模式：应返回"未处于手动校准模式"语义错误。
-* 若处于手动校准模式且开/关临时记录完整：设备应持久化校准记录，退出手动校准模式，并更新 EnhanceMode（清除 bit0，置位 bit1/bit2）。
+* 若处于手动校准模式且开/关临时记录完整：设备应退出手动校准模式。
+* 若设备支持 `AutomaticTravelCalibration`：命令成功后应执行自动行程校准；自动校准完成前，EnhanceMode 的 bit0 应为 1，表示校准仍未结束。
+* 若设备不支持 `AutomaticTravelCalibration`：设备应持久化校准记录，并更新 EnhanceMode（清除 bit0，置位 bit1/bit2）。
 * 若临时记录不完整：设备应返回"缺少校准记录"语义错误，且不应持久化临时记录；应退出手动校准模式并清除 bit0，确保状态可预测。
 
 该 Command 无参数。
