@@ -1,15 +1,86 @@
 ---
 title: "Infrared Equipment"
-description: "This document introduces how to integrate infrared equipments into Aqara Studio, helping you conveniently manage and control infrared equipment via the Edge Hub M300."
-keywords: ["Aqara Docs", "Aqara Studio", "Device Integration", "Virtual Devices", "Infrared Equipment"]
+description: "This document explains how to integrate native and virtual infrared equipment into Aqara Studio, including code library matching, infrared learning, and associating a gateway."
+keywords: ["Aqara Docs", "Aqara Studio", "Device Integration", "Infrared Equipment", "Native Infrared Equipment", "Virtual Infrared Equipment", "Infrared Learning"]
 ---
 # Infrared Equipment
 
 This document introduces how to integrate infrared equipments into Aqara Studio, helping you conveniently manage and control infrared equipment via the Edge Hub M300.
 
-## Supported Types
+Infrared equipment is divided into **[native infrared equipment](#native-infrared-equipment)** and **[virtual infrared equipment](#virtual-infrared-equipment)**.
+- **Native infrared equipment**: Has a real device as the carrier and a real device ID. It is generally a gateway that supports infrared.
+    - Gateway (with infrared): It serves as the carrier after infrared equipment is delivered. In actual control, the gateway transmits infrared codes to control the related infrared receivers, and it is also infrared equipment.
+- **Virtual infrared equipment**: Relies on a gateway as the physical carrier. It has no real device of its own as a carrier, and is stored only in a device that supports infrared (the gateway).
 
-Currently, Aqara Studio supports the following types of infrared equipments:
+## Native Infrared Equipment
+
+### Start Infrared Matching
+
+1. In the left sidebar, click to enter the **Devices** page. In the left **Protocols and Devices** panel, expand **Aqara Hub**, open the details page of the native infrared equipment whose infrared function you want to enable (such as a gateway), and click the **More Settings** button.   
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-AqaraHubDeviceMoreSettings.png" alt="Find the native infrared equipment whose infrared function you want to enable" /> 
+
+2. Open the **Device Configuration** tab, and in the **IR matching** area, click **Start matching**.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-StartIRMatching.png" alt="" />
+
+3. Select the device **type** (such as an air conditioner or water heater) and **brand**, and click **Next Step**.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-SelectDeviceTypeAndBrand.png" alt="Select the device type and brand" /> 
+
+4. Aqara Studio will start downloading all code libraries for devices of this brand and type. 
+
+### Match Code Libraries (Native)
+
+5. Once the download is complete, select the applicable code library.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-SelectCodeLibrary.png" alt="Select a code library" /> 
+
+6. Click an infrared command and confirm whether the gateway can control the device of the selected brand and type.
+
+    If the device responds, this command can be used to control the device. Click the **Has Response** button.   
+
+    If the device does not respond, this command cannot be used to control the device. Click the **No Response** button.   
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-TestCodesForIRDevice.png" alt="Test an infrared command" />
+
+### Infrared Learning (Native)
+
+7. Besides using the preset infrared code libraries above, if the device has more infrared function points, you can add the required function points through the **Infrared Learning** feature.
+
+    Click the **Add function points** button to open the **Add Button** pop-up window.
+
+    ![Click the Add Function Point button](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-AddIRFunctionPoints.png)   
+
+    In the pop-up window, define the **name** of this function point, then point the remote controller of the device of the selected brand and type at **this native infrared equipment**, and press a button on the remote.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-AddKeyPopup-new-1.png" style={{ width: '60%' }} />
+
+    After successful learning, the pop-up will prompt **Functional learning successful**. Click the **Confirm** button to finish adding.   
+
+    Newly added function points will appear in the **Infrared learning function** area.
+
+### Complete Native Infrared Equipment Integration
+
+8. After completing [infrared code library matching](#match-code-libraries-native) and [adding all infrared function points](#infrared-learning-native), click the **Confirm** button to complete native infrared equipment integration.
+
+    ![Confirm completion of infrared code library matching and infrared learning](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-ConfirmAddition-new.png)
+
+9. Return to the **More Settings > Device Configuration** tab of this native infrared equipment. In the **Infrared Matching** area, you can see the infrared code library that was matched successfully.
+
+    ![Confirm completion of infrared code library matching and infrared learning](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-CheckTheMatchIRCodeLibrary.png)
+
+10. Switch to the **More Settings > Device Details** tab of this device. In the **Command Control** area, you can see the commands from the matched infrared code library, and you can control the infrared equipment here.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-FindNewIRCommands.png" alt="View command control" />
+
+11. Return to the **Devices** page. You can see that the **Point** list now includes the custom infrared function points (trait), and you can also control the infrared equipment here.
+
+## Virtual Infrared Equipment    
+    
+### Supported Types
+
+Currently, Aqara Studio supports the following types of virtual infrared equipment:
 - TV
 - Set-top box
 - DVD player
@@ -23,7 +94,7 @@ Currently, Aqara Studio supports the following types of infrared equipments:
 - Water heater
 - Custom
 
-## Create an Infrared Equipment
+### Create Virtual Infrared Equipment
 
 1. In the left sidebar, click to enter the **Devices** page. In the left **Protocols and Devices** panel, click the **...** button and select **Add Protocol**.   
     <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/Devices-AddProtocol.png" alt="Add Protocol" /> 
@@ -36,39 +107,50 @@ Currently, Aqara Studio supports the following types of infrared equipments:
 5. Select the **Infrared Equipment Type** and its brand.    
     ![Select infrared equipment type](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-SelectTypeandBrand.png)
 
-    If the device type is not in the list or is a custom device, select **Customize**. Then click **Next Step** to enter the [infrared learning process](#infrared-learning).
+    If the device type is not in the list or is a custom device, select **Customize**. Then click **Next Step** to enter the [infrared learning process](#infrared-learning-virtual).
     ![Select custom device type](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-CustomDevice.png)
 
 6. Aqara Studio will start downloading all code libraries for devices of this brand and type. 
 
-## Match Code Libraries
+### Match Code Libraries (Virtual)
 
-7. Once the download is complete, select the applicable code library, and select the **debug gateway** (used to send infrared commands to control the infrared equipment to be integrated, such as the Edge Hub M300).
+7. Once the download is complete, select the applicable code library, and select the **debug gateway or device** (used to send infrared commands to control the infrared equipment to be integrated, such as the Edge Hub M300).
+
     ![Select code library and debug gateway](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-SelectCodesandGateway.png)
-8. Click an infrared command. The **Debug Gateway** above will **flash a blue light**. Observe whether the infrared equipment to be integrated responds.
+
+8. Click an infrared command. The **debug gateway or device** above will **flash a blue light**. Observe whether the infrared equipment to be integrated responds.
+
     If the device responds, it means this command can be used to control the infrared equipment. Click the **responsive** button.   
+
     If the device does not respond, it means this command cannot be used to control the infrared equipment. Click the **No Response** button.   
+
     ![Test infrared command](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-TestCodes.png)
 
-### Infrared Learning
+### Infrared Learning (Virtual)
 
 9. Besides using the preset infrared code libraries above, if the device has more infrared function points, you can add the required function points through the **Infrared Learning** feature.
+
     Click the **Add function points** button to open the **Add Button** pop-up window.
+
     ![Click the Add Function Point button](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-AddFunctionPoint.png)   
     
-    In the pop-up window, define the **name** and **device type** of this function point, then point the remote controller of the infrared equipment at the **debug gateway**, and press a button on the remote.    
+    In the pop-up window, define the **name** and **device type** of this function point, then point the remote controller of the infrared equipment at the **debug gateway or device**, and press a button on the remote.    
+
     <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-AddKeyPopup-1.png" style={{ width: '60%' }} />
 
     After successful learning, the pop-up will prompt **Functional learning successful**. Click the **Confirm** button to finish adding.   
+
     <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-StudySuccess.png" style={{ width: '60%' }} />
 
     Newly added function points will appear in the **Infrared learning function** area.   
     ![New function point](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-NewPoints.png)
 
-## Complete Device Integration
+### Complete Virtual Infrared Equipment Integration
 
-10. After completing [infrared code library matching](#match-code-libraries) and [adding all infrared function points](#infrared-learning), click the **Confirm** button to complete the device integration process.
+10. After completing [infrared code library matching](#match-code-libraries-virtual) and [adding all infrared function points](#infrared-learning-virtual), click the **Confirm** button to complete virtual infrared equipment integration.
+
     ![Confirm completion of infrared code library matching and infrared learning](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-ConfirmAddition.png)
+
 11. At this point, you will see the successfully added device under the `Virtual` node in the left **Protocols and Devices** panel, as well as in the device list on the `Virtual` management page.
 
     :::tip
@@ -77,14 +159,14 @@ Currently, Aqara Studio supports the following types of infrared equipments:
 
     ![Return to device details](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-CheckAddedDevice.png)
 
-## Associate a Gateway
+### Associate a Gateway
 
-Completing the above device integration and infrared command addition does not mean you can immediately control this device. You still need to associate the infrared equipment to the **Debug Gateway**. The process is as follows:
+Completing the above device integration and infrared command addition does not mean you can immediately control this device. You still need to associate the infrared equipment to the **debug gateway or device**. The process is as follows:
 1. Under the `Virtual` node in the left **Protocols and Devices** panel, select the device added above and click **Device details**.   
 
     ![View device details](https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/IR-CheckDeviceDetails.png)
 
-2. Switch to the **Device Configuration** tab, find the **associated configuration**, select the  **debug gateway**, and click the **Associate** button.
+2. Switch to the **Device Configuration** tab, find the **associated configuration**, select the **debug gateway**, and click the **Associate** button.
 
     :::tip
     After associating the gateway, the infrared matching content will be automatically locked and cannot be modified again. Please confirm that the matching plan is accurate before delivery.
