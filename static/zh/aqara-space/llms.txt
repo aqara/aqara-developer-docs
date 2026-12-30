@@ -1,0 +1,12 @@
+# Aqara Space
+> 面向 Aqara Space 的文档索引，覆盖实施部署、设备入网和交付验收。
+
+## 推荐优先阅读
+- 概览: https://docs.aqara.com/zh/docs/aqara-space/overview
+- Space App 操作指南: https://docs.aqara.com/zh/docs/aqara-space/user-guide
+
+## 侧边栏收录的全部文档
+- DIA 工具链用户旅程: https://docs.aqara.com/zh/docs/aqara-builder/dia-toolchain-user-journey
+- 概览: https://docs.aqara.com/zh/docs/aqara-space/overview
+- Space App 操作指南: https://docs.aqara.com/zh/docs/aqara-space/user-guide
+

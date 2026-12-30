@@ -5,6 +5,7 @@
 - Overview: https://docs.aqara.com/docs/aqara-developer/introduction
 - Introduction: https://docs.aqara.com/docs/aqara-developer/aiot-api/introduction
 - Introduction: https://docs.aqara.com/docs/aqara-developer/data-export-api/introduction
+- Aqara Data Model Tags: https://docs.aqara.com/docs/aqara-developer/aqara-data-model-specification/aqara-data-model-tags
 
 ## All sidebar-listed docs
 - Overview: https://docs.aqara.com/docs/aqara-developer/introduction

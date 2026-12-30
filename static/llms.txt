@@ -8,7 +8,9 @@ This index is written for English docs. For Simplified Chinese docs, use the loc
 ## Product indexes
 - Aqara Studio: https://docs.aqara.com/aqara-studio/llms.txt
 - Aqara Developer: https://docs.aqara.com/aqara-developer/llms.txt
+- Aqara Builder: https://docs.aqara.com/aqara-builder/llms.txt
 - Aqara Life: https://docs.aqara.com/aqara-life/llms.txt
+- Aqara Space: https://docs.aqara.com/aqara-space/llms.txt
 - Aqara OpenLink: https://docs.aqara.com/aqara-openlink/llms.txt
 
 ## Recommended starting points
@@ -16,6 +18,12 @@ This index is written for English docs. For Simplified Chinese docs, use the loc
 - AI Native Architecture: https://docs.aqara.com/docs/aqara-studio/overview/ai-native-architecture
 - Overview: https://docs.aqara.com/docs/aqara-developer/introduction
 - Introduction: https://docs.aqara.com/docs/aqara-developer/data-export-api/introduction
+- DIA Toolchain User Journey: https://docs.aqara.com/docs/aqara-builder/dia-toolchain-user-journey
+- Builder Overview: https://docs.aqara.com/docs/aqara-builder/overview
+- DIA Toolchain User Journey: https://docs.aqara.com/docs/aqara-builder/dia-toolchain-user-journey
 - Overview: https://docs.aqara.com/docs/aqara-life/overview
-- Feature Overview: https://docs.aqara.com/docs/aqara-life/feature-overview
+- DIA Toolchain User Journey: https://docs.aqara.com/docs/aqara-builder/dia-toolchain-user-journey
+- Overview: https://docs.aqara.com/docs/aqara-space/overview
+- Overview: https://docs.aqara.com/docs/aqara-openlink/overview
+- Aqara Empowerment Communication Protocol: https://docs.aqara.com/docs/aqara-openlink/aqara-empowerment-communication-protocol
 

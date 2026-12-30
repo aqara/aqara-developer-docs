@@ -8,7 +8,9 @@
 ## 产品索引
 - Aqara Studio: https://docs.aqara.com/zh/aqara-studio/llms.txt
 - Aqara Developer: https://docs.aqara.com/zh/aqara-developer/llms.txt
+- Aqara Builder: https://docs.aqara.com/zh/aqara-builder/llms.txt
 - Aqara Life: https://docs.aqara.com/zh/aqara-life/llms.txt
+- Aqara Space: https://docs.aqara.com/zh/aqara-space/llms.txt
 - Aqara OpenLink: https://docs.aqara.com/zh/aqara-openlink/llms.txt
 
 ## 推荐优先阅读
@@ -16,6 +18,12 @@
 - AI 原生架构: https://docs.aqara.com/zh/docs/aqara-studio/overview/ai-native-architecture
 - 概览: https://docs.aqara.com/zh/docs/aqara-developer/introduction
 - 简介: https://docs.aqara.com/zh/docs/aqara-developer/data-export-api/introduction
+- DIA 工具链用户旅程: https://docs.aqara.com/zh/docs/aqara-builder/dia-toolchain-user-journey
+- Builder 概述: https://docs.aqara.com/zh/docs/aqara-builder/overview
+- DIA 工具链用户旅程: https://docs.aqara.com/zh/docs/aqara-builder/dia-toolchain-user-journey
 - 概览: https://docs.aqara.com/zh/docs/aqara-life/overview
-- 功能介绍: https://docs.aqara.com/zh/docs/aqara-life/feature-overview
+- DIA 工具链用户旅程: https://docs.aqara.com/zh/docs/aqara-builder/dia-toolchain-user-journey
+- 概览: https://docs.aqara.com/zh/docs/aqara-space/overview
+- 概览: https://docs.aqara.com/zh/docs/aqara-openlink/overview
+- Aqara 赋能通信协议规范: https://docs.aqara.com/zh/docs/aqara-openlink/aqara-empowerment-communication-protocol
 

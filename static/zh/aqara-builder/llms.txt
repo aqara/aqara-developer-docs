@@ -1,0 +1,29 @@
+# Aqara Builder
+> 面向 Aqara Builder 的文档索引，覆盖空间方案、设备布置、场景自动化、App 看板和部署。
+
+## 推荐优先阅读
+- DIA 工具链用户旅程: https://docs.aqara.com/zh/docs/aqara-builder/dia-toolchain-user-journey
+- Builder 概述: https://docs.aqara.com/zh/docs/aqara-builder/overview
+- 开始使用 Builder：项目与 Agent: https://docs.aqara.com/zh/docs/aqara-builder/user-guide/getting-started-with-builder
+- Builder Agent 概述: https://docs.aqara.com/zh/docs/aqara-builder/builder-agent/overview
+
+## 侧边栏收录的全部文档
+- DIA 工具链用户旅程: https://docs.aqara.com/zh/docs/aqara-builder/dia-toolchain-user-journey
+- Builder 概述: https://docs.aqara.com/zh/docs/aqara-builder/overview
+- 开始使用 Builder：项目与 Agent: https://docs.aqara.com/zh/docs/aqara-builder/user-guide/getting-started-with-builder
+- 创建空间方案：户型、结构、保存与导出: https://docs.aqara.com/zh/docs/aqara-builder/user-guide/creating-space-plans
+- 布置智能设备，构建空间图谱: https://docs.aqara.com/zh/docs/aqara-builder/user-guide/placing-smart-devices-and-spatial-graph
+- 设计场景与自动化，验证三维效果: https://docs.aqara.com/zh/docs/aqara-builder/user-guide/designing-scenes-and-automations
+- 创建与使用 App 看板: https://docs.aqara.com/zh/docs/aqara-builder/user-guide/creating-app-dashboards
+- 关联 Studio，匹配设备并完成现场部署: https://docs.aqara.com/zh/docs/aqara-builder/user-guide/linking-studio-matching-devices-and-deploying
+- 管理 Studio、项目成员与已部署资源: https://docs.aqara.com/zh/docs/aqara-builder/user-guide/managing-studio-and-members
+- 申请并执行远程访问: https://docs.aqara.com/zh/docs/aqara-builder/user-guide/applying-for-remote-access
+- 插件、资产与模板: https://docs.aqara.com/zh/docs/aqara-builder/user-guide/plugins-assets-and-templates
+- Builder Agent 概述: https://docs.aqara.com/zh/docs/aqara-builder/builder-agent/overview
+- 空间解析（基础能力）: https://docs.aqara.com/zh/docs/aqara-builder/builder-agent/spatial-parsing-foundation
+- 设备推荐 Agent: https://docs.aqara.com/zh/docs/aqara-builder/builder-agent/device-recommendation-agent
+- 场景生成 Agent: https://docs.aqara.com/zh/docs/aqara-builder/builder-agent/scene-generation-agent
+- 自动化生成 Agent: https://docs.aqara.com/zh/docs/aqara-builder/builder-agent/automation-generation-agent
+- 场景 vs 自动化：核心区别: https://docs.aqara.com/zh/docs/aqara-builder/builder-agent/scene-vs-automation-key-differences
+- 从需求到方案：完整玩法: https://docs.aqara.com/zh/docs/aqara-builder/builder-agent/from-request-to-solution-end-to-end-workflow
+
