@@ -72537,195 +72537,51 @@ The following table summarizes the Aqara Spec resources involved in each button 
   <tbody>
     <tr>
       <td><code>Unspecified</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td><code>SwitchConfiguration/ButtonMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>The relay control behavior defined by this mode does not take effect</td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>The button events or association behavior defined by this mode do not take effect</td>
-      <td></td>
-      <td></td>
-      <td></td>
     </tr>
     <tr>
       <td><code>DualMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td><code>SwitchConfiguration/ButtonMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>Control the relay using the local <code>Output/OnOff</code> state and the <code>On</code>, <code>Off</code> and <code>Toggle</code> Commands</td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>Report wireless switch events through <code>Button/ButtonEvent</code> at the same time to trigger wireless switch automation</td>
-      <td></td>
-      <td></td>
-      <td></td>
     </tr>
     <tr>
       <td><code>StandardMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td><code>SwitchConfiguration/ButtonMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>Control the relay using the local <code>Output/OnOff</code> state and the <code>On</code>, <code>Off</code> and <code>Toggle</code> Commands</td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>Do not report wireless switch events through <code>Button/ButtonEvent</code>; in this mode events such as single click, double click and long press do not trigger wireless switch automation</td>
-      <td></td>
-      <td></td>
-      <td></td>
     </tr>
     <tr>
       <td><code>WirelessMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td><code>SwitchConfiguration/ButtonMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>Do not control the local relay</td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>Report wireless switch events through <code>Button/ButtonEvent</code> to trigger wireless switch automation</td>
-      <td></td>
-      <td></td>
-      <td></td>
     </tr>
     <tr>
       <td><code>DeviceAssociationMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td><code>SwitchConfiguration/ButtonMode</code>,<code>SwitchConfiguration/DeviceAssociationTarget</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>Do not control the local relay</td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>The buttons only control the associated devices specified by <code>DeviceAssociationTarget</code> and do not use the local relay control resources</td>
-      <td></td>
-      <td></td>
-      <td></td>
     </tr>
     <tr>
       <td><code>SceneAssociationMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td><code>SwitchConfiguration/ButtonMode</code>,<code>SwitchConfiguration/SceneAssociationTarget</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>Do not control the local relay</td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>Use <code>SceneAssociationTarget</code> to specify the scene ID and subscription record ID; pressing the button triggers the associated scene</td>
-      <td></td>
-      <td></td>
-      <td></td>
     </tr>
     <tr>
       <td><code>QuickDoubleControlMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td><code>SwitchConfiguration/ButtonMode</code>,<code>SwitchConfiguration/QuickDoubleControlDevice</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>Do not use the local relay directly as the control target; the buttons toggle the relay of the associated switch</td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>Use <code>QuickDoubleControlDevice</code> to specify the associated device and data points</td>
-      <td></td>
-      <td></td>
-      <td></td>
     </tr>
     <tr>
       <td><code>MarsTechMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td><code>SwitchConfiguration/ButtonMode</code>,<code>MARSConfiguration/LoadType</code>,<code>MARSConfiguration/MarsSmartLoadList</code>,<code>MARSConfiguration/PulseDuration</code>,<code>MARSConfiguration/EnableMarsForceOff</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>Control the load in the Mars Technology manner; the ordinary relay control behavior should not be used as an alternative description of this mode</td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>Execute according to the MARS load control rules; the local relay control chain is not used</td>
-      <td></td>
-      <td></td>
-      <td></td>
     </tr>
   </tbody>
 </table>
@@ -136590,7 +136446,6 @@ Multi-channel Payload rules are as follows:
       <th>CBOR Type</th>
       <th>Range/Unit</th>
       <th>Description</th>
-      <th></th>
     </tr>
   </thead>
   <tbody>
@@ -136600,7 +136455,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>0-5</td>
       <td>Effect action type, determining the data structure.</td>
-      <td></td>
     </tr>
     <tr>
       <td>1</td>
@@ -136608,7 +136462,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>0-4</td>
       <td>Segment pattern.</td>
-      <td></td>
     </tr>
     <tr>
       <td>2</td>
@@ -136616,7 +136469,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>1-100(%)</td>
       <td>Brightness percentage.</td>
-      <td></td>
     </tr>
     <tr>
       <td>3</td>
@@ -136624,15 +136476,13 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>Mired</td>
       <td>Color temperature, in Mired.</td>
-      <td></td>
     </tr>
     <tr>
       <td>4</td>
       <td>ColorXY</td>
       <td>unsigned int</td>
       <td>0 to 2^32−1</td>
-      <td>Combined CIE XY encoding: `(X &lt;&lt; 16) \</td>
-      <td>Y`; X and Y are each 0-65535.</td>
+      <td>Combined CIE XY encoding: <code>(X &lt;&lt; 16) | Y</code>; X and Y are each 0-65535.</td>
     </tr>
     <tr>
       <td>5</td>
@@ -136640,7 +136490,6 @@ Multi-channel Payload rules are as follows:
       <td>-</td>
       <td>-</td>
       <td>Reserved.</td>
-      <td></td>
     </tr>
     <tr>
       <td>6</td>
@@ -136648,7 +136497,6 @@ Multi-channel Payload rules are as follows:
       <td>signed int</td>
       <td>1-100(%)</td>
       <td>Relative brightness percentage.</td>
-      <td></td>
     </tr>
     <tr>
       <td>7</td>
@@ -136656,7 +136504,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>See the corresponding enumeration table</td>
       <td>Dynamic effect identifier.</td>
-      <td></td>
     </tr>
     <tr>
       <td>8</td>
@@ -136664,7 +136511,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>1-100(%)</td>
       <td>Speed percentage.</td>
-      <td></td>
     </tr>
     <tr>
       <td>9</td>
@@ -136672,7 +136518,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>1-255</td>
       <td>Number of LED grid cells (LED IC chips).</td>
-      <td></td>
     </tr>
     <tr>
       <td>10</td>
@@ -136680,7 +136525,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>In 100 ms units</td>
       <td>Hold time of each step.</td>
-      <td></td>
     </tr>
     <tr>
       <td>11</td>
@@ -136688,7 +136532,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>In 100 ms units</td>
       <td>Transition time between steps.</td>
-      <td></td>
     </tr>
     <tr>
       <td>12</td>
@@ -136696,7 +136539,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>0-2</td>
       <td>Action after the sequence completes.</td>
-      <td></td>
     </tr>
     <tr>
       <td>13</td>
@@ -136704,7 +136546,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>0-255</td>
       <td>Number of loops; 0 means infinite looping.</td>
-      <td></td>
     </tr>
     <tr>
       <td>14</td>
@@ -136712,7 +136553,6 @@ Multi-channel Payload rules are as follows:
       <td>bool</td>
       <td>true/false</td>
       <td>Whether the gradient effect is enabled.</td>
-      <td></td>
     </tr>
     <tr>
       <td>15</td>
@@ -136720,7 +136560,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>0-255</td>
       <td>Number of segments.</td>
-      <td></td>
     </tr>
     <tr>
       <td>16</td>
@@ -136728,7 +136567,6 @@ Multi-channel Payload rules are as follows:
       <td>array of map</td>
       <td>-</td>
       <td>Segment definition list.</td>
-      <td></td>
     </tr>
     <tr>
       <td>17</td>
@@ -136736,7 +136574,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>0-255</td>
       <td>Number of steps.</td>
-      <td></td>
     </tr>
     <tr>
       <td>18</td>
@@ -136744,7 +136581,6 @@ Multi-channel Payload rules are as follows:
       <td>array of map</td>
       <td>-</td>
       <td>Step definition list.</td>
-      <td></td>
     </tr>
     <tr>
       <td>19</td>
@@ -136752,7 +136588,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>0-255</td>
       <td>Number of colors.</td>
-      <td></td>
     </tr>
     <tr>
       <td>20</td>
@@ -136760,7 +136595,6 @@ Multi-channel Payload rules are as follows:
       <td>array of map</td>
       <td>-</td>
       <td>Color list.</td>
-      <td></td>
     </tr>
     <tr>
       <td>21</td>
@@ -136768,7 +136602,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>0-2</td>
       <td>Effect variant level: 0=small, 1=medium, 2=large.</td>
-      <td></td>
     </tr>
     <tr>
       <td>22</td>
@@ -136776,7 +136609,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>1-10</td>
       <td>Flicker density level: 1 is lowest, 10 is highest.</td>
-      <td></td>
     </tr>
     <tr>
       <td>23</td>
@@ -136784,7 +136616,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>1-255</td>
       <td>The endpointTag of the target lighting Endpoint in multi-channel <code>EffectData</code>; every element of a multi-channel array must contain this key, usually incrementing sequentially starting from 1.</td>
-      <td></td>
     </tr>
     <tr>
       <td>24</td>
@@ -136792,7 +136623,6 @@ Multi-channel Payload rules are as follows:
       <td>bool</td>
       <td>true/false</td>
       <td>When false, the channel is selected but kept off; when true or omitted, the effect data is applied to the channel.</td>
-      <td></td>
     </tr>
     <tr>
       <td>25</td>
@@ -136800,7 +136630,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>See the corresponding enumeration table</td>
       <td>Natural atmosphere effect identifier (ActionType = NaturalEffect).</td>
-      <td></td>
     </tr>
     <tr>
       <td>26</td>
@@ -136808,7 +136637,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>0-65535 (seconds)</td>
       <td>Effect duration; 0 means continuous operation.</td>
-      <td></td>
     </tr>
     <tr>
       <td>27</td>
@@ -136816,7 +136644,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>0-65535</td>
       <td>Random seed; 0 means the device may choose the seed itself, 1-65535 means the device must use that seed.</td>
-      <td></td>
     </tr>
     <tr>
       <td>28</td>
@@ -136824,7 +136651,6 @@ Multi-channel Payload rules are as follows:
       <td>unsigned int</td>
       <td>0-65535 (milliseconds)</td>
       <td>Start delay; wait for this duration after entering the scene before executing the effect data.</td>
-      <td></td>
     </tr>
   </tbody>
 </table>
