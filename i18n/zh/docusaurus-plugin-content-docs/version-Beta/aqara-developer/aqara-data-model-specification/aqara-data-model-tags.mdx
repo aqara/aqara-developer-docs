@@ -72537,195 +72537,51 @@ OpenMatterCommissioningWindow Command 的参数结构体。
   <tbody>
     <tr>
       <td><code>Unspecified</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td><code>SwitchConfiguration/ButtonMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>不生效本模式定义的继电器控制行为</td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>不生效本模式定义的按键事件或关联行为</td>
-      <td></td>
-      <td></td>
-      <td></td>
     </tr>
     <tr>
       <td><code>DualMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td><code>SwitchConfiguration/ButtonMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>使用本地 <code>Output/OnOff</code> 状态及 <code>On</code>、<code>Off</code>、<code>Toggle</code> Command 控制继电器</td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>同时使用 <code>Button/ButtonEvent</code> 上报无线开关事件，触发无线开关自动化</td>
-      <td></td>
-      <td></td>
-      <td></td>
     </tr>
     <tr>
       <td><code>StandardMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td><code>SwitchConfiguration/ButtonMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>使用本地 <code>Output/OnOff</code> 状态及 <code>On</code>、<code>Off</code>、<code>Toggle</code> Command 控制继电器</td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>不使用 <code>Button/ButtonEvent</code> 上报无线开关事件；该模式下单击、双击、长按等事件不触发无线开关自动化</td>
-      <td></td>
-      <td></td>
-      <td></td>
     </tr>
     <tr>
       <td><code>WirelessMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td><code>SwitchConfiguration/ButtonMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>不控制本地继电器</td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>使用 <code>Button/ButtonEvent</code> 上报无线开关事件，触发无线开关自动化</td>
-      <td></td>
-      <td></td>
-      <td></td>
     </tr>
     <tr>
       <td><code>DeviceAssociationMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td><code>SwitchConfiguration/ButtonMode</code>、<code>SwitchConfiguration/DeviceAssociationTarget</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>不控制本地继电器</td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>按键仅控制 <code>DeviceAssociationTarget</code> 指定的关联设备，不使用本地继电器控制资源</td>
-      <td></td>
-      <td></td>
-      <td></td>
     </tr>
     <tr>
       <td><code>SceneAssociationMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td><code>SwitchConfiguration/ButtonMode</code>、<code>SwitchConfiguration/SceneAssociationTarget</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>不控制本地继电器</td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>使用 <code>SceneAssociationTarget</code> 指定场景 ID 和订阅记录 ID；按键触发关联场景</td>
-      <td></td>
-      <td></td>
-      <td></td>
     </tr>
     <tr>
       <td><code>QuickDoubleControlMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td><code>SwitchConfiguration/ButtonMode</code>、<code>SwitchConfiguration/QuickDoubleControlDevice</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>不直接使用本地继电器作为控制目标；按键切换关联开关的继电器</td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>使用 <code>QuickDoubleControlDevice</code> 指定关联设备和数据点</td>
-      <td></td>
-      <td></td>
-      <td></td>
     </tr>
     <tr>
       <td><code>MarsTechMode</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td><code>SwitchConfiguration/ButtonMode</code>、<code>MARSConfiguration/LoadType</code>、<code>MARSConfiguration/MarsSmartLoadList</code>、<code>MARSConfiguration/PulseDuration</code>、<code>MARSConfiguration/EnableMarsForceOff</code></td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>按火星技术方式控制负载，不应使用普通继电器控制行为作为该模式的替代描述</td>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
       <td>按 MARS 负载控制规则执行，不使用本地继电器控制链路</td>
-      <td></td>
-      <td></td>
-      <td></td>
     </tr>
   </tbody>
 </table>
@@ -136590,7 +136446,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <th>CBOR 类型</th>
       <th>范围/单位</th>
       <th>说明</th>
-      <th></th>
     </tr>
   </thead>
   <tbody>
@@ -136600,7 +136455,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>0-5</td>
       <td>效果动作类型，决定数据结构。</td>
-      <td></td>
     </tr>
     <tr>
       <td>1</td>
@@ -136608,7 +136462,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>0-4</td>
       <td>分段模式。</td>
-      <td></td>
     </tr>
     <tr>
       <td>2</td>
@@ -136616,7 +136469,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>1-100（%）</td>
       <td>亮度百分比。</td>
-      <td></td>
     </tr>
     <tr>
       <td>3</td>
@@ -136624,15 +136476,13 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>Mired</td>
       <td>色温，单位为 Mired。</td>
-      <td></td>
     </tr>
     <tr>
       <td>4</td>
       <td>ColorXY</td>
       <td>unsigned int</td>
       <td>0 至 2^32−1</td>
-      <td>合并编码的 CIE XY：`(X &lt;&lt; 16) \</td>
-      <td>Y`；X、Y 各为 0-65535。</td>
+      <td>合并编码的 CIE XY：<code>(X &amp;lt;&amp;lt; 16) | Y</code>；X、Y 各为 0-65535。</td>
     </tr>
     <tr>
       <td>5</td>
@@ -136640,7 +136490,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>-</td>
       <td>-</td>
       <td>保留。</td>
-      <td></td>
     </tr>
     <tr>
       <td>6</td>
@@ -136648,7 +136497,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>signed int</td>
       <td>1-100（%）</td>
       <td>相对亮度百分比。</td>
-      <td></td>
     </tr>
     <tr>
       <td>7</td>
@@ -136656,7 +136504,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>见对应枚举表</td>
       <td>动态效果标识。</td>
-      <td></td>
     </tr>
     <tr>
       <td>8</td>
@@ -136664,7 +136511,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>1-100（%）</td>
       <td>速度百分比。</td>
-      <td></td>
     </tr>
     <tr>
       <td>9</td>
@@ -136672,7 +136518,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>1-255</td>
       <td>LED 网格单元（LED IC 芯片）数量。</td>
-      <td></td>
     </tr>
     <tr>
       <td>10</td>
@@ -136680,7 +136525,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>100 ms 单位</td>
       <td>每个步骤的保持时间。</td>
-      <td></td>
     </tr>
     <tr>
       <td>11</td>
@@ -136688,7 +136532,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>100 ms 单位</td>
       <td>步骤间的过渡时间。</td>
-      <td></td>
     </tr>
     <tr>
       <td>12</td>
@@ -136696,7 +136539,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>0-2</td>
       <td>序列完成后的动作。</td>
-      <td></td>
     </tr>
     <tr>
       <td>13</td>
@@ -136704,7 +136546,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>0-255</td>
       <td>循环次数；0 表示无限循环。</td>
-      <td></td>
     </tr>
     <tr>
       <td>14</td>
@@ -136712,7 +136553,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>bool</td>
       <td>true/false</td>
       <td>是否启用渐变效果。</td>
-      <td></td>
     </tr>
     <tr>
       <td>15</td>
@@ -136720,7 +136560,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>0-255</td>
       <td>分段数量。</td>
-      <td></td>
     </tr>
     <tr>
       <td>16</td>
@@ -136728,7 +136567,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>array of map</td>
       <td>-</td>
       <td>分段定义列表。</td>
-      <td></td>
     </tr>
     <tr>
       <td>17</td>
@@ -136736,7 +136574,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>0-255</td>
       <td>步骤数量。</td>
-      <td></td>
     </tr>
     <tr>
       <td>18</td>
@@ -136744,7 +136581,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>array of map</td>
       <td>-</td>
       <td>步骤定义列表。</td>
-      <td></td>
     </tr>
     <tr>
       <td>19</td>
@@ -136752,7 +136588,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>0-255</td>
       <td>颜色数量。</td>
-      <td></td>
     </tr>
     <tr>
       <td>20</td>
@@ -136760,7 +136595,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>array of map</td>
       <td>-</td>
       <td>颜色列表。</td>
-      <td></td>
     </tr>
     <tr>
       <td>21</td>
@@ -136768,7 +136602,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>0-2</td>
       <td>效果变体档位：0=小，1=中，2=大。</td>
-      <td></td>
     </tr>
     <tr>
       <td>22</td>
@@ -136776,7 +136609,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>1-10</td>
       <td>闪烁密度档位：1 最低，10 最高。</td>
-      <td></td>
     </tr>
     <tr>
       <td>23</td>
@@ -136784,7 +136616,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>1-255</td>
       <td>多通道 <code>EffectData</code> 中目标灯光 Endpoint 的 endpointTag；多通道数组的每个元素都必须包含此键，通常从 1 开始顺序递增。</td>
-      <td></td>
     </tr>
     <tr>
       <td>24</td>
@@ -136792,7 +136623,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>bool</td>
       <td>true/false</td>
       <td>为 false 时选中该通道但保持关闭；为 true 或省略时应用该通道效果数据。</td>
-      <td></td>
     </tr>
     <tr>
       <td>25</td>
@@ -136800,7 +136630,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>见对应枚举表</td>
       <td>自然氛围效果标识（ActionType = NaturalEffect）。</td>
-      <td></td>
     </tr>
     <tr>
       <td>26</td>
@@ -136808,7 +136637,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>0-65535（秒）</td>
       <td>效果持续时间；0 表示持续运行。</td>
-      <td></td>
     </tr>
     <tr>
       <td>27</td>
@@ -136816,7 +136644,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>0-65535</td>
       <td>随机种子；0 表示设备可以自行选择种子，1-65535 表示设备必须使用该种子。</td>
-      <td></td>
     </tr>
     <tr>
       <td>28</td>
@@ -136824,7 +136651,6 @@ Payload 结构向后兼容。客户端和服务器必须按以下方式判定其
       <td>unsigned int</td>
       <td>0-65535（毫秒）</td>
       <td>启动延迟；进入场景后等待此时长再执行效果数据。</td>
-      <td></td>
     </tr>
   </tbody>
 </table>
