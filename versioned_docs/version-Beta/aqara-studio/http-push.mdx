@@ -61,13 +61,26 @@ In the table below, `data.eventType` is a field specific to `objectEvent` messag
 
 ## Configuring Push in Aqara Studio
 
-1. Log in to Aqara Studio and navigate to the **Developer** page in the sidebar. Locate the **Open API & MCP Access** section and select the **Message Push** button.
+### Prerequisites
 
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/HTTPPush-Click.png" alt="Configuring Push in Aqara Studio" />
+Refer to the [Plugin Market](./plugin-center.mdx) documentation:
+1. Go to [Aqara Builder - Plugins](https://builder.aqara.com/plugin-store) and get the `HTTP Push Service` plugin.
+2. Assign it to Aqara Studio.
+3. In Aqara Studio, open **Plugin Center** and install the plugin.
 
-2. Fill out and save the following details in the popup window:
+### Procedure
 
-    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/HTTPPush-Configure.png" alt="Configuring Push in Aqara Studio" style={{width: '60%'}} />
+1. Log in to Aqara Studio and open **Plugin Center** from the sidebar. Find the **HTTP Push Service** plugin and click **Configure Service**.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/HTTPPushService-ClickConfigureService.png" alt="Click Configure Service on the HTTP Push Service plugin" />
+
+2. In the dialog, click **New Service**.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/HTTPPushService-ClickAddService.png" alt="Click New Service in the dialog" />
+
+3. Fill out and save the following details in the popup window:
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/HTTPPushService-AddServiceDialogue.png" alt="Configuring Push in Aqara Studio" style={{width: '60%'}} />
 
     <table>
       <thead>
@@ -78,6 +91,11 @@ In the table below, `data.eventType` is a field specific to `objectEvent` messag
         </tr>
       </thead>
       <tbody>
+        <tr>
+          <td>Name</td>
+          <td>No</td>
+          <td>The name of this service.</td>
+        </tr>
         <tr>
           <td>Push URL</td>
           <td>✓</td>
@@ -100,24 +118,68 @@ In the table below, `data.eventType` is a field specific to `objectEvent` messag
           </td>  
         </tr>
         <tr>
-          <td>Subscription Mode</td>
-          <td>✓</td>
+          <td>Device Scope</td>
+          <td>Yes</td>
           <td>
-            Choose a subscription mode:
+            You can select the device scope:
             <ul>
-                <li>Select events: Select the event types you want to subscribe to. If new object events are added after an Aqara Studio update, you must select them manually to subscribe.<br/></li>
-                <li>Subscribe to all: Subscribe to all event types. If new object events are added after an Aqara Studio update, you will be subscribed to them automatically.<br /><strong>Note</strong>: The receiver must allow unknown `data.eventType` values and remain compatible with new `data` structures. You may log and ignore events that are not yet supported, but you should not reject the entire request because of an unknown event.<br/></li>
+                <li>All devices: Push data for all devices.</li>
+                <li>Custom scope: Filter by device protocol, device type, and space, and push data for devices that match the conditions.</li>
             </ul>
-            For more details, see
-            <a href="#subscription-and-default-push-rules">Subscription and Default Push Rules</a>
           </td>
         </tr>
         <tr>
-          <td>Push events</td>
-          <td>✗</td>
+          <td>Event Types</td>
+          <td>Yes</td>
           <td>
-            Only available if <em>Message Subscription Mode</em> is set to
-            <em>Custom Subscription</em>. You can select which event types to subscribe to.
+            You can select the push event types to subscribe to:
+            <ul>
+                <li>
+                  Device events:
+                  <ul>
+                    <li>Device added</li>
+                    <li>Device removed</li>
+                    <li>Device space changed</li>
+                    <li>Devicde endpoint added</li>
+                    <li>Device endpoint removed</li>
+                    <li>Device trait parameters change: This option also controls function point parameter changes, point value changes, and gateway command results.</li>
+                  </ul>
+                </li>
+                <li>
+                  Space events:
+                  <ul>
+                    <li>Space added</li>
+                    <li>Space updated</li>
+                    <li>Space removed</li>
+                  </ul>
+                </li>
+                <li>
+                  Automation events:
+                  <ul>
+                    <li>Automation added</li>
+                    <li>Automation updated</li>
+                    <li>Automation removed</li>
+                    <li>Automation space changed</li>
+                    <li>Automation action result</li>
+                  </ul>
+                </li>
+                <li>
+                  Scene events:
+                  <ul>
+                    <li>Scene added</li>
+                    <li>Scene updated</li>
+                    <li>Scene removed</li>
+                    <li>Scene space changed</li>
+                    <li>Scene action result</li>
+                  </ul>
+                </li>
+                <li>
+                  Alarm events:
+                  <ul>
+                    <li>Raw alarm</li>
+                  </ul>
+                </li>
+            </ul>
           </td>
         </tr>
         <tr>
@@ -151,6 +213,10 @@ In the table below, `data.eventType` is a field specific to `objectEvent` messag
         </tr>
       </tbody>
     </table>
+
+4. After the service is saved, it appears in the **HTTP Push Service** list. In the **Status** column of that service, click the enable button.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/en/HTTPPushService-EnableService.png" alt="Enable the service after it is saved" />
 
 ## Webhook Verification
 
@@ -328,26 +394,6 @@ Each endpoint verification sends only one HTTP request and is not retried immedi
 `X-Studio-Delivery-Id` is the UUID for each logical delivery and remains unchanged across retries. The `msgId` in the body is used only for business tracking and cannot replace an idempotency key. When signing is enabled, we recommend using `(X-Studio-App-Key, X-Studio-Delivery-Id)` as a persistent composite unique key. If signing is disabled and the same receiving service connects to multiple Studio instances, add a mutually agreed fixed instance identifier header and use it together with the Delivery ID. Persist the idempotency record and the business result or durable processing task in a single transaction before acknowledging success. A network timeout may occur after the third party has already processed the message.
 
 This is a real-time, best-effort delivery mechanism. It does not guarantee that every message will arrive, does not redeliver historical messages, and does not guarantee delivery or processing order. Messages may be lost if the queue overflows or the endpoint is paused. Third parties that require complete state should periodically reconcile their data using the available query APIs. The protocol does not require an additional compensating acknowledgment handshake.
-
-
-## Subscription and Default Push Rules
-
-After HTTP Push is enabled, message delivery follows the rules below. You do not need to select every event manually:
-
-| Category | Rule |
-| --- | --- |
-| `DEVICE_ADDED` / `DEVICE_REMOVED` | Sent by default and cannot be disabled in the configuration. These events are always delivered regardless of other subscription settings. |
-| `TraitValueUpdate` | Device point value changes. This event belongs to the "Device Data and Structure Events" group, which is enabled by default. |
-| `DEVICE_ENDPOINT_ADDED` / `DEVICE_ENDPOINT_REMOVED` | Shares the "Device Data and Structure Events" group with `TraitValueUpdate`. Individual subscriptions are not currently supported, and the group is enabled by default. |
-| `DEVICE_TRAIT_PARAMETER_UPDATE` | Also shares the "Device Data and Structure Events" group, which is enabled by default. |
-| Configurable object events | Eight object events can currently be selected individually. All are selected by default, and all may be deselected. |
-| Alarm event `AlarmEvent` | Disabled by default and can be enabled as needed. |
-
-:::tip
-- "Subscribe to Alls" includes not only all current object events but also any object events added in the future. The receiver should remain compatible with unknown event types and new data structures by logging and ignoring unsupported events instead of rejecting the entire request.
-- Even if all optional items are deselected, `DEVICE_ADDED` and `DEVICE_REMOVED` will still be delivered.
-- Disabling HTTP Push stops the delivery of all events.
-:::
 
 ## Receiver Implementation Suggestions
 

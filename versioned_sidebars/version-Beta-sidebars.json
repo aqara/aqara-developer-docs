@@ -184,7 +184,8 @@
       },
       "items": [
         "aqara-studio/plugin-center/aiot-data-migration",
-        "aqara-studio/plugin-center/openapi-gateway-export"
+        "aqara-studio/plugin-center/openapi-gateway-export",
+        "aqara-studio/http-push"
 
       ]
     },
@@ -193,7 +194,6 @@
       "label": "Developer",
       "items": [
         "aqara-studio/developer-guide",
-        "aqara-studio/http-push",
         "aqara-studio/use-aqara-studio-skill-in-openclaw-web-ui",
         "aqara-studio/set-up-mcp-server"
       ]      
