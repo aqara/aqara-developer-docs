@@ -1,7 +1,388 @@
 ---
-hide_title: true
-hide_table_of_contents: true
-draft: true 
+title: "Standalone Smoke Fire Detection Alarm (Smoke Alarm PR170P)"
+description: "This article covers the product introduction, device pairing, installation, status signals, specifications, troubleshooting, and FAQ for the Smoke Alarm PR170P."
+keywords: ["Aqara Docs", "Aqara Studio", "Product Manual", "Smoke Alarm PR170P", "smoke alarm pr170p"]
 ---
+# Standalone Smoke Fire Detection Alarm (Smoke Alarm PR170P)
 
-# Smoke Alarm PR170P
+## Product Introduction
+
+The Standalone Smoke Fire Detection Alarm (Smoke Alarm PR170P) is a standalone smoke alarm that detects fires by sensing smoke (hereinafter referred to as the "alarm"). It holds a China Compulsory Certification (CCC) certificate. When the detected smoke concentration reaches the alarm threshold, the alarm immediately emits audible and visual alarm signals and sends notifications via the hub to the Aqara Life App or the Aqara Studio web platform, reminding you to take effective measures immediately to eliminate the hazard and prevent a serious fire incident.
+
+:::tip
+This product must be used with a Zigbee 3.0 / Thread hub or a device with Zigbee 3.0 / Thread hub functionality, and connected to the Aqara Studio or Aqara Life platform.
+:::
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/smoke-alarm-pr170p-image1.png" alt="Product appearance and components" style={{ width: '70%' }} />
+
+| Component | Description |
+| -- | -- |
+| Buzzer sound outlet | Emits the alarm sound during a fire alarm |
+| Indicator light (red/yellow/blue) | Indicates operating, alarm, and fault status |
+| Silence/Self-test button | Used for silencing, self-test, communication verification, sensitivity adjustment, and reset |
+
+| Device State | Operation | Function |
+| --- | --- | --- |
+| Smoke alarm state | Press once | Silence |
+| Smoke alarm state | Press three times quickly | Restore alarm sound |
+| Normal monitoring state (paired) | Press once | Communication verification |
+| Normal monitoring state | Press twice quickly | Self-test |
+| Normal monitoring state | Press three times quickly | Adjust sensitivity |
+| Normal monitoring state | Press and hold for over 5 s | Reset |
+| Normal monitoring state | Press ten times quickly | Restore factory settings |
+
+## Package Contents
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/smoke-alarm-pr170p-image2.png" alt="Package contents" style={{ width: '70%' }} />
+
+| Accessory | Quantity |
+| -- | -- |
+| Mounting plate | 1 |
+| Adhesive pad | 1 |
+| Battery | 1 |
+| Self-tapping screws | 2 |
+| Wall anchors | 2 |
+
+## Adding the Device
+
+This product can be added via the Aqara Life App or the Aqara Studio web platform. Choose either method to complete device pairing. Before pairing, set up the hub according to the hub's manual.
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/smoke-alarm-pr170p-image3.png" alt="Pairing methods: Aqara Studio web platform or Aqara Life App" style={{ width: '70%' }} />
+
+### Adding via the Aqara Life App
+
+Search for and download the latest version of the Aqara Life App from the Aqara official website, the Apple App Store, or Google Play. Follow the "Add Device" flow in the app to add the device.
+
+### Adding via the Aqara Studio Web Platform
+
+Log in to the Aqara Studio web platform and follow the on-screen instructions to add the device.
+
+:::tip
+- Make sure the device is in pairing mode during setup (indicator light in breathing state). If the indicator is in another state, press and hold the Silence/Self-test button for more than 5 seconds until the LED indicator starts blinking, then release. The device will re-enter pairing mode.
+- If adding fails, move the device closer to the hub and try again. For help, visit: www.aqara.com/support.
+:::
+
+### Firmware Update
+
+For the best experience, after adding the device, first update the device firmware to the latest version on the device settings page in the Aqara Life App or the Aqara Studio web platform before use.
+
+:::tip
+If the latest firmware cannot be obtained in a third-party ecosystem, add the device in Aqara Life and perform two "protocol switch" operations (e.g., switch from Thread to Zigbee and then back to Thread) to pull the latest firmware from the cloud and upgrade.
+:::
+
+### Protocol Switching
+
+If you need to switch protocols during use, first remove the device in the Aqara Life App, then press and hold the Silence/Self-test button for more than 5 seconds to reset the device and enter the pairing process. On the device pairing screen, tap "Switch Protocol", select the desired protocol, and follow the app instructions to complete setup.
+
+:::tip
+Switching protocols will erase all device settings and data. If you want to keep the configuration for later use, record the current settings first.
+:::
+
+## Verifying Communication Range and Hub Signal Strength
+
+### Verifying Communication Range
+
+Press the Silence/Self-test button once. If the hub responds with an indicator light or sound prompt, communication between the device and the hub is normal.
+
+### Hub Signal Strength
+
+After the alarm is paired, when used with a device that has hub functionality, you can check the hub signal strength on the device settings page in the Aqara Life App or the Aqara Studio web platform. Make sure the signal strength is at least "Fair" or above to ensure remote alert notifications work properly.
+
+## Installation Guidelines
+
+- Install at least one alarm in each separate room.
+- Install the alarm in the center of the ceiling, at least 0.5 m away from any wall.
+- Do not install the alarm in places such as kitchens where false alarm sources occur frequently.
+- Do not install the alarm in very humid places or places with frequent steam, such as bathrooms.
+- Do not install the alarm in excessively dusty places.
+- Do not install the alarm near fans, air conditioners, fresh-air inlets/outlets, or other locations with high air velocity.
+- Do not install the alarm in wall corners or at the apex of pointed ceilings where air circulation is poor.
+- Do not install the alarm near fluorescent lamps that may generate electromagnetic interference.
+- Do not install the alarm in environments below -10°C or above 55°C.
+- Install the alarm horizontally. If tilted installation is unavoidable, the tilt angle must not exceed 45°.
+- In new buildings, do not install the alarm until decoration work and other dust-generating processes are completed.
+
+Installation location diagram:
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/smoke-alarm-pr170p-image4.png" alt="Installation location diagram" style={{ width: '70%' }} />
+
+## Installation
+
+First place the alarm at the intended installation location, install the battery, and press the Silence/Self-test button once to verify the communication range. Make sure the device communicates normally with the hub before fixing it in place.
+
+### Screw Mounting
+
+1. After installing the battery, double-press the Silence/Self-test button. Confirm that the indicator flashes red, yellow, and blue in sequence and the buzzer sounds three times, indicating a successful self-test.
+2. Choose a suitable position in the center of the ceiling and drill holes with a hammer drill according to the hole positions on the mounting plate.
+3. Insert the wall anchors into the drilled holes.
+4. Fix the mounting plate with the self-tapping screws.
+5. Align the arrow on the side of the alarm with the arrow on the side of the mounting plate, push in, and rotate clockwise to lock.
+6. Screw mounting is recommended as the primary method for a more secure installation.
+
+Screw mounting diagram:
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/smoke-alarm-pr170p-image5.png" alt="Screw mounting diagram" style={{ width: '70%' }} />
+
+### Adhesive Mounting
+
+1. After installing the battery, double-press the Silence/Self-test button. Confirm that the indicator flashes red, yellow, and blue in sequence and the buzzer sounds three times, indicating a successful self-test.
+2. Peel off the protective film on one side of the adhesive pad and stick it to the back of the mounting plate.
+3. Choose a suitable position in the center of the ceiling. Make sure the mounting surface is smooth, flat, clean, and dry. Do not stick it onto painted or coated surfaces, as the coating may peel off over time and cause the alarm to fall.
+4. Peel off the protective film on the other side of the adhesive pad and press the mounting plate firmly in place with even pressure for 30 seconds to ensure a strong bond (it is recommended to wait 24 hours before attaching the alarm).
+5. Align the arrow on the side of the alarm with the arrow on the side of the mounting plate, push in, and rotate clockwise to lock.
+
+:::tip
+- Before the mounting plate is fixed in place, do not twist it into the alarm base by hand, as this may cause a misaligned final installation angle.
+- If this happens accidentally, press the mounting plate firmly with the heel of your left palm, grip the alarm with your right hand, and rotate counterclockwise to remove it.
+:::
+
+Adhesive mounting diagram:
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/smoke-alarm-pr170p-image6.png" alt="Adhesive mounting diagram" style={{ width: '70%' }} />
+
+## Alarm Status Signals
+
+The alarm has a wireless networking interface and outputs the following status signals.
+
+| Alarm Status | Indicator Light | Buzzer | Aqara Life App / Aqara Studio |
+| --- | --- | --- | --- |
+| Normal monitoring | Off (flashes blue once every 1 min if the power indicator is enabled) | Silent | Monitoring normal |
+| Alarm threshold setting | Low: one slow blue flash; Medium: two slow blue flashes; High: three slow blue flashes | Silent | Threshold setting |
+| Self-test | Flashes red, yellow, and blue in sequence | Sounds three times | Self-test |
+| Fire alarm | Flashes red once per second | Sounds once per second, pausing after every three beeps | Smoke alarm |
+| Interconnected alarm | Flashes red once every 4 seconds | Sounds once per second, pausing after every three beeps | Interconnected alarm |
+| Smoke chamber contamination | Yellow light stays on | Silent | Contamination |
+| Sensor fault | Flashes yellow three times every 48 seconds | Sounds three times every 48 seconds | Fault |
+| Low battery | Flashes yellow once every 48 seconds | Sounds once every 48 seconds | Low battery |
+
+## Normal Operation and Self-Test
+
+In the normal operating state, press the Silence/Self-test button twice quickly. Confirm that the indicator flashes red, yellow, and blue in sequence and the buzzer sounds three times, indicating a successful self-test. The self-test beep is loud; please be aware of this in advance to avoid being startled. It is recommended to perform a self-test once a month. If a fault is found, contact after-sales service promptly.
+
+## Smoke Alarm
+
+- Smoke detected: When the alarm is operating normally and the surrounding smoke concentration exceeds the alarm threshold, the indicator flashes red continuously and the buzzer emits a loud alarm sound.
+- In case of fire: Take effective measures immediately, such as using fire-extinguishing equipment or calling 119 (the fire emergency number in China).
+- If fire is ruled out: 60 seconds after the alarm starts its audible and visual alert, pressing the Silence/Self-test button once will silence the buzzer for about 10 minutes. During this period there is no sound, while the indicator keeps flashing red. After about 10 minutes the alarm exits the silenced state. When the smoke concentration drops below the alarm threshold, the alarm automatically returns to normal operation.
+
+    :::tip
+    - In compliance with Clause 5.4.2.2 of the national standard GB 20517-2025, the alarm must not be silenced within 60 seconds after it emits fire alarm sound and light signals.
+    - This device can also be silenced by receiving wireless infrared signals from household remote controls (infrared protocol with a 38 kHz carrier). If silencing fails, check the following in order:
+        - Whether the remote control battery has sufficient charge.
+        - Whether the remote's infrared emitter is aimed at the receiving area on top of the device (recommended distance within 3 m).
+    :::
+
+4. The following situations may also cause false fire alarms:
+   - Cooking fumes or steam.
+   - Condensation inside the alarm caused by humid weather.
+   - Use of incense, electric mosquito repellents, etc.
+   - Spraying of paint, air fresheners, insecticides, etc.
+   - Heavy dust accumulation inside the alarm.
+
+## Interconnected Smoke Alarm
+
+1. When the alarm is operating normally and receives an interconnected smoke alarm signal, the indicator flashes red continuously once every 4 seconds, and the buzzer emits a loud alarm sound once per second, pausing after every three beeps.
+2. After an interconnected alarm, immediately check the primary alarm that triggered the interconnection and take effective measures promptly to prevent fire, explosion, or other incidents.
+
+:::tip
+To silence all alarms, confirm the risk situation in the Aqara Life App or the Aqara Studio web platform before performing the operation.
+:::
+
+## Adjusting Sensitivity
+
+- The alarm has three sensitivity levels: Low, Medium, and High. The factory default is Medium.
+- In the normal operating state, press the Silence/Self-test button three times quickly to switch sensitivity levels. Levels cycle in the order "Medium → High → Low → Medium…". After a successful switch, the blue light flashes according to the current level: 1 flash for Low, 2 for Medium, 3 for High.
+
+## Self-Test
+
+- In the normal operating state, double-press the Silence/Self-test button. Confirm that the indicator flashes red, yellow, and blue in sequence and the buzzer sounds three times, indicating a successful self-test.
+- It is recommended to perform a self-test once a month. If a fault is found, contact after-sales service promptly.
+
+## Sensor Fault
+
+- When the alarm has a fault, the yellow indicator flashes three times in a row every 48 seconds, and the buzzer sounds three times in a row. In this case the alarm can no longer detect smoke properly; contact after-sales service as soon as possible.
+- When the alarm has a fault, pressing the Silence/Self-test button once silences the buzzer for about 7 hours. During this period there is no sound prompt, and after about 7 hours the alarm exits the silenced state. During silencing, pressing the Silence/Self-test button three times restores the fault sound prompt.
+
+## Smoke Chamber Contamination
+
+1. When the alarm's sensing component is contaminated and normal operation is affected, the yellow indicator stays on until the contamination is cleared.
+2. In this case the alarm can no longer monitor smoke properly. Remove the alarm and take out the battery, then use a hair dryer on the cool setting to blow air into the smoke chamber area. Reinstall the battery and the alarm afterwards; after power-on the yellow indicator will turn off. If the contamination cannot be cleared for a long time, contact after-sales service as soon as possible.
+
+## Low Battery
+
+- When the battery is low, the yellow indicator flashes once every 48 seconds and the buzzer sounds once. The monitoring function can still operate for at least 7 days; replace the battery as soon as possible.
+- When the battery is low, pressing the Silence/Self-test button once silences the buzzer for 7 hours. During silencing, pressing the Silence/Self-test button three times quickly restores the fault sound prompt.
+
+## Replacing the Battery
+
+1. Grip the alarm, rotate it counterclockwise, and remove it from the mounting plate.
+2. Use a screwdriver to take out the old battery.
+3. Insert a new CR17450 battery into the battery compartment, aligning the "+" mark on the battery with the "+" mark in the compartment.
+4. After replacing the battery, press the Silence/Self-test button twice quickly. Confirm that the indicator flashes red, yellow, and blue in sequence and the buzzer sounds three times, indicating a successful self-test.
+5. Align the arrow on the side of the alarm with the arrow on the side of the mounting plate, push in, and rotate clockwise to lock.
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/smoke-alarm-pr170p-image7.png" alt="Battery replacement diagram" style={{ width: '70%' }} />
+
+## Specifications
+
+| Item | Specification |
+| -- | -- |
+| Product name | Standalone Smoke Fire Detection Alarm |
+| Product model | LMD007PP |
+| Classification | Single-point alarm; Type A, three-level adjustable response threshold; alarm with wireless communication |
+| Dimensions | Φ100 × 47 mm (including mounting plate) |
+| Net weight | 159 g (including battery) |
+| Wireless connectivity | Zigbee, Thread, Bluetooth |
+| Battery model / quantity / voltage | CR17450 / 1 / 3 VDC |
+| Rated operating voltage | 3 VDC |
+| Battery capacity | 2400 mAh |
+| Average operating current | ≤20 μA |
+| Alarm sound level | Initial sound pressure level no greater than 45 dB(A-weighted) at 3 m directly in front; rises to 80 dB(A-weighted)–105 dB(A-weighted) during 3 s–10 s |
+| CMIIT ID | 26J61H5B0003 |
+| Operating temperature | -10°C to 55°C |
+| Operating humidity | 0–95% RH, non-condensing |
+| Standard | GB 20517-2025 |
+| Package contents | Alarm unit ×1, mounting plate ×1, battery ×1, adhesive pad ×1, self-tapping screws ×2, wall anchors ×2, manual ×1 |
+
+- The radio type approval code of this product is shown on the physical nameplate.
+
+## Troubleshooting
+
+| Symptom | Possible Cause | Solution |
+| --- | --- | --- |
+| Indicator does not light up | Battery not installed properly; indicator damaged; other causes | Recheck that the battery is installed correctly; contact after-sales service |
+| Buzzer silent | Buzzer damaged | Contact after-sales service |
+| Yellow indicator flashes once every 48 s with one beep | Low battery | Replace the battery |
+| Yellow indicator flashes three times every 48 s with three beeps | Alarm fault | Contact after-sales service |
+
+## FAQ
+
+### What new requirements does the new national standard GB 20517-2025 set for the smoke alarm buzzer sound?
+
+GB 20517-2025 "Standalone Smoke Fire Detection Alarms" was issued on May 30, 2025, takes effect on June 1, 2026, and fully replaces GB 20517-2006. The new requirements directly related to the alarm buzzer sound mainly include:
+
+- Gradually increasing alarm sound (Clause 5.5, sound pressure level): Measured in a free sound field at 3 m directly in front of the alarm, the initial sound pressure level must not exceed 45 dB(A-weighted), and must gradually rise to 80 dB(A-weighted)–105 dB(A-weighted) during 3 s–10 s. That is, the alarm sound "starts soft and grows loud" instead of starting at full volume, reducing disturbance to the elderly, children, and people sleeping at night while still ensuring the final warning intensity.
+- Silencing restriction (Clause 5.4.2.2): The alarm must not be silenced within 60 s after it emits fire alarm sound and light signals.
+- Silencing methods (Clause 5.4.2.1): Silencing must be implemented via wireless remote control and via a button. When infrared remote control is used, the alarm must be able to receive wireless infrared signals from household appliance remote controls as the silencing trigger.
+- Silencing period (Clause 5.4.2.3): The silencing period must be no less than 5 min and no more than 15 min. During the silencing period, no fire alarm sound signal or fault alarm sound signal may be emitted. After the period ends, if the fire alarm condition still holds, the fire alarm sound and light signals must be emitted again.
+- Self-test must check the sounder (Clause 5.4.3): During a self-test, the alarm must functionally check the sounder and the indicator light, but must not output a fire alarm trigger signal, and connected external auxiliary devices must not activate. Therefore the buzzer sounding during a self-test is normal.
+- Sounder endurance (Clause 5.6): The alarm must complete at least 50 consecutive transitions between "normal monitoring state" and "fire alarm state", and must be able to emit the fire alarm signal continuously for 72 h. After 72 h, the sound pressure level of the fire alarm sound signal must still meet Clause 5.5.
+
+:::tip
+This product complies with GB 20517-2025. For alarm sound parameters, see [Specifications](#specifications).
+:::
+
+### Pressing the Silence/Self-test button right after the fire alarm starts has no effect. Is the device broken?
+
+No, this is not a fault. Per Clause 5.4.2.2 of GB 20517-2025, the alarm must not be silenced within 60 seconds after it emits fire alarm sound and light signals. After 60 seconds of alarming, first confirm the fire hazard has been eliminated, then press the Silence/Self-test button once to silence (a household appliance infrared remote control with a 38 kHz carrier protocol can also be used).
+
+1. After silencing, the buzzer stays silent for about 10 minutes with no sound prompt, while the indicator keeps flashing red;
+2. After about 10 minutes the alarm exits the silenced state; if the smoke concentration is still above the alarm threshold, it will alarm again;
+3. When the smoke concentration drops below the alarm threshold, the alarm automatically returns to normal operation.
+
+:::tip
+If silencing fails, check whether the remote control battery has sufficient charge and whether the infrared emitter is aimed at the receiving area on top of the device (recommended distance within 3 m).
+:::
+
+### The buzzer is very loud during smoke alarms and self-tests. How can I avoid being startled?
+
+The buzzer sound for smoke alarms and self-tests is loud; please be aware of this in advance. Recommendations:
+
+- Before a self-test, inform elderly family members, children, infants, and pets in advance, and avoid operating at night or during rest hours;
+- Perform the monthly self-test at a fixed daytime hour;
+- Sound-sensitive persons may temporarily leave the room, or have someone else operate the device from another room.
+
+In accordance with the new national standard, this product uses a gradually increasing alarm sound: the initial sound pressure level at 3 m directly in front is no greater than 45 dB(A-weighted), rising during 3 s–10 s to 80 dB(A-weighted)–105 dB(A-weighted). During a self-test the buzzer sounds three times to check the sounder function. All of the above are normal; do not remove the battery or the device because of them.
+
+### The buzzer sounded during a self-test. Does that mean there is a fire?
+
+No. Pressing the Silence/Self-test button once performs communication verification; pressing twice quickly performs a self-test. After a double press, the indicator flashes red, yellow, and blue in sequence and the buzzer sounds three times, indicating a successful self-test. Per Clause 5.4.3 of GB 20517-2025, a self-test must not output a fire alarm trigger signal and connected external auxiliary devices must not activate, so no fire alarm will be pushed to the Aqara Life App or the Aqara Studio web platform, and no interconnected alarm will be triggered. In a real fire alarm, the indicator flashes red once per second and the buzzer sounds once per second (pausing after every three beeps). Please note the difference.
+
+## Precautions and Warnings
+
+### Precautions
+
+- If construction, renovation, or other activities generating large amounts of dust are to be carried out while the alarm is in use, it is recommended to remove it first to prevent dust from entering and accumulating inside, which could cause the alarm to sound continuously without a fire.
+- Do not open the enclosure or repair the alarm yourself.
+- It is recommended to clean the alarm's enclosure once a month to remove dust or dirt. Use a brush or a dry soft cloth for cleaning.
+- This product can report or notify "fire alarm" events over the wireless network. This function is affected by many factors, including the installation environment of the device, the network environment and maintenance status of the device and the hub it connects to, the network environment and usage status of the user's phone, and the authorization scope and usage status of the Aqara Life App or Aqara Studio web platform used. The manufacturer or producer makes no guarantee or commitment regarding the reliability or timeliness of this function.
+- Users bear all risks of using this product. Under no circumstances shall the manufacturer or producer be liable for any risk, loss, damage, compensation, liability, or expense arising from alleged functional abnormalities of the product during use (including but not limited to undelivered push messages or failed automation execution) or from failure to achieve its intended effect or purpose.
+
+### Warning: Do Not Swallow the Battery — Chemical Burn Hazard!
+
+- This product contains a battery. If swallowed, a battery can cause severe internal burns in as little as 2 hours and can lead to death.
+- Replacing the battery with an incorrect type creates a risk of fire or explosion; replace only with the same or an equivalent type.
+- Keep new and used batteries away from children.
+- If the battery compartment does not close securely, stop using the product and keep it away from children.
+- If you think a battery may have been swallowed or placed inside any part of the body, seek immediate medical attention.
+- Do not throw batteries into fire, microwave ovens, or ovens, as this may cause the battery to explode.
+- Do not disassemble, impact, crush, cut, or mechanically damage the battery in any way, as this may cause it to explode.
+- Do not expose the battery to extremely low air pressure or extremely high temperatures, as this may cause explosion and leakage of flammable liquid or gas.
+- Do not dispose of used batteries casually; dispose of them safely in accordance with national and local regulations.
+
+## Micro-Power Device Usage Statement
+
+- The Zigbee/Thread technology used in this product complies with the technical requirements for Category F general micro-power devices in the "Catalogue and Technical Requirements for Micro-Power Short-Range Radio Transmission Equipment", and is used for data transmission applications. It uses an integrated antenna; for control, adjustment, and switching methods, refer to the relevant sections of this manual.
+- Do not change the usage scenario or conditions without authorization, expand the transmission frequency range, increase the transmission power (including adding external RF power amplifiers), or change the transmitting antenna without authorization.
+- It must not cause harmful interference to other lawful radio stations, nor claim protection from harmful interference.
+- It must tolerate interference from industrial, scientific, and medical (ISM) equipment radiating RF energy, or from other lawful radio stations.
+- If it causes harmful interference to other lawful radio stations, stop using it immediately and take measures to eliminate the interference before resuming use.
+- When using micro-power devices aboard aircraft or within electromagnetic environment protection zones of military and civilian radio stations (such as radio astronomy observatories, meteorological radar stations, and satellite earth stations, including telemetry, ranging, receiving, and navigation stations) and airports designated by laws, regulations, national rules, and standards, comply with the electromagnetic environment protection rules and the regulations of the relevant industry authorities.
+- The use of any model remote controllers is prohibited within a 5,000 m radius centered on the midpoint of an airport runway.
+- The operating temperature of this micro-power device is -10°C to 55°C, powered by 3 V DC.
+
+## Names and Content of Hazardous Substances in the Product
+
+Table of names and content of hazardous substances in the product
+
+| Component | Lead<br />(Pb) | Mercury<br />(Hg) | Cadmium<br />(Cd) | Hexavalent chromium<br />[Cr(VI)] | Polybrominated biphenyls<br />(PBBs) | Polybrominated diphenyl ethers<br />(PBDEs) | Di(2-ethylhexyl) phthalate<br />(DEHP) | Butyl benzyl phthalate<br />(BBP) | Dibutyl phthalate<br />(DBP) | Diisobutyl phthalate<br />(DIBP) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| External components | O | O | O | O | O | O | O | O | O | O |
+| Battery box assembly | O | O | O | O | O | O | O | O | O | O |
+| Internal components | O | O | O | O | O | O | O | O | O | O |
+| Circuit board assembly | X | O | O | O | O | O | O | O | O | O |
+| Battery assembly | O | O | O | O | O | O | O | O | O | O |
+
+:::tip
+- Meaning of the symbols in the table:
+    - O: indicates that the content of the hazardous substance in all homogeneous materials of the component does not exceed the limits of the national standard on restricted use of hazardous substances in electrical and electronic products.
+    - X: indicates that the content of the hazardous substance in at least one homogeneous material of the component exceeds the limits of the national standard on restricted use of hazardous substances in electrical and electronic products.
+- Components not listed above indicate that their hazardous substance content does not exceed the limits of the national standard on restricted use of hazardous substances in electrical and electronic products.
+:::
+
+## Warranty
+
+After-sales service for this product strictly follows relevant national safety and quality standards. During the warranty period, after-sales service is provided for product quality issues caused by material or workmanship defects, as follows:
+
+### Warranty Policy
+
+Within the warranty period, you are entitled to free replacement and repair services in accordance with these terms. If the product exhibits a performance fault listed in the "[Product Performance Fault Table](#product-performance-fault-table)", and the fault is confirmed by the after-sales service center, you are entitled to the following free services.
+
+| Service Type | Service Policy |
+| -- | -- |
+| Replacement | Replacement for product quality reasons within 15 days from the day after receipt |
+| Repair | Repair for product quality reasons within 1 year from the day after receipt |
+
+### Product Performance Fault Table
+
+| Name | Performance Faults |
+| -- | -- |
+| Alarm | <ul><li>Indicator failure</li><li>Button failure</li><li>Wireless connection failure</li><li>Smoke detection failure</li><li>Audible/visual alarm failure</li></ul> |
+
+### Out-of-Warranty Conditions
+
+- Unauthorized repair, misuse, collision, negligence, abuse, liquid ingress, accident, modification, incorrect use of accessories not intended for this product, or tearing off or altering labels or anti-counterfeit marks;
+- Exceeding the specified warranty period;
+- Issues caused by the network environment, third-party system compatibility, or software faults of unofficial integrations;
+- Damage caused by force majeure;
+- Conditions not matching the performance faults listed in the "[Product Performance Fault Table](#product-performance-fault-table)";
+- Performance faults listed in the "[Product Performance Fault Table](#product-performance-fault-table)" caused by human factors to the product or its accessories.
+
+### Notes
+
+- Since the packaging box is needed to ensure safe transport, it is recommended to keep the box for at least 30 days from the date of receipt;
+- This product is sold only in mainland China (excluding Hong Kong, Macao, and Taiwan). After-sales service is therefore provided only in mainland China (excluding Hong Kong, Macao, and Taiwan), and these warranty terms apply only to mainland China (excluding Hong Kong, Macao, and Taiwan).
+
+:::tip
+Illustrations of the product, accessories, and user interfaces in this manual are schematic diagrams for reference only. Due to product updates and upgrades, the actual product may differ slightly from the illustrations; the actual product shall prevail.
+:::
