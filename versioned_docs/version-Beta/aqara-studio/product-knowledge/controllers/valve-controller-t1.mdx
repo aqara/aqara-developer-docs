@@ -1,7 +1,342 @@
 ---
-hide_title: true
-hide_table_of_contents: true
-draft: true 
+title: "Valve Controller T1"
+description: "This article covers the basic information, specifications, installation, features, and related operation and maintenance notes for the Valve Controller T1."
+keywords: ["Aqara Docs", "Aqara Studio", "Product Manual", "Valve Controller T1", "valve controller t1"]
 ---
-
 # Valve Controller T1
+
+## Product Information
+
+### Basic Information
+
+| Parameter | Description |
+| -- | -- |
+| Chinese name | 智能阀门控制器 T1 |
+| English name | Valve Controller T1 |
+| Product model | ZNFMJXS11LM / VC-X01D / VC-X01E |
+| Product type | Controller (Zigbee smart controller) |
+
+## Product Parameters
+
+### Basic Parameters
+
+| Parameter | Description |
+| -- | -- |
+| Dimensions | 93 × 72 × 84 mm (3.66 × 2.83 × 3.31 in.) |
+| Wireless connectivity | Zigbee |
+| Power supply | 4 × AA dry batteries |
+| Valve pressure | 1.6 MPa |
+| Torque | ≤ 3.6 N·m |
+| Operating temperature | -10°C to 50°C |
+| Operating humidity | 0–95% RH, non-condensing |
+| Valve open/close time | 5–20 s |
+| Compatible pipe sizes | 1/2", 3/4", and 1" pipes (DN15 / DN20 / DN25) |
+| Compatible valve types | Lever-handle valves, butterfly valves |
+| Controller type | 1. L-type |
+| Pollution degree | 2 |
+| Standard | GB/T 14536.1-2022 |
+
+## Product Appearance
+
+### Outline Drawing
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image1.png" alt="Outline drawing" style={{ width: '70%' }} />
+
+## Product Overview
+
+The Aqara Valve Controller T1 is a smart valve controller based on the Zigbee wireless communication protocol, suitable for smart control, motorized control, and manual control of valves on water pipes and similar piping. It can work with sensors such as water leak sensors to control valves and handle hazards, effectively protecting household property and personal safety.
+
+## Sales Information
+
+### Sales Regions
+
+China, Europe, Russia, North America, Australia
+
+## Installation Instructions
+
+### Installation Conditions Check
+
+| Item | Description |
+| -- | -- |
+| Installation space | Reserve at least 187 × 248 mm above the pipe (horizontal 50 + 98 + 100 mm, vertical 30 + 157 mm) |
+| Mechanical arm | Before connecting the device, confirm there are no foreign objects or interference within the 0–90° travel range to avoid damaging the device during commissioning |
+| Valve status | Open and close the valve manually once to confirm it operates normally, and set the valve to the open position |
+| Compatibility check | The mounting bracket fits up to DN20; DN25 pipes require pipe-clamp mounting; butterfly valves require replacing the rotating arm using the accessory kit |
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image2.png" alt="Installation conditions check" style={{ width: '70%' }} />
+
+### Installation Precautions
+
+- During installation, make sure the center axis of the device's output shaft is aligned with the valve's rotation axis.
+- If the gap between the bracket and the pipe is large, first fit the rubber gasket around the outside of the pipe, then clamp it with the mounting bracket.
+- Remove the batteries while adjusting the device to prevent accidental presses of the control button from setting the device in motion.
+- When replacing the rotating arm for butterfly valve installation, do not lock the nut dead-tight; after installation, operate the device once to confirm it works normally.
+- Indoor use only; protect from moisture; keep away from heat sources and children; use at altitudes below 2,000 m.
+
+### Installation Steps
+
+#### Method 1: 1/2" / 3/4" pipes (bracket mounting)
+
+1. Locate the valve pipe where the device will be installed. Open and close the valve manually once to confirm it operates normally, and set it to the open position; confirm the reserved space and the mechanical arm's travel range.
+
+2. Pre-mount the 2 mounting brackets on the pipe with screws (do not tighten at this point); if the gap is large, first fit the rubber gasket.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image3.png" alt="Installation step 2" style={{ width: '70%' }} />
+
+3. Move the device onto the valve, fasten the rotating arm to the valve handle, and make sure the center axis of the device's output shaft is aligned with the valve's rotation axis.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image4.png" alt="Installation step 3" style={{ width: '70%' }} />
+
+4. Tighten the mounting bracket screws to ensure the device is stable.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image5.png" alt="Installation step 4" style={{ width: '70%' }} />
+
+5. Open the battery compartment, insert 4 AA batteries, and close the compartment again.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image6.png" alt="Installation step 5" style={{ width: '70%' }} />
+
+6. Single-press the operation button; the device performs one closing action. If the device wobbles or slips off the valve handle during the process, refasten it. Installation is complete once the device remains stable during operation.
+
+#### Method 2: DN25 / 1" pipes (pipe-clamp mounting)
+
+1. Locate the valve pipe where the device will be installed. Open and close the valve manually once to confirm it operates normally, and set the valve to the open position.
+
+    :::tip
+    - Reserve at least 187 × 248 mm of space above the pipe to ensure enough room for installation.
+    - Before connecting the device, make sure there are no foreign objects or interference within the mechanical arm's 0–90° travel range to prevent damage during commissioning.
+    :::
+
+2. Use screws to attach the 2 mounting brackets to the device (note: in this method, the brackets are attached to the device first, not to the pipe).
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image7.png" alt="Installation step 2" style={{ width: '70%' }} />
+
+3. Adjust the pipe clamp: turn the screw to loosen the clamp, pass the clamp through the holes under the bracket, and complete the bracket-clamp assembly.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image8.png" alt="Installation step 3" style={{ width: '70%' }} />
+
+4. Move the device onto the valve, fasten the rotating arm to the valve handle, and carefully check the device's mounting position to ensure the center axis of the device's output shaft is aligned with the valve's rotation axis.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image9.png" alt="Installation step 4" style={{ width: '70%' }} />
+
+5. Tighten the mounting screws so the pipe clamp grips the pipe firmly and the device is stable.
+
+    :::note
+    If the gap between the bracket and the pipe is large during installation, first fit the rubber gasket around the outside of the pipe, then clamp the pipe with the pipe clamp.
+    :::
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image10.png" alt="Installation step 5" style={{ width: '70%' }} />
+
+6. Open the battery compartment, install the batteries, and close the compartment again.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image11.png" alt="Installation step 6" style={{ width: '70%' }} />
+
+7. Single-press the operation button; the device performs one closing action. If the device wobbles or slips off the valve handle during operation, refasten it. Installation is complete once the device remains stable during operation.
+
+    :::tip
+    Remove the batteries while adjusting the device's stability to prevent accidental operation during adjustment.
+    :::
+
+#### Method 3: Butterfly valve (with rotating arm replacement)
+
+1. Locate the valve pipe where the device will be installed. Open and close the valve manually once to confirm it operates normally, and set the valve to the open position.
+
+    :::tip
+    - Reserve at least 187 × 248 mm of space above the pipe to ensure enough room for installation.
+    - Before connecting the device, make sure there are no foreign objects or interference within the mechanical arm's 0–90° travel range to prevent damage during commissioning.
+    :::
+
+2. Open the butterfly valve handle accessory kit and assemble the fixture: fasten the rotating arm to the fixture with 3 screws, and pre-install the other 2 screws in the holes under the fixture.
+
+    :::note
+    The smooth side of the rotating arm faces up; the holes under the fixture face the inner side of the rotating arm.
+    :::
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image12.png" alt="Installation step 2" style={{ width: '70%' }} />
+
+3. Use a hex wrench or pliers to rotate counterclockwise and loosen the hex nut under the device, then remove the nut, washer, and the original rotating arm intended for lever-handle valves.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image13.png" alt="Installation step 3" style={{ width: '70%' }} />
+
+4. Install the butterfly valve handle rotating arm onto the device in the following order: nut from the accessory kit → rotating arm → fixing nut.
+
+    :::note
+    Do not tighten the nut dead-tight during installation; after installation, operate the device once to confirm it functions normally.
+    :::
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image14.png" alt="Installation step 4" style={{ width: '70%' }} />
+
+5. Move the device onto the valve and fasten the rotating arm to the valve handle. Pay attention to the device's mounting position and make sure the axis of the rotating arm is aligned with the axis of the valve handle.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image15.png" alt="Installation step 5" style={{ width: '70%' }} />
+
+    :::tip
+    The illustration shows installation on DN15 / DN20 pipes.
+    :::
+
+6. Tighten the mounting bracket screws to ensure the device is stable.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image16.png" alt="Installation step 6" style={{ width: '70%' }} />
+
+7. Adjust the fixture screws according to the style of the butterfly valve handle, ensuring the fixture holds the handle securely with no interference during operation.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image17.png" alt="Installation step 7" style={{ width: '70%' }} />
+
+8. Open the battery compartment, install the batteries, and close the compartment again.
+
+    <img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image18.png" alt="Installation step 8" style={{ width: '70%' }} />
+
+9. Single-press the controller button once; the device performs one closing action. If the device wobbles or slips off the valve handle during operation, refasten it. Installation is complete once the device remains stable during operation.
+
+    :::tip
+    Remove the batteries while adjusting the device's stability to prevent accidental operation during adjustment.
+    :::
+
+### Battery Installation
+
+This product is battery-powered, with no external power wiring.
+
+Open the battery compartment, insert 4 AA dry batteries, and close the compartment.
+
+- The battery type must be correct; never mix new and old batteries, or batteries of different brands or types (alkaline, carbon-zinc, rechargeable).
+- Do not charge non-rechargeable batteries; remove used batteries from the controller and recycle them according to local regulations; keep them away from children; never dispose of them in household trash or incinerate them.
+- There is a risk of explosion if the battery is replaced with an incorrect type.
+- Handling leaking batteries: remove them immediately, preferably wearing plastic gloves; if you contact the contents, wash with soap and water; if irritation persists or the contents get into the eyes (rinse for 15 minutes), seek medical attention.
+
+### Device Pairing
+
+- Log in to the Aqara Studio web page or the Aqara Life App.
+- Confirm that a hub is bound to the current account; if not, add one according to the hub's manual.
+- Open the platform, select Zigbee devices, and add the child device under the hub.
+- If adding fails, move the product closer to the hub, power-cycle it, and try again.
+- Control the device via the Aqara Studio web page or the Aqara Life App. If the open/closed status changes, the connection is normal.
+- Effective range verification: press the pairing button 3 times in a row; if the hub emits a prompt tone, the device can communicate effectively with the hub.
+- After binding, update the firmware to the latest version before use.
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image19.png" alt="Device pairing" style={{ width: '70%' }} />
+
+## Product Functions
+
+### Function Description
+
+#### Button Control
+
+With the device powered, single-press the "Control" button to perform an open/close action; the status indicator flashes green during operation.
+
+#### Manual Control
+
+Press the clutch "PUSH" button and rotate the arm manually; release after rotating. If the PUSH button does not spring back after release, gently wiggle the arm; a "click" sound indicates it has reset.
+
+#### Remote and Linked Control
+
+Can work with devices such as water leak sensors for hazard detection, notification, and handling.
+
+### Indicator Description
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image20.png" alt="Indicator description" style={{ width: '70%' }} />
+
+### Button Description
+
+| Button | Description |
+| -- | -- |
+| Operation button | Single press to open/close the valve. |
+| Clutch PUSH button | Press to rotate the arm manually; it resets when released. |
+| Pairing button | 3 consecutive presses = communication range verification; 1 press = clear alarm; 5 consecutive presses = device reset. |
+
+## Precautions
+
+### Usage Precautions
+
+- Indoor use only; do not use outdoors;
+- Protect from moisture; do not splash water or other liquids onto the product;
+- Do not place near heat sources;
+- Do not allow children to play with the controller; keep the device away from children;
+- This product is intended only to enhance home entertainment and convenience and to provide device status reminders. The manufacturer assumes no responsibility for risks or property losses caused by users violating the instructions and precautions;
+- Do not repair it yourself; repairs must be performed by authorized professionals;
+- Suitable for safe use only at altitudes below 2,000 m.
+
+## Product Certifications
+
+- Quality inspection report
+- CE RED
+- FCC
+- IC
+- MIC
+- RCM
+
+## Product Warranty
+
+### Warranty Statement
+
+After-sales service for this product strictly follows the Law of the People's Republic of China on the Protection of Consumer Rights and Interests and the Product Quality Law of the People's Republic of China, providing the "three guarantees" (return, replacement, repair) service.
+
+### Warranty Policy
+
+Within the "three guarantees" validity period, you are entitled to free return, replacement, and repair services in accordance with these terms. Returns, replacements, and repairs must be processed with the invoice.
+
+- No-reason return within 7 days from the day after receipt (for e-commerce purchase channels); shipping costs are borne by the user;
+- If the product exhibits a performance fault listed in the "Product Performance Fault Table", and the fault is confirmed by the after-sales service center, you are entitled to the following free services.
+
+:::tip
+Since the packaging box is needed to ensure safe transport, it is recommended to keep the box for at least 30 days from the day after receipt.
+:::
+
+### Out-of-Warranty Conditions
+
+- Unauthorized repair, misuse, collision, negligence, abuse, liquid ingress, accident, modification, incorrect use of accessories not intended for this product, or tearing off or altering labels or anti-counterfeit marks;
+- Exceeding the "three guarantees" validity period;
+- Damage caused by force majeure;
+- Conditions not matching the performance faults listed in the "[Product Performance Fault Table](#product-performance-fault-table)";
+- Performance faults listed in the "[Product Performance Fault Table](#product-performance-fault-table)" caused by human factors to the product or its accessories.
+
+### Product Performance Fault Table
+
+- Surface cracking or damage due to structural or material factors
+- Indicator light failure
+- Button failure
+- Control function failure
+
+## Troubleshooting Guide
+
+### Symptoms
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/valve-controller-t1-image21.png" alt="Symptoms" style={{ width: '70%' }} />
+
+## Product Highlights
+
+### Highlights
+
+- **Leak linkage for immediate hazard handling**: Works with water leak sensors and other devices; a detected leak triggers valve closing without anyone on site, reducing water damage losses.
+- **Manual valve closing even without power or network**: Press the clutch "PUSH" button to rotate the arm manually and open/close the valve. No disassembly is needed, and emergency operation is unaffected by power or network status.
+- **Fits mainstream pipes and valves**: Torque ≤3.6 N·m; fits 1/2", 3/4", and 1" pipes (DN15 / DN20 / DN25) as well as lever-handle valves and butterfly valves, with no need to replace existing valves.
+- **Battery-powered, wire-free installation**: Powered by 4 AA dry batteries, so installation is not limited by power outlet locations. Ideal for retrofitting existing homes.
+- **Three mounting methods for existing piping**: Bracket mounting, pipe-clamp mounting, and butterfly valve arm replacement; installation requires only 187 × 248 mm of reserved space above the pipe.
+
+## FAQ
+
+### Is a hub required?
+
+Yes. A device with Zigbee 3.0 hub functionality is required, connected via Aqara Studio or Aqara Life.
+
+### Which pipes and valves are supported?
+
+1/2", 3/4", and 1" pipes (DN15 / DN20 / DN25), lever-handle valves and butterfly valves. The mounting bracket fits up to DN20; DN25 requires pipe-clamp mounting; butterfly valves require replacing the rotating arm using the accessory kit.
+
+### How long does opening/closing take? What water pressure can it withstand?
+
+Valve open/close action takes 5–20 s; valve pressure 1.6 MPa; torque ≤3.6 N·m.
+
+### How do I install the batteries, and what should I watch out for?
+
+4 AA dry batteries; do not mix new/old or different types of batteries; replacing with an incorrect type creates a risk of explosion. Remove the batteries before commissioning or adjusting the device to prevent accidental operation.
+
+### Can I still close the valve during a power outage or network failure?
+
+Yes. Press the clutch "PUSH" button and rotate the arm manually to open/close the valve; it resets when released. This does not depend on power or network.
+
+### The PUSH button doesn't spring back after being pressed?
+
+Gently wiggle the arm; a "click" sound indicates it has reset.
+
+### Can it be linked with leak detection?
+
+Yes. It can work with water leak sensors and other devices to identify hazards, push notifications, and close the valve remotely; automation rules can also be set up in Aqara Studio or Aqara Life.

@@ -1,7 +1,201 @@
 ---
-hide_title: true
-hide_table_of_contents: true
-draft: true 
+title: "Temperature and Humidity Sensor T1"
+description: "This article covers the product introduction, device pairing, installation, specifications, FAQ, and warranty for the Temperature and Humidity Sensor T1."
+keywords: ["Aqara Docs", "Aqara Studio", "Product Manual", "Temperature and Humidity Sensor T1", "temperature and humidity sensor t1"]
 ---
 
 # Temperature and Humidity Sensor T1
+
+## Product Introduction
+
+The Aqara Temperature and Humidity Sensor T1 is a sensor based on the Zigbee 3.0 wireless communication protocol that measures ambient temperature, humidity, and atmospheric pressure, accurately detecting subtle changes in temperature, humidity, and pressure. The Aqara Temperature and Humidity Sensor T1 can use changes in ambient temperature, humidity, and atmospheric pressure as automation conditions, working with the hub or other devices to execute a variety of smart scenes.
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/temperature-and-humidity-sensor-t1-image1.png" alt="Product appearance and components" style={{ width: '70%' }} />
+
+| Component | Description |
+| -- | -- |
+| Reset button | Press and hold 5 s: reset/pair; single press: effective communication range verification / locate device |
+| Indicator light | Indicates pairing and operating status |
+
+## Adding the Device
+
+This product can be added via the Aqara Life App or the Aqara Studio web platform. Choose either method to complete device pairing.
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/temperature-and-humidity-sensor-t1-image2.png" alt="Pairing methods: Aqara Studio web platform or Aqara Life App" style={{ width: '70%' }} />
+
+### Adding via the Aqara Life App
+
+Search for and download the latest version of the Aqara Life App from the Aqara official website, the Apple App Store, or Google Play. Follow the "Add Device" flow in the app to add the device.
+
+### Adding via the Aqara Studio Web Platform
+
+Log in to the Aqara Studio web platform and follow the on-screen instructions to add the device.
+
+:::tip
+- Make sure the device is in pairing mode during setup (indicator light in breathing state). If the indicator is in another state, press and hold the reset button for 5 seconds until the LED indicator starts blinking, then release. The device will re-enter pairing mode.
+- If adding fails, move the device closer to the hub and try again.
+- For help, visit: www.aqara.com/support.
+:::
+
+## Firmware Update
+
+For the best experience, after adding the device, first update the device firmware to the latest version on the settings page in the app before use.
+
+## Installation
+
+Effective range verification: At the intended installation location, single-press the reset button. If the hub emits a prompt tone, the device can communicate effectively with the hub.
+
+- To ensure stable wireless communication, avoid installing on metal surfaces.
+
+### Method 1
+
+No adhesive needed; place the sensor directly at the desired location.
+
+### Method 2
+
+Peel off the protective film of the adhesive pad and stick the sensor at the desired location.
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/temperature-and-humidity-sensor-t1-image3.png" alt="Peel off the protective film and stick the sensor at the desired location" style={{ width: '70%' }} />
+
+:::tip
+Make sure the mounting surface is clean and dry.
+:::
+
+## Specifications
+
+| Parameter | Description |
+| -- | -- |
+| Product model | WSDCGQ12LM |
+| Dimensions | 36 × 36 × 9 mm |
+| Wireless connectivity | Zigbee 3.0 |
+| Battery model | CR2032 |
+| Standard | Q/QLML006 |
+| Temperature range and accuracy | -20°C to +50°C, ±0.3°C |
+| Humidity range and accuracy | 0–100% RH, ±3% |
+| Atmospheric pressure range and accuracy | 30 kPa–110 kPa, ±120 Pa |
+
+## FAQ
+
+### How do I add the Aqara Temperature and Humidity Sensor T1 to a hub?
+
+First place the Aqara Temperature and Humidity Sensor T1 near the hub. Open the app, tap "Add Child Device" on the hub's device page, then select "Aqara Temperature and Humidity Sensor T1" and follow the on-screen instructions. When the hub emits a prompt tone, the device has been added successfully.
+
+### Why did the Aqara Temperature and Humidity Sensor T1 fail to connect? How do I reconnect it?
+
+Possible causes:
+
+- Incorrect operation. Re-add the device following the device-adding procedure;
+- Too far from the hub. Move the device closer to the hub and add it again;
+- The hub has exceeded its child-device capacity.
+
+### Why does the Aqara Temperature and Humidity Sensor T1 frequently go offline?
+
+Possible causes:
+
+- The device is far from the hub. Verify the distance between the sensor and the hub, and install the device closer to the hub;
+- The battery is low or dead. Replace it with a new battery;
+- The sensor is installed on a metal surface and the signal is interfered with.
+
+### How do I verify that the current installation location is suitable?
+
+After the sensor is connected, before mounting it, press the sensor's button once. If you hear the multifunctional hub announce "Connection normal", the current location is suitable; if not, move the sensor closer and try again.
+
+### What are the installation precautions for the Aqara Temperature and Humidity Sensor T1?
+
+- Do not place it too far from the hub. Before installation, press the reset button once and install only after hearing the hub confirm the connection is normal;
+- It can be mounted with adhesive or simply placed;
+- Avoid places exposed to rain or heavy water vapor;
+- Avoid installing inside refrigerators, in kitchens, or in bathrooms.
+
+### How do I reset the Aqara Temperature and Humidity Sensor T1?
+
+If you no longer want to use it or want to add it to another hub, press and hold the reset button for more than 5 seconds until the indicator flashes three times. The hub will then announce "Device deleted".
+
+### What does the button on the Aqara Temperature and Humidity Sensor T1 do?
+
+A single press verifies the connection with the hub and immediately reports the currently detected temperature and humidity data to the hub; a long press is used to add or reset the child device.
+
+### How accurate is the Aqara Temperature and Humidity Sensor T1?
+
+Temperature accuracy ±0.3°C, humidity accuracy ±3%, atmospheric pressure accuracy ±120 Pa.
+
+### How often does the Aqara Temperature and Humidity Sensor T1 upload data?
+
+If there is no significant change in temperature, humidity, or pressure, it reports data once per hour. If the temperature changes by more than 0.5°C, the humidity by more than 6%, or the pressure by ≥25 Pa, it reports data immediately.
+
+### What is the maximum range between the Aqara Temperature and Humidity Sensor T1 and the hub? Can it work through walls?
+
+The indoor range is about 10 meters (including through walls), and the outdoor range is about 65 meters.
+
+### Why does communication between the hub and the Aqara Temperature and Humidity Sensor T1 sometimes work and sometimes not, even when the connection is normal?
+
+Make sure the distance between the hub and the sensor is within the effective range of 10 meters. If this occurs, it is best to install the sensor closer to the hub.
+
+## Safety Precautions
+
+- This product is not a toy; keep it away from children;
+- This product is for indoor use only; do not use it in humid environments or outdoors;
+- Protect it from moisture; do not splash water or other liquids onto the product;
+- Do not place the product near heat sources. Do not place it in an enclosed location without normal ventilation;
+- Do not attempt to repair the product yourself; repairs must be performed by authorized professionals;
+- This product is intended only to enhance home entertainment and convenience and to provide device status reminders. If a user violates the product instructions and these precautions, the manufacturer assumes no responsibility for any resulting risks or property losses.
+
+## Service Policy
+
+The after-sales service policy for this product is as follows.
+
+### Service Types and Policies
+
+| Service Type | Service Policy |
+| -- | -- |
+| Return | Return for product quality reasons within 7 days from the day after receipt |
+| Replacement | Replacement for product quality reasons within 15 days from the day after receipt |
+| Repair | Repair for product quality reasons within 1 year from the day after receipt |
+
+### Warranty Statement
+
+After-sales service for this product strictly follows the Law of the People's Republic of China on the Protection of Consumer Rights and Interests and the Product Quality Law of the People's Republic of China, providing the "three guarantees" (return, replacement, repair) service as follows:
+
+Within the "three guarantees" validity period, you are entitled to free return, replacement, and repair services in accordance with these terms. Returns, replacements, and repairs must be processed with the invoice.
+
+### Warranty Policy
+
+- No-reason return within 7 days from the day after receipt (for e-commerce purchase channels); shipping costs are borne by the user;
+- If the product exhibits a performance fault listed in the "[Product Performance Fault Table](#product-performance-fault-table)", and the fault is confirmed by the after-sales service center, you are entitled to the following free services.
+
+:::tip
+Since the packaging box is needed to ensure safe transport, it is recommended to keep the box for at least 30 days from the day after receipt.
+:::
+
+### Out-of-Warranty Conditions
+
+- Unauthorized repair, misuse, collision, negligence, abuse, liquid ingress, accident, modification, incorrect use of accessories not intended for this product, or tearing off or altering labels or anti-counterfeit marks;
+- Exceeding the "three guarantees" validity period;
+- Damage caused by force majeure;
+- Conditions not matching the performance faults listed in the "[Product Performance Fault Table](#product-performance-fault-table)";
+- Performance faults listed in the "[Product Performance Fault Table](#product-performance-fault-table)" caused by human factors to the product or its accessories.
+
+### Product Performance Fault Table
+
+| Name | Performance Faults |
+| -- | -- |
+| Temperature and Humidity Sensor T1 | <ul><li>Surface cracking or damage due to structural or material factors</li><li>Indicator light failure</li><li>Button failure</li><li>Zigbee connection failure</li><li>Temperature detection failure</li><li>Humidity detection failure</li><li>Atmospheric pressure detection failure</li></ul> |
+
+## Names and Content of Hazardous Substances in the Product
+
+Table of names and content of hazardous substances in the product
+
+| Component | Lead<br />(Pb) | Mercury<br />(Hg) | Cadmium<br />(Cd) | Hexavalent chromium<br />[Cr(VI)] | Polybrominated biphenyls<br />(PBBs) | Polybrominated diphenyl ethers<br />(PBDEs) | Di(2-ethylhexyl) phthalate<br />(DEHP) | Butyl benzyl phthalate<br />(BBP) | Dibutyl phthalate<br />(DBP) | Diisobutyl phthalate<br />(DIBP) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| External components | O | O | O | O | O | O | O | O | O | O |
+| Battery box assembly | O | O | O | O | O | O | O | O | O | O |
+| Internal components | O | O | O | O | O | O | O | O | O | O |
+| Circuit board assembly | X | O | O | O | O | O | O | O | O | O |
+| Battery assembly | O | O | O | O | O | O | O | O | O | O |
+
+:::tip
+- Meaning of the symbols in the table:
+    - O: indicates that the content of the hazardous substance in all homogeneous materials of the component does not exceed the limits of the national standard on restricted use of hazardous substances in electrical and electronic products.
+    - X: indicates that the content of the hazardous substance in at least one homogeneous material of the component exceeds the limits of the national standard on restricted use of hazardous substances in electrical and electronic products.
+- Components not listed above indicate that their hazardous substance content does not exceed the limits of the national standard on restricted use of hazardous substances in electrical and electronic products.
+:::

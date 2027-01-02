@@ -1,7 +1,187 @@
 ---
-hide_title: true
-hide_table_of_contents: true
-draft: true 
+title: "Water Leak Sensor T1"
+description: "This article covers the product introduction, components, installation, device pairing, specifications, FAQ, and warranty for the Water Leak Sensor T1."
+keywords: ["Aqara Docs", "Aqara Studio", "Product Manual", "Water Leak Sensor T1", "water leak sensor t1"]
 ---
-
 # Water Leak Sensor T1
+
+## Product Introduction
+
+The Aqara Water Leak Sensor T1 is a sensor based on the Zigbee 3.0 wireless communication protocol that detects both the transition from dry to wet and from wet back to dry. The Aqara Water Leak Sensor T1 can use leak detection as an automation condition, working with the hub or other devices to execute a variety of smart scenes.
+
+## Components
+
+| Component | Description |
+| -- | -- |
+| Indicator light | Device status indication |
+| Reset button | Press and hold 5 s: reset/pair; single press: effective communication range verification / locate device |
+| Detection probes | Immersion / leak detection |
+
+:::tip
+The sensor antenna is located above the "water drop" icon.
+:::
+
+## Installation
+
+Effective range verification: At the intended installation location, single-press the reset button. The hub emits a prompt tone, indicating that the device can communicate effectively with the hub.
+
+:::tip
+To ensure stable wireless communication, avoid installing on metal surfaces.
+:::
+
+### Method 1
+
+Place the sensor directly at the desired location.
+
+### Method 2
+
+Use a hex screwdriver to loosen the detection probes and attach wires for use in more scenarios.
+
+## Adding the Device
+
+Follow the hub's manual to add the hub via the Aqara Life App or the Aqara Studio web platform.
+
+:::tip
+- Make sure the device is in pairing mode during setup (indicator light blinking). If the indicator is in another state, press and hold the reset button for 5 seconds until the LED indicator starts blinking, then release. The device will re-enter pairing mode.
+- Firmware update: For the best experience, after adding the device, first update the device firmware to the latest version on the device settings page in the Aqara Life App or the Aqara Studio web platform before use.
+- If adding fails, move the device closer to the hub and try again. For help, visit: www.aqara.com/support.
+:::
+
+### Adding via the Aqara Life App
+
+Search for and download the latest version of the Aqara Life App from the Aqara official website, the Apple App Store, or Google Play. Follow the "Add Device" flow in the app, scan the Zigbee 3.0 Install Code on the product packaging or the printed manual, and complete device adding.
+
+### Adding via the Aqara Studio Web Platform
+
+Log in to the Aqara Studio web platform and follow the on-screen instructions to add the device.
+
+## Specifications
+
+| Parameter | Description |
+| -- | -- |
+| Product model | SJCGQ12LM |
+| Wireless connectivity | Zigbee 3.0 |
+| Standard | Q/QLML015 |
+| Operating temperature | -10°C to +55°C |
+| Operating humidity | 0–100% RH |
+| Dimensions | 50 × 50 × 15 mm |
+| Battery model | CR2032 |
+
+## FAQ
+
+### Why does the Aqara Water Leak Sensor frequently go offline?
+
+Possible causes:
+
+- The device is far from the hub. Verify the distance between the sensor and the hub, and install the device closer to the hub;
+- The battery is low or dead. Replace it with a new battery;
+- The device is installed on a metal surface and the signal is interfered with.
+
+### Why did the Aqara Water Leak Sensor fail to connect? How do I reconnect it?
+
+Possible causes:
+
+- Incorrect operation. Re-add the device following the device-adding procedure;
+- Too far from the hub. Move the device closer to the hub and add it again;
+- The hub's child-device capacity has been exceeded.
+
+### What functions does the Aqara Water Leak Sensor have?
+
+The Aqara Water Leak Sensor detects leaks and immersion, monitoring both the transition from dry to wet and from wet back to dry. When a leak or immersion occurs, it pushes real-time alarm notifications via the app and can trigger linked control of other smart hardware through the hub.
+
+### How does the Aqara Water Leak Sensor work?
+
+The Aqara Water Leak Sensor uses the conductivity of water. When both probes touch water at the same time, a current loop is formed, and the sensor reports the immersion/leak status to the hub, triggering an alarm or linked actions on other smart devices.
+
+### How does the Aqara Water Leak Sensor communicate with the hub?
+
+The Aqara Water Leak Sensor communicates with the hub via the wireless Zigbee protocol, with no wiring required. Zigbee is a short-range, low-power wireless communication technology that has become a popular communication protocol for smart home control systems in recent years. Compared with other protocols, it offers the following advantages:
+
+- Ultra-low power consumption;
+- High security;
+- Self-organizing mesh network with high child-device capacity.
+
+### Can the Aqara Water Leak Sensor be used on its own?
+
+No. The Aqara Water Leak Sensor must be used with a hub-type device, which converts between Zigbee and Wi-Fi signals.
+
+### What are the installation requirements for the Aqara Water Leak Sensor?
+
+Installation is simple and convenient: just place it on the flat surface to be monitored.
+
+### At what water level is the alarm triggered?
+
+The alarm is triggered when the detected water level reaches a height of 0.5 mm.
+
+### Where is the button on the Aqara Water Leak Sensor?
+
+The button is designed in the middle of the top shell. Pinch the top shell and bottom cover with your fingers and press firmly on the "water drop" icon to trigger the button.
+
+### How is the Aqara Water Leak Sensor powered?
+
+The Aqara Water Leak Sensor uses a CR2032 lithium coin battery with an output voltage of 3 V. Under normal conditions it works for about two years (actual battery life depends on usage).
+
+## Warranty
+
+After-sales service for this product strictly follows the Law of the People's Republic of China on the Protection of Consumer Rights and Interests and the Product Quality Law of the People's Republic of China, providing the "three guarantees" (return, replacement, repair) service as follows:
+
+### Warranty Policy
+
+Within the "three guarantees" validity period, you are entitled to free return, replacement, and repair services in accordance with these terms. Returns, replacements, and repairs must be processed with the invoice.
+
+- No-reason return within 7 days from the day after receipt (for e-commerce purchase channels); shipping costs are borne by the user;
+- If the product exhibits a performance fault listed in the "[Product Performance Fault Table](#product-performance-fault-table)", and the fault is confirmed by the after-sales service center, you are entitled to the following free services.
+
+### Service Types
+
+| Service Type | Service Policy |
+| -- | -- |
+| Return | Return for product quality reasons within 7 days from the day after receipt |
+| Replacement | Replacement for product quality reasons within 15 days from the day after receipt |
+| Repair | Repair for product quality reasons within 1 year from the day after receipt |
+
+### Product Performance Fault Table
+
+| Name | Performance Faults |
+| -- | -- |
+| Water Leak Sensor T1 | <ul><li>Surface cracking or damage due to structural or material factors</li><li>Indicator light failure</li><li>Button failure</li><li>Zigbee connection failure</li><li>Water leak detection failure</li></ul> |
+
+### Out-of-Warranty Conditions
+
+- Unauthorized repair, misuse, collision, negligence, abuse, liquid ingress, accident, modification, incorrect use of accessories not intended for this product, or tearing off or altering labels or anti-counterfeit marks;
+- Exceeding the "three guarantees" validity period;
+- Damage caused by force majeure;
+- Conditions not matching the performance faults listed in the "[Product Performance Fault Table](#product-performance-fault-table)";
+- Performance faults listed in the "[Product Performance Fault Table](#product-performance-fault-table)" caused by human factors to the product or its accessories.
+
+### Note
+
+Since the packaging box is needed to ensure safe transport, it is recommended to keep the box for at least 30 days from the day after receipt.
+
+## Safety Precautions
+
+- This product is not a toy; keep it away from children;
+- This product is for indoor use only; do not use it in humid environments or outdoors;
+- Protect it from moisture; do not splash water or other liquids onto the product;
+- Do not place the product near heat sources. Do not place it in an enclosed location without normal ventilation;
+- Do not attempt to repair the product yourself; repairs must be performed by authorized professionals;
+- This product is intended only to enhance home entertainment and convenience and to provide device status reminders. If a user violates the product instructions and these precautions, the manufacturer assumes no responsibility for any resulting risks or property losses.
+
+## Names and Content of Hazardous Substances in the Product
+
+Table of names and content of hazardous substances in the product
+
+| Component | Lead<br />(Pb) | Mercury<br />(Hg) | Cadmium<br />(Cd) | Hexavalent chromium<br />[Cr(VI)] | Polybrominated biphenyls<br />(PBBs) | Polybrominated diphenyl ethers<br />(PBDEs) | Di(2-ethylhexyl) phthalate<br />(DEHP) | Butyl benzyl phthalate<br />(BBP) | Dibutyl phthalate<br />(DBP) | Diisobutyl phthalate<br />(DIBP) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| External components | O | O | O | O | O | O | O | O | O | O |
+| Battery box assembly | O | O | O | O | O | O | O | O | O | O |
+| Internal components | O | O | O | O | O | O | O | O | O | O |
+| Circuit board assembly | X | O | O | O | O | O | O | O | O | O |
+| Battery assembly | O | O | O | O | O | O | O | O | O | O |
+
+:::tip
+- Meaning of the symbols in the table:
+    - O: indicates that the content of the hazardous substance in all homogeneous materials of the component does not exceed the limits of the national standard on restricted use of hazardous substances in electrical and electronic products.
+    - X: indicates that the content of the hazardous substance in at least one homogeneous material of the component exceeds the limits of the national standard on restricted use of hazardous substances in electrical and electronic products.
+- Components not listed above indicate that their hazardous substance content does not exceed the limits of the national standard on restricted use of hazardous substances in electrical and electronic products.
+:::

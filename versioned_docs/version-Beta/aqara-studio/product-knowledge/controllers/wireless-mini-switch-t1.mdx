@@ -1,7 +1,132 @@
 ---
-hide_title: true
-hide_table_of_contents: true
-draft: true 
+title: "Wireless Switch T1"
+description: "This article covers the product introduction, device pairing, installation, specifications, warranty, and safety precautions for the Wireless Switch T1."
+keywords: ["Aqara Docs", "Aqara Studio", "Product Manual", "Wireless Switch T1", "wireless mini switch t1"]
 ---
+# Wireless Switch T1
 
-# Wireless Mini Switch T1
+## Product Introduction
+
+The Aqara Wireless Switch T1 is a new type of wireless remote switch that supports three control methods: single press, double press, and long press. It can be placed freely wherever needed or mounted with adhesive, and works with the hub and other smart devices to execute a rich variety of smart scenes.
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/wireless-mini-switch-t1-image1.png" alt="Line drawing" style={{ width: '70%' }} />
+
+| Component | Description |
+| -- | -- |
+| Reset button | Press and hold 5 s: reset/pair; single press: effective communication range verification / locate device |
+| Button | Button |
+| Indicator light | Indicator light |
+
+## Adding the Device
+
+### Adding via the Aqara Life App
+
+Search for and download the latest version of the Aqara Life App from the Aqara official website, the Apple App Store, or Google Play. Follow the "Add Device" flow in the app to add the device.
+
+### Adding via the Aqara Studio Web Platform
+
+Log in to the Aqara Studio web platform and follow the on-screen instructions to add the device.
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/wireless-mini-switch-t1-image2.png" alt="Add the device via the Aqara Studio web platform or the Aqara Life App" style={{ width: '70%' }} />
+
+:::tip
+- Make sure the device is in pairing mode during setup (indicator light in breathing state). If the indicator is in another state, press and hold the reset button for 5 seconds until the LED indicator starts blinking, then release. The device will re-enter pairing mode.
+- Firmware update: For the best experience, after adding the device, first update the device firmware to the latest version on the settings page in the app before use.
+- If adding fails, move the device closer to the hub and try again.
+:::
+
+## Firmware Update
+
+For the best experience, after adding the device, first update the device firmware to the latest version on the settings page in the app before use.
+
+:::tip
+If the latest firmware cannot be obtained in a third-party ecosystem, add the device in Aqara Life and perform two "protocol switch" operations (e.g., switch from Thread to Zigbee and then back to Thread) to pull the latest firmware from the cloud and upgrade.
+:::
+
+## Protocol Switching
+
+If you need to switch protocols during use, first remove the device in the Aqara Life App, then press and hold the reset button for 5 seconds to reset the device and enter the pairing process. On the device pairing screen, tap "Switch Protocol", select the desired protocol, and follow the app instructions to complete setup.
+
+:::tip
+Switching protocols will erase all device settings and data. If you want to keep the configuration for later use, record the current settings first.
+:::
+
+## Installation
+
+Effective range verification: At the intended installation location, single-press the reset button. The hub emits a prompt tone, indicating that the device can communicate effectively with the hub.
+
+:::tip
+To ensure stable wireless communication, avoid installing on metal surfaces.
+:::
+
+### Method 1
+
+Place the switch directly at the desired location.
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/wireless-mini-switch-t1-image3.png" alt="Method 1" style={{ width: '70%' }} />
+
+### Method 2
+
+Peel off the protective film of the adhesive pad and stick the switch at the desired location.
+
+<img src="https://itad-aqara-docs-1300889962.aqara.com/dev/img/aqara-studio/zh/wireless-mini-switch-t1-image4.png" alt="Method 2" style={{ width: '70%' }} />
+
+:::tip
+Make sure the adhesive surface is clean and dry.
+:::
+
+## Specifications
+
+| Parameter | Description |
+| -- | -- |
+| Product model | WXKG13LM |
+| Dimensions | 45 × 45 × 12 mm |
+| Wireless connectivity | Zigbee 3.0 |
+| Battery model | CR2032 |
+| Standard | Q/QLML004 |
+| Operating temperature | -10°C to +50°C |
+| Operating humidity | 0–95% RH, non-condensing |
+
+## Warranty
+
+After-sales service for this product strictly follows the Law of the People's Republic of China on the Protection of Consumer Rights and Interests and the Product Quality Law of the People's Republic of China, providing the "three guarantees" (return, replacement, repair) service as follows:
+
+### Warranty Policy
+
+Within the "three guarantees" validity period, you are entitled to free return, replacement, and repair services in accordance with these terms. Returns, replacements, and repairs must be processed with the invoice.
+
+- No-reason return within 7 days from the day after receipt (for e-commerce purchase channels); shipping costs are borne by the user;
+- If the product exhibits a performance fault listed in the "[Product Performance Fault Table](#product-performance-fault-table)", and the fault is confirmed by the after-sales service center, you are entitled to the following free services.
+
+| Service Type | Service Policy |
+| -- | -- |
+| Return | Return for product quality reasons within 7 days from the day after receipt |
+| Replacement | Replacement for product quality reasons within 15 days from the day after receipt |
+| Repair | Repair for product quality reasons within 1 year from the day after receipt |
+
+### Note
+
+Since the packaging box is needed to ensure safe transport, it is recommended to keep the box for at least 30 days from the day after receipt.
+
+### Product Performance Fault Table
+
+| Name | Performance Faults |
+| -- | -- |
+| Wireless Switch T1 | <ul><li>Surface cracking or damage due to structural or material factors</li><li>Indicator light failure</li><li>Button failure</li><li>Reset button failure</li><li>Zigbee connection failure</li></ul> |
+
+## Out-of-Warranty Conditions
+
+- Unauthorized repair, misuse, collision, negligence, abuse, liquid ingress, accident, modification, incorrect use of accessories not intended for this product, or tearing off or altering labels or anti-counterfeit marks;
+- Exceeding the "three guarantees" validity period;
+- Damage caused by force majeure;
+- Conditions not matching the performance faults listed in the "[Product Performance Fault Table](#product-performance-fault-table)";
+- Performance faults listed in the "[Product Performance Fault Table](#product-performance-fault-table)" caused by human factors to the product or its accessories.
+
+## Safety Precautions
+
+- This product is not a toy; keep it away from children;
+- This product is for indoor use only; do not use it in humid environments or outdoors;
+- Protect it from moisture; do not splash water or other liquids onto the product;
+- Do not place the product near heat sources. Do not place it in an enclosed location without normal ventilation;
+- Do not attempt to repair the product yourself; repairs must be performed by authorized professionals;
+- This product is intended only to enhance home entertainment and convenience and to provide device status reminders. If a user violates the product instructions and these precautions, the manufacturer assumes no responsibility for any resulting risks or property losses.
